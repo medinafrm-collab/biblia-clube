@@ -1,4 +1,4 @@
-import type { QuizTopicId } from "./quizQuestions";
+import type { QuizJourney, QuizTopicId } from "./quizQuestions";
 
 export type QuizTopic = {
   id: QuizTopicId;
@@ -6,6 +6,7 @@ export type QuizTopic = {
   path: string;
   eyebrow: string;
   title: string;
+  newJourney?: QuizJourney;
   description: string;
   introduction: string[];
   highlights: string[];
@@ -18,6 +19,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico",
     eyebrow: "Quiz bíblico grátis",
     title: "Quiz geral para testar seus conhecimentos",
+    newJourney: 4,
     description:
       "Jogue uma rodada grátis com perguntas variadas, respostas comentadas e referências para continuar aprendendo.",
     introduction: [
@@ -37,6 +39,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico/antigo-testamento",
     eyebrow: "Desafio por tema",
     title: "Quiz sobre o Antigo Testamento",
+    newJourney: 4,
     description:
       "Relacione personagens e acontecimentos do Antigo Testamento, com perguntas sobre patriarcas, êxodo, reis e profetas, respostas comentadas e referências.",
     introduction: [
@@ -56,6 +59,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico/jesus-e-evangelhos",
     eyebrow: "Desafio por tema",
     title: "Quiz sobre Jesus e os Evangelhos",
+    newJourney: 4,
     description:
       "Explore o nascimento, os encontros, os ensinamentos e a ressurreição de Jesus em perguntas comentadas, com referências de Mateus, Marcos, Lucas e João.",
     introduction: [

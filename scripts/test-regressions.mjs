@@ -818,7 +818,7 @@ test('Old Testament introduction provides distinct examples with complete source
   const topic = getQuizTopic('antigo-testamento');
   const context = getQuizTopicContext(topic.id);
   assert.equal(topic.path, '/quiz-biblico/antigo-testamento');
-  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 35);
+  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 47);
   assert.equal(context.sections.length, 3);
   assert.match(topic.introduction.join(' '), /Moisés e Josué/);
   assert.match(context.sections[1].description, /sacerdotes que levam a arca/);
@@ -839,7 +839,7 @@ test('Gospels introduction distinguishes instructions and stages with complete s
   const topic = getQuizTopic('jesus-evangelhos');
   const context = getQuizTopicContext(topic.id);
   assert.equal(topic.path, '/quiz-biblico/jesus-e-evangelhos');
-  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 37);
+  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 49);
   assert.equal(context.sections.length, 3);
   assert.match(context.sections[1].description, /sem narrar a pesca ou o pagamento/);
   assert.match(context.sections[2].description, /momentos diferentes/);
@@ -936,6 +936,30 @@ test('Bible reference cannot stall the process with unsafe integers', () => {
   assert.equal(child.error, undefined);
   assert.equal(child.status, 0);
 });
+test('New quiz journeys have readable passages and only appear in the intended topics', () => {
+  const fourth = quizQuestions.filter(question => question.journey === 4);
+  assert.equal(fourth.length, 36);
+  for (const topic of ['geral', 'antigo-testamento', 'jesus-evangelhos']) {
+    assert.equal(fourth.filter(question => question.topics.length === 1 && question.topics[0] === topic).length, 12);
+  }
+  for (const question of fourth) {
+    const passage = resolveBibleReference(question.reference);
+    assert.equal(passage.sections.length, question.reference.split(';').length, question.reference);
+  }
+});
+
+test('New General quiz prompts do not reuse verses from any other quiz question', () => {
+  const verseKeys = question => resolveBibleReference(question.reference).sections.flatMap(section =>
+    section.verses.map(verse => `${section.reference.split(':')[0]}:${verse.number}`)
+  );
+  const newGeneral = quizQuestions.filter(question => question.journey === 4 && question.topics.includes('geral'));
+  for (const question of newGeneral) {
+    const otherVerses = new Set(quizQuestions.filter(other => other.id !== question.id).flatMap(verseKeys));
+    assert.ok(verseKeys(question).length > 0, question.reference);
+    for (const verse of verseKeys(question)) assert.ok(!otherVerses.has(verse), verse);
+  }
+});
+
 test('Bible reference resolves ranges and rejects invalid chapter/verse numbers', () => {
   assert.equal(resolveBibleReference('João 3:16-18').sections[0].verses.length, 3);
   assert.equal(resolveBibleReference('Gênesis 1:1; 2:1').sections.length, 2);
@@ -1067,6 +1091,11 @@ test('Saved progress rejects unsafe routes and impossible state', () => {
   const valid = { version: 1, topic: 'geral', topicLabel: 'Geral', topicPath: '/quiz-biblico', journey: 1, currentIndex: 0, selectedAnswer: null, score: 0, total: 10, updatedAt: Date.now() };
   value = JSON.stringify(valid);
   assert.ok(progress.readQuizProgress());
+  const fourth = { ...valid, topic: 'antigo-testamento', topicLabel: 'Antigo Testamento', topicPath: '/quiz-biblico/antigo-testamento', journey: 4, total: 12 };
+  value = JSON.stringify(fourth);
+  assert.equal(progress.readQuizProgress()?.journey, 4);
+  value = JSON.stringify({ version: 1, completed: { 'antigo-testamento:4': { topic: fourth.topic, journey: 4, score: 10, total: 12, completedAt: Date.now() } } });
+  assert.equal(progress.readQuizHistory()['antigo-testamento:4']?.score, 10);
   for (const change of [{ topicPath: 'javascript:alert(1)' }, { journey: 20 }, { currentIndex: -1 }, { total: 0 }, { score: 99 }, { topic: '__proto__' }, { updatedAt: Date.now() + 86400000 }]) {
     value = JSON.stringify({ ...valid, ...change });
     assert.equal(progress.readQuizProgress(), null, JSON.stringify(change));

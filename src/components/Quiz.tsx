@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ContinueQuizPrompt } from "@/components/ContinueQuizPrompt";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
@@ -8,6 +9,7 @@ import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
   quizQuestions,
+  isQuizJourney,
   type QuizJourney,
   type QuizTopicId,
 } from "@/data/quizQuestions";
@@ -189,12 +191,8 @@ export function Quiz({
         const requestedJourney = Number(
           new URLSearchParams(window.location.search).get("jornada"),
         );
-        if (
-          requestedJourney === 1 ||
-          requestedJourney === 2 ||
-          requestedJourney === 3
-        ) {
-          const journey = requestedJourney as QuizJourney;
+        if (isQuizJourney(requestedJourney)) {
+          const journey = requestedJourney;
           const journeyExists = quizQuestions.some(
             (question) =>
               question.topics.includes(initialTopic) &&
@@ -549,7 +547,12 @@ export function Quiz({
                         : "text-[var(--muted)] hover:bg-[var(--surface-soft)] hover:text-[var(--navy)]"
                     }`}
                   >
-                    <span className="block">Jornada {journey}</span>
+                    <span className="flex flex-wrap items-center justify-center gap-1.5">
+                      Jornada {journey}
+                      {quizTopics.find((topic) => topic.id === selectedTopic)?.newJourney === journey && (
+                        <span className="rounded bg-[#ffe08a] px-1.5 py-0.5 text-xs font-bold text-[var(--navy)]">{selectedTopic === "geral" ? "Novo" : "Nova"}</span>
+                      )}
+                    </span>
                     <span className="mt-0.5 block text-xs font-normal text-[var(--muted)]">
                       {journeyQuestions.length} perguntas
                     </span>
@@ -738,6 +741,18 @@ export function Quiz({
                   </button>
                 </div>
               )}
+              <Link
+                href="/jogo-da-memoria-biblico?origem=quiz_resultado"
+                className="mx-auto mt-4 inline-flex min-h-11 items-center justify-center px-3 font-semibold text-[var(--navy)] underline underline-offset-4"
+                onClick={() => trackGoogleAnalyticsEvent("quiz_memory_click", {
+                  game: "jogo-da-memoria",
+                  source: "quiz_resultado",
+                  topic: selectedTopic,
+                  journey: selectedJourney,
+                })}
+              >
+                Experimentar o Jogo da Memória <span className="ml-2" aria-hidden="true">→</span>
+              </Link>
               <ResultShare
                 game="quiz"
                 instagramInvite

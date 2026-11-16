@@ -9,30 +9,34 @@ const games: Array<{
   action: string;
   image: string;
   imageAlt: string;
+  mostVisited?: boolean;
 }> = [
-  {
-    title: "Quem sou eu?",
-    description: "Descubra personagens bíblicos usando o menor número possível de pistas.",
-    href: "/quem-sou-eu",
-    action: "Descobrir personagens",
-    image: "/images/games/quem-sou-eu-silhuetas.webp",
-    imageAlt: "Silhuetas de personagens bíblicos cercadas por pontos de interrogação",
-  },
   {
     title: "Quiz bíblico",
     description: "Teste seus conhecimentos com perguntas e respostas sobre a Bíblia.",
     href: "/quiz-biblico",
+    mostVisited: true,
     action: "Jogar agora",
     image: "/images/games/quiz-tablet-real.webp",
     imageAlt: "Quiz bíblico aberto em um tablet ao lado de uma Bíblia",
   },
   {
-    title: "Desafios por tema",
-    description: "Explore assuntos bíblicos em jornadas organizadas por tema.",
-    href: "/desafios-por-tema",
-    action: "Ver desafios",
-    image: "/images/games/desafios-temas-postits-natural.webp",
-    imageAlt: "Post-its escritos à mão com os oito temas dos desafios bíblicos",
+    title: "Quem sou eu?",
+    description: "Descubra personagens bíblicos usando o menor número possível de pistas.",
+    href: "/quem-sou-eu",
+    mostVisited: true,
+    action: "Descobrir personagens",
+    image: "/images/games/quem-sou-eu-silhuetas.webp",
+    imageAlt: "Silhuetas de personagens bíblicos cercadas por pontos de interrogação",
+  },
+  {
+    title: "Jogo da memória",
+    description: "Vire as cartas, encontre os pares e memorize símbolos bíblicos.",
+    href: "/jogo-da-memoria-biblico",
+    mostVisited: true,
+    action: "Jogar agora",
+    image: "/images/games/jogo-memoria-projecao.webp",
+    imageAlt: "Apresentador conduzindo um jogo da memória bíblico projetado para um grupo",
   },
   {
     title: "Ligue os pares",
@@ -43,28 +47,28 @@ const games: Array<{
     imageAlt: "Crianças relacionando cartas em uma mesa com Bíblia e tablet",
   },
   {
-    title: "Complete a frase",
-    description: "Complete passagens e exercite sua memória bíblica de forma leve.",
-    href: "/complete-a-frase",
-    action: "Jogar agora",
-    image: "/images/games/complete-frase-celular-jardim-mesa-branca.webp",
-    imageAlt: "Pessoa jogando Complete a frase no celular em uma mesa branca de jardim",
-  },
-  {
-    title: "Jogo da memória",
-    description: "Vire as cartas, encontre os pares e memorize símbolos bíblicos.",
-    href: "/jogo-da-memoria-biblico",
-    action: "Jogar agora",
-    image: "/images/games/jogo-memoria-projecao.webp",
-    imageAlt: "Apresentador conduzindo um jogo da memória bíblico projetado para um grupo",
-  },
-  {
     title: "Dinâmicas para células",
     description: "Atividades para fortalecer relacionamentos e aprender em grupo.",
     href: "/dinamicas-para-celulas",
     action: "Ver dinâmicas",
     image: "/images/editorial/casal-encontro-noturno.webp",
     imageAlt: "Casal conduzindo uma conversa bíblica com oito adultos à mesa em um encontro noturno",
+  },
+  {
+    title: "Desafios por tema",
+    description: "Explore assuntos bíblicos em jornadas organizadas por tema.",
+    href: "/desafios-por-tema",
+    action: "Ver desafios",
+    image: "/images/games/desafios-temas-postits-natural.webp",
+    imageAlt: "Post-its escritos à mão com os oito temas dos desafios bíblicos",
+  },
+  {
+    title: "Complete a frase",
+    description: "Complete passagens e exercite sua memória bíblica de forma leve.",
+    href: "/complete-a-frase",
+    action: "Jogar agora",
+    image: "/images/games/complete-frase-celular-jardim-mesa-branca.webp",
+    imageAlt: "Pessoa jogando Complete a frase no celular em uma mesa branca de jardim",
   },
   {
     title: "Modo grupo",
@@ -110,6 +114,16 @@ export function GamesSection() {
                     sizes="(max-width: 639px) calc(100vw - 22px), (max-width: 1023px) calc(50vw - 26px), (max-width: 1279px) calc(33.333vw - 24px), 301px"
                     className="object-cover transition duration-500 group-hover:scale-[1.025]"
                   />
+                  {game.mostVisited && (
+                    <span className="absolute left-2 top-2 isolate inline-flex items-center px-4 py-1.5 font-serif text-sm font-bold text-[#36250d] drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)]">
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,#a86e22_0%,#e0a849_8%,#f9df98_17%,#ffe8a5_50%,#efc363_84%,#aa7026_100%)] [clip-path:polygon(3%_0,97%_0,95%_23%,100%_50%,95%_77%,97%_100%,3%_100%,5%_77%,0_50%,5%_23%)]"
+                      />
+                      <span aria-hidden="true" className="absolute inset-x-3 inset-y-0.5 border-y border-[#916020]/60" />
+                      Em destaque
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="font-serif text-xl leading-tight text-[var(--navy)]">{game.title}</h3>

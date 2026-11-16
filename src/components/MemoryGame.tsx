@@ -126,6 +126,7 @@ export function MemoryGame() {
 
   const mode = useMemo(() => findMode(modeId), [modeId]);
   const totalPairs = cards.length / 2;
+  const hasStartedFromQuiz = useRef(false);
   const matchedPairs = matched.length;
   const progress = totalPairs ? (matchedPairs / totalPairs) * 100 : 0;
 
@@ -188,10 +189,14 @@ export function MemoryGame() {
     setSeconds(0);
     setMessage("Escolha duas cartas para começar.");
     setPhase("playing");
+    const fromQuizResult = !hasStartedFromQuiz.current &&
+      new URLSearchParams(window.location.search).get("origem") === "quiz_resultado";
+    if (fromQuizResult) hasStartedFromQuiz.current = true;
     trackGameEvent("jogo-da-memoria", "start", {
       mode: nextModeId,
       difficulty: nextDifficulty,
       pairs: nextCards.length / 2,
+      ...(fromQuizResult ? { source: "quiz_resultado" } : {}),
     });
   }
 

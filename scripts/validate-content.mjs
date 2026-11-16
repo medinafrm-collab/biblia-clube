@@ -96,6 +96,7 @@ const quizQuestions = [
   ...loadArray("src/data/quizQuestions.ts", "quizQuestions"),
   ...loadArray("src/data/quizQuestionExpansions.ts", "quizQuestionExpansions"),
   ...loadArray("src/data/quizQuestionJourneyThree.ts", "quizQuestionJourneyThree"),
+  ...loadArray("src/data/quizQuestionJourneyFour.ts", "quizQuestionJourneyFour"),
 ];
 
 assertUnique(quizQuestions, (item) => item.id, "ID de pergunta");
@@ -116,7 +117,7 @@ for (const question of quizQuestions) {
   }
 }
 
-const newQuestions = quizQuestions.filter((question) => question.journey === 3);
+const newQuestions = quizQuestions.filter((question) => (question.journey ?? 1) >= 3);
 if (process.argv.includes("--report")) {
   for (const question of quizQuestions) {
     console.log(
@@ -144,15 +145,16 @@ for (let index = 0; index < newQuestions.length; index += 1) {
     }
 
     const sharesTopic = current.topics.some((topic) => candidate.topics.includes(topic));
+    const compareAcrossTopics = current.journey === 4 && current.topics.includes("geral");
     const similarity = jaccardSimilarity(
       `${current.question} ${current.correctAnswer}`,
       `${candidate.question} ${candidate.correctAnswer}`,
     );
-    if (sharesTopic && similarity >= 0.72) {
+    if ((sharesTopic || compareAcrossTopics) && similarity >= 0.72) {
       errors.push(
         `Perguntas possivelmente repetidas por similaridade (${similarity.toFixed(2)}): ${current.id} e ${candidate.id}.`,
       );
-    } else if (sharesTopic && similarity >= 0.58 && current.id < candidate.id) {
+    } else if ((sharesTopic || compareAcrossTopics) && similarity >= 0.58 && (compareAcrossTopics || current.id < candidate.id)) {
       warnings.push(
         `Revisar similaridade (${similarity.toFixed(2)}) entre as perguntas ${current.id} e ${candidate.id}.`,
       );
@@ -171,8 +173,11 @@ const topicIds = [
   "igreja-primitiva",
 ];
 for (const topic of topicIds) {
-  const count = newQuestions.filter((question) => question.topics.includes(topic)).length;
-  if (count !== 12) errors.push(`A terceira jornada de ${topic} possui ${count} perguntas; esperado: 12.`);
+  for (const journey of [3, 4]) {
+    const count = newQuestions.filter((question) => question.journey === journey && question.topics.includes(topic)).length;
+    const expected = journey === 3 || ["geral", "antigo-testamento", "jesus-evangelhos"].includes(topic) ? 12 : 0;
+    if (count !== expected) errors.push(`A jornada ${journey} de ${topic} possui ${count} perguntas; esperado: ${expected}.`);
+  }
 }
 
 const answerDistribution = [0, 1, 2, 3].map(
@@ -302,8 +307,8 @@ for (const article of editorialArticles) {
   }
 }
 
-console.log(`Quiz: ${quizQuestions.length} perguntas (${newQuestions.length} na jornada 3).`);
-console.log(`Respostas A-D na jornada 3: ${answerDistribution.join(" / ")}.`);
+console.log(`Quiz: ${quizQuestions.length} perguntas (${newQuestions.length} nas jornadas 3 e 4).`);
+console.log(`Respostas A-D nas jornadas 3 e 4: ${answerDistribution.join(" / ")}.`);
 console.log(`Memória: ${memoryPairs.length} pares em ${memoryModes.length} modos.`);
 console.log(`Ligue os Pares: ${matchingThemes.length} temas.`);
 console.log(`Complete a Frase: ${phrases.length} frases.`);

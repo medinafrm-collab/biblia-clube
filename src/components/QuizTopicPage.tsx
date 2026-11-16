@@ -78,6 +78,14 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
             <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr]">
               <div className="min-w-0">
                 <span className="eyebrow">{topic.eyebrow}</span>
+                {topic.newJourney && (
+                  <a
+                    href={`${topic.path}?jornada=${topic.newJourney}#quiz`}
+                    className="ml-3 inline-flex min-h-11 items-center rounded px-2 text-sm font-bold text-[var(--navy)] underline underline-offset-4"
+                  >
+                    <span className="rounded bg-[#ffe08a] px-2 py-1">Nova jornada</span>
+                  </a>
+                )}
                 <h1 className="display-title mt-5 max-w-4xl text-4xl text-[var(--navy)] sm:text-5xl lg:text-7xl">
                   {topic.title}
                 </h1>

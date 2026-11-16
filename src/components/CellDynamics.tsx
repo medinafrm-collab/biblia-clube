@@ -13,14 +13,29 @@ const filters: { id: FilterId; label: string }[] = [
   { id: "quebra-gelos", label: "Quebra-gelos" },
 ];
 
+// GA4 page views, 2026-08-18 to 2026-11-15. Unranked items keep their catalog order.
+const displayPriority = new Map([
+  ["escuta-que-aproxima", 0],
+  ["verdade-ou-pressao", 1],
+  ["maos-que-servem", 2],
+  ["amizades-que-edificam", 3],
+  ["digital-com-proposito", 4],
+  ["pontes-de-gratidao", 5],
+  ["uma-mesa-muitas-historias", 6],
+  ["planejar-juntos", 7],
+]);
+const orderedDynamics = [...cellDynamics].sort(
+  (a, b) => (displayPriority.get(a.id) ?? 8) - (displayPriority.get(b.id) ?? 8),
+);
+
 export function CellDynamics() {
   const [activeFilter, setActiveFilter] = useState<FilterId>("todos");
   const visibleDynamics =
     activeFilter === "todos"
-      ? cellDynamics
+      ? orderedDynamics
       : activeFilter === "quebra-gelos"
-        ? cellDynamics.filter((dynamic) => dynamic.audience === "todos")
-        : cellDynamics.filter((dynamic) => dynamic.audience === activeFilter);
+        ? orderedDynamics.filter((dynamic) => dynamic.audience === "todos")
+        : orderedDynamics.filter((dynamic) => dynamic.audience === activeFilter);
 
   function selectFilter(filter: FilterId) {
     setActiveFilter(filter);
