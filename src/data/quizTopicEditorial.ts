@@ -23,12 +23,12 @@ export const quizTopicRelatedPaths: Record<QuizTopicId, string[]> = {
   ],
   personagens: [
     "/quem-sou-eu",
-    "/ligue-os-pares",
+    "/quiz-biblico/mulheres-da-biblia",
     "/biblioteca/como-transformar-respostas-erradas-em-aprendizado",
   ],
   "mulheres-da-biblia": [
     "/quem-sou-eu",
-    "/jogo-da-memoria-biblico",
+    "/quiz-biblico/personagens-biblicos",
     "/ligue-os-pares",
   ],
   "parabolas-de-jesus": [

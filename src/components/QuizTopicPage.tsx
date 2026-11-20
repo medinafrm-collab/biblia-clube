@@ -28,6 +28,22 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
   const relatedItems = quizTopicRelatedPaths[topic.id]
     .map((path) => libraryItems.find((item) => item.href === path))
     .filter((item) => item !== undefined);
+  const planHighlight = topic.id === "jesus-evangelhos"
+    ? {
+        href: "/biblioteca/plano-de-quatro-encontros-em-marcos",
+        title: "Vai conduzir um grupo?",
+        description: "O plano de Marcos reúne quatro encontros prontos, com passagens para ler, perguntas para a conversa e um cronograma para cada sessão.",
+        action: "Ver os quatro encontros em Marcos",
+      }
+    : topic.id === "igreja-primitiva"
+      ? {
+          href: "/biblioteca/plano-de-leitura-de-atos-com-jogos",
+          title: "Leia Atos com seu grupo",
+          description: "Percorra Atos em seis etapas, com passagens selecionadas, jogos orais com gabarito e perguntas para conversar. Cada encontro tem um cronograma de 45 minutos.",
+          action: "Conhecer o plano de Atos",
+        }
+      : undefined;
+  const featuredPlan = relatedItems.find((item) => item.href === planHighlight?.href);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -292,9 +308,22 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
               </div>
               <div>
                 <span className="eyebrow">Continue aprendendo</span>
-                <h2 className="section-title">Conteúdos relacionados ao tema.</h2>
+                <h2 id="conteudos-relacionados" className="section-title scroll-mt-24">Conteúdos relacionados ao tema.</h2>
+                {featuredPlan && planHighlight && (
+                  <div className="mt-6 border-l-2 border-[var(--gold)] bg-[var(--surface-soft)] px-5 py-4">
+                    <h3 className="font-serif text-2xl leading-tight text-[var(--navy)]">
+                      {planHighlight.title}
+                    </h3>
+                    <p className="mt-2 leading-7 text-[var(--muted)]">
+                      {planHighlight.description}
+                    </p>
+                    <Link href={featuredPlan.href} className="mt-2 inline-flex min-h-11 items-center gap-2 font-bold text-[var(--navy)] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">
+                      {planHighlight.action} <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                )}
                 <div className="mt-8 grid gap-0 border-y border-[var(--border)]">
-                  {relatedItems.map((item) => (
+                  {relatedItems.filter((item) => item.href !== featuredPlan?.href).map((item) => (
                     <Link key={item.href} href={item.href} className="group block border-b border-[var(--border)] py-5 text-inherit no-underline last:border-0 hover:border-[var(--gold)]">
                       <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--olive-dark)]">{item.type}</span>
                       <strong className="mt-2 block font-serif text-2xl leading-tight text-[var(--navy)]">{item.title}</strong>

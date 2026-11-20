@@ -76,7 +76,7 @@ export function GoogleAnalytics() {
   return (
     <aside
       aria-label="Preferências de cookies"
-      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[var(--border)] bg-white shadow-[0_-18px_50px_rgba(15,49,63,0.14)]"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[var(--border)] bg-white shadow-[0_-18px_50px_rgba(15,49,63,0.14)] print:hidden"
     >
       <div className="container-site py-5 sm:flex sm:items-center sm:justify-between sm:gap-8">
         <div className="max-w-2xl">

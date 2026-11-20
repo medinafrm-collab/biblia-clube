@@ -4,10 +4,11 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { quizTopics } from "@/data/quizTopics";
+import type { QuizTopicId } from "@/data/quizQuestions";
 
 const title = "Desafios bíblicos por tema";
 const description =
-  "Escolha um tema e responda jornadas bíblicas com explicações e referências para continuar aprendendo.";
+  "Encontre um desafio bíblico pelo que quer praticar: situar acontecimentos, comparar relatos ou reconhecer personagens e suas ações.";
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +23,37 @@ export const metadata: Metadata = {
   },
 };
 
-const themedChallenges = quizTopics.filter((topic) => topic.id !== "geral");
+const challengeGroups: {
+  title: string;
+  choices: { id: Exclude<QuizTopicId, "geral">; description: string }[];
+}[] = [
+  {
+    title: "Situar acontecimentos e lugares",
+    choices: [
+      { id: "antigo-testamento", description: "Separe episódios parecidos, como a travessia do mar em Êxodo 14 e a do Jordão em Josué 3." },
+      { id: "lugares-da-biblia", description: "Distinga o local de um encontro, o destino de uma viagem e o caminho de volta." },
+      { id: "igreja-primitiva", description: "Acompanhe a sequência de Atos, das primeiras reuniões em Jerusalém às viagens e novas comunidades." },
+    ],
+  },
+  {
+    title: "Comparar relatos e ensinamentos",
+    choices: [
+      { id: "jesus-evangelhos", description: "Confira quem fala e em que momento da cena. Em Marcos 5, por exemplo, o pedido de Jairo e a notícia que chega depois são momentos diferentes." },
+      { id: "parabolas-de-jesus", description: "Separe o que acontece numa história da explicação que Jesus dá, como na parábola do semeador." },
+    ],
+  },
+  {
+    title: "Reconhecer pessoas pelas suas ações",
+    choices: [
+      { id: "personagens", description: "Distinga pessoas por suas relações, funções e decisões, mesmo quando aparecem na mesma cena." },
+      { id: "mulheres-da-biblia", description: "Identifique quem tomou a iniciativa, quem deu uma orientação e quem recebeu ajuda em diferentes relatos." },
+    ],
+  },
+];
+
+const challenges = challengeGroups.flatMap((group) =>
+  group.choices.map((choice) => ({ ...choice, goal: group.title })),
+);
 
 export default function ThemedChallengesPage() {
   return (
@@ -39,12 +70,12 @@ export default function ThemedChallengesPage() {
 
             <div className="mt-9 grid gap-12 lg:grid-cols-[1fr_0.92fr] lg:items-center">
               <div>
-                <span className="eyebrow">Escolha sua jornada</span>
-                <h1 className="display-title mt-5 max-w-3xl text-[clamp(2.8rem,5vw,4.4rem)] text-[var(--navy)]">
-                  Um tema por vez, com contexto para aprender.
+                <span className="eyebrow">Desafios bíblicos</span>
+                <h1 className="display-title mt-5 max-w-3xl text-4xl text-[var(--navy)] sm:text-5xl">
+                  Que desafio combina com o que você quer aprender?
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-                  Cada desafio reúne perguntas relacionadas, respostas comentadas e referências para você continuar a leitura sem sair do percurso.
+                  Lembrar nomes, localizar acontecimentos e interpretar uma cena pedem práticas diferentes. Escolha o que quer exercitar e confira as respostas nas passagens indicadas.
                 </p>
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
@@ -61,22 +92,31 @@ export default function ThemedChallengesPage() {
           </div>
         </section>
 
-        <section className="bg-white py-14 sm:py-20">
+        <section className="bg-white py-14 sm:py-20" aria-labelledby="challenge-options">
           <div className="container-site">
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {themedChallenges.map((topic) => (
-                <Link
-                  key={topic.id}
-                  href={topic.path}
-                  className="group flex min-h-72 flex-col rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 text-inherit no-underline transition hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_16px_38px_rgba(37,50,43,0.08)]"
-                >
-                  <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--olive-dark)]">Desafio por tema</span>
-                  <h2 className="mt-5 font-serif text-2xl leading-tight text-[var(--navy)]">{topic.label}</h2>
-                  <p className="mt-4 flex-1 leading-7 text-[var(--muted)]">{topic.description}</p>
-                  <span className="mt-6 text-sm font-extrabold text-[var(--olive-dark)]">Começar desafio <span aria-hidden="true">→</span></span>
-                </Link>
-              ))}
-            </div>
+            <h2 id="challenge-options" className="section-title">Escolha o que praticar</h2>
+            <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {challenges.map((choice) => {
+                const topic = quizTopics.find((item) => item.id === choice.id);
+                if (!topic) return null;
+
+                return (
+                  <li key={choice.id}>
+                    <Link
+                      href={topic.path}
+                      className="group flex h-full min-h-56 flex-col rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 text-inherit no-underline transition hover:border-[var(--gold)] hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4"
+                    >
+                      <span className="text-xs font-extrabold uppercase leading-5 text-[var(--olive-dark)]">{choice.goal}</span>
+                      <h3 className="mt-3 font-serif text-2xl leading-tight text-[var(--navy)]">{topic.label}</h3>
+                      <p className="mt-3 flex-1 leading-7 text-[var(--muted)]">{choice.description}</p>
+                      <span className="mt-4 text-sm font-extrabold text-[var(--olive-dark)] group-hover:underline">
+                        Começar desafio <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       </main>

@@ -42,6 +42,14 @@ export default function BibliotecaPage() {
                   Artigos, jogos e materiais para aprender e preparar encontros.
                   Busque por assunto ou escolha um tipo de conteúdo e público.
                 </p>
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                  <Link href="/guias" className="inline-flex min-h-11 items-center text-sm font-bold text-[var(--olive-dark)] underline underline-offset-4">
+                    Guias para conduzir encontros
+                  </Link>
+                  <Link href="/materiais" className="inline-flex min-h-11 items-center text-sm font-bold text-[var(--olive-dark)] underline underline-offset-4">
+                    Materiais para imprimir
+                  </Link>
+                </div>
               </div>
 
               <Link href={`/biblioteca/${featured.slug}`} className="group block text-inherit no-underline">

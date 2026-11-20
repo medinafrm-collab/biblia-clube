@@ -6,50 +6,50 @@ import { Header } from "@/components/Header";
 
 const title = "Guias para jogos e células";
 const description =
-  "Uma seleção da Biblioteca com guias para preparar e conduzir jogos, leituras e atividades bíblicas em família ou em grupo.";
+  "Escolha um guia pelo encontro que vai conduzir: um quiz de 20 minutos, uma atividade para jovens, uma rodada em casal ou um estudo bíblico em grupo.";
 
 const guides = [
   {
     title: "Como usar quiz bíblico em células",
     description:
-      "Um roteiro leve para transformar perguntas em conversa, participação e aprendizado em pequenos grupos.",
+      "Conduza um quiz em 20 minutos e reserve tempo para conferir uma resposta na Bíblia junto com o grupo.",
     href: "/guias/como-usar-quiz-biblico-em-celulas",
-    audience: "Células e grupos",
+    situation: "Tenho 20 minutos",
   },
   {
     title: "Dinâmicas bíblicas para jovens",
     description:
       "Uma oficina cooperativa em Lucas 19 para encontrar informações, ordenar cenas e conferir afirmações com consulta livre.",
     href: "/guias/dinamicas-biblicas-para-jovens",
-    audience: "Jovens",
+    situation: "Vou reunir um grupo de jovens",
   },
   {
     title: "Jogos bíblicos para grupos",
     description:
-      "Como escolher jogos para quebrar o gelo, revisar temas e envolver pessoas com perfis diferentes.",
+      "Compare opções para quebrar o gelo, revisar um tema ou jogar em equipes. Veja o que muda entre um grupo de 12 e um de 30 pessoas.",
     href: "/guias/jogos-biblicos-para-grupos",
-    audience: "Grupos e equipes",
+    situation: "Preciso escolher um jogo para o grupo",
   },
   {
     title: "Quiz bíblico para casais",
     description:
       "Seis perguntas sobre personagens, lugares e acontecimentos para jogar em dupla e conferir as referências juntos.",
     href: "/guias/quiz-biblico-para-casais",
-    audience: "Casais",
+    situation: "Quero jogar em casal",
   },
   {
     title: "Como conduzir uma célula participativa",
     description:
-      "Orientações para líderes criarem encontros com mais participação, leitura bíblica e oração aplicada.",
+      "Distribua papéis e descubra como agir quando poucos falam, alguém domina a conversa ou o grupo perde o foco.",
     href: "/guias/como-conduzir-uma-celula-participativa",
-    audience: "Liderança",
+    situation: "Quero envolver mais pessoas",
   },
   {
     title: "Ideias para estudo bíblico em grupo",
     description:
-      "Formatos simples para organizar estudos em grupo com perguntas, referências, jogos e conversa guiada.",
+      "Organize a leitura e a conversa em quatro etapas, com um exemplo sobre Bartimeu e um cronograma para o encontro.",
     href: "/guias/ideias-para-estudo-biblico-em-grupo",
-    audience: "Estudo bíblico",
+    situation: "Vou conduzir um estudo bíblico",
   },
 ];
 
@@ -120,9 +120,9 @@ export default function GuidesPage() {
                   Guias para jogos, células e estudos em grupo.
                 </h1>
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--muted)]">
-                  Uma seleção da Biblioteca para preparar e conduzir jogos,
-                  leituras e atividades bíblicas. Escolha orientações e exemplos
-                  para organizar a participação de famílias e grupos.
+                  Tem pouco tempo, vai reunir jovens ou precisa dar espaço para
+                  mais pessoas na conversa? Encontre um guia da Biblioteca para
+                  a situação do seu próximo encontro.
                 </p>
                 <Link href="/biblioteca" className="button-secondary mt-8">
                   Explorar toda a Biblioteca
@@ -149,28 +149,32 @@ export default function GuidesPage() {
           </div>
         </section>
 
-        <section className="bg-white py-16 sm:py-20">
-          <div className="container-site grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {guides.map((guide) => (
-              <Link
-                key={guide.href}
-                href={guide.href}
-                className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 no-underline transition hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_18px_45px_rgba(37,50,43,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy)]"
-              >
-                <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--olive-dark)]">
-                  {guide.audience}
-                </span>
-                <h2 className="mt-5 font-serif text-2xl leading-tight text-[var(--navy)]">
-                  {guide.title}
-                </h2>
-                <p className="mt-4 leading-7 text-[var(--muted)]">
-                  {guide.description}
-                </p>
-                <span className="mt-6 inline-flex text-sm font-extrabold text-[var(--olive-dark)]">
-                  Ler guia <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            ))}
+        <section className="bg-white py-16 sm:py-20" aria-labelledby="guide-options">
+          <div className="container-site">
+            <h2 id="guide-options" className="section-title">Qual é a situação do seu encontro?</h2>
+            <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {guides.map((guide) => (
+                <li key={guide.href}>
+                  <Link
+                    href={guide.href}
+                    className="flex h-full flex-col rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 no-underline transition hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_18px_45px_rgba(37,50,43,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--navy)]"
+                  >
+                    <span className="text-xs font-extrabold uppercase leading-5 text-[var(--olive-dark)]">
+                      {guide.situation}
+                    </span>
+                    <h3 className="mt-5 font-serif text-2xl leading-tight text-[var(--navy)]">
+                      {guide.title}
+                    </h3>
+                    <p className="mt-4 flex-1 leading-7 text-[var(--muted)]">
+                      {guide.description}
+                    </p>
+                    <span className="mt-6 inline-flex gap-2 text-sm font-extrabold text-[var(--olive-dark)]">
+                      Ler guia <span aria-hidden="true">→</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

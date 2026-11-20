@@ -80,9 +80,10 @@ export const quizTopics: QuizTopic[] = [
     eyebrow: "Desafio por tema",
     title: "Quiz de personagens bíblicos",
     description:
-      "Reconheça personagens do Antigo e do Novo Testamento por seus nomes, relações familiares e ações, com respostas comentadas e referências bíblicas.",
+      "Distinga pessoas, parentescos e funções em relatos do Antigo e do Novo Testamento: quem aconselha, quem trabalha e quem realiza a ação perguntada.",
     introduction: [
       "Quem é o bisavô de Davi, qual artesão trabalha no tabernáculo e quem apresenta Saulo aos apóstolos? As jornadas deste tema passam por famílias, reis, profetas, artesãos e discípulos do Antigo e do Novo Testamento. O nome é uma pista, mas a ação e as pessoas ao redor ajudam a reconhecer de qual personagem a pergunta trata.",
+      "Este é o percurso de identificação de pessoas em diferentes histórias: distinguir nomes, parentescos e funções. Para acompanhar especificamente a participação de mulheres em cenas de cuidado, liderança e discipulado, escolha o tema Mulheres da Bíblia. Os recortes se encontram, mas não são listas intercambiáveis.",
       "Um nome igual não significa uma pessoa igual: o José colocado sobre o Egito não é o José chamado Barnabé em Atos. O contrário também acontece: Tabita e Dorcas são dois nomes da mesma discípula. Antes de juntar duas histórias, compare o livro, o lugar e a relação que o trecho informa.",
       "Parentesco e função também mudam a resposta. Na família de Davi, pai, avô e bisavô são pessoas diferentes; numa leitura pública da Lei, o escriba, o governador e os que explicam ao povo têm papéis distintos. Os exemplos abaixo mostram como conferir essas relações. Uma atitude narrada não resume toda a vida de alguém nem torna um personagem um modelo perfeito.",
     ],
@@ -99,16 +100,17 @@ export const quizTopics: QuizTopic[] = [
     eyebrow: "Desafio por tema",
     title: "Quiz sobre mulheres da Bíblia",
     description:
-      "Conheça histórias de mulheres do Antigo e do Novo Testamento por meio de perguntas comentadas.",
+      "Acompanhe mulheres em cenas de cuidado, liderança e discipulado. Identifique suas ações e relações nas passagens, com perguntas comentadas e referências.",
     introduction: [
       "Quem acompanha Noemi, quem exerce a função de juíza e quem anuncia que viu Jesus? Este tema reúne mulheres de famílias, cidades e períodos diferentes. As perguntas pedem nomes, relações e ações identificáveis nos relatos, sem reunir todas as personagens em um único modelo de comportamento.",
+      "Aqui o recorte é a participação dessas mulheres: o conselho de Abigail, a consulta à profetisa Hulda, a contribuição de Joana e o anúncio de Maria Madalena pertencem a cenas distintas. Para praticar também famílias, ofícios e funções de outras pessoas ao longo da Bíblia, siga para Personagens bíblicos.",
       "Rute e Noemi participam da mesma história, mas têm relações diferentes com Obede. Débora e Ester atuam em situações decisivas, mas não desempenham a mesma função. Já Maria Madalena deve ser distinguida de outras mulheres chamadas Maria. Os exemplos abaixo mostram como usar parentesco, identificação e contexto para conferir uma resposta.",
       "As referências permitem comparar a alternativa com o que a passagem realmente informa. Não é necessário preencher silêncios do narrador com suposições sobre idade, aparência ou sentimentos. Em grupo, consulte o texto antes de resolver uma dúvida; uma resposta errada no jogo não é uma avaliação da pessoa nem de sua fé.",
     ],
     highlights: [
-      "Mulheres do Antigo e do Novo Testamento.",
-      "Perguntas sobre atitudes, relações familiares e acontecimentos.",
-      "Referências para continuar a leitura com calma.",
+      "Cuidado, liderança e discipulado em histórias de mulheres.",
+      "Ações e relações específicas, sem pressupor um único modelo de vida.",
+      "Respostas comentadas para conferir quem faz o quê na passagem.",
     ],
   },
   {

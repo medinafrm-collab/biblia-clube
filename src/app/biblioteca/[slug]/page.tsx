@@ -103,6 +103,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div className="bg-white py-14 sm:py-20">
             <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem]">
               <div className="min-w-0">
+                <details className="mb-6 border-y border-[var(--border)] lg:hidden">
+                  <summary className="cursor-pointer py-4 font-bold text-[var(--navy)]">
+                    Neste conteúdo
+                  </summary>
+                  <nav aria-label="Seções do artigo" className="pb-4">
+                    <ol className="grid gap-1">
+                      {article.sections.map((section, index) => (
+                        <li key={section.heading}>
+                          <a href={`#secao-${index + 1}`} className="flex min-h-11 items-center py-2 text-sm leading-6 text-[var(--olive-dark)] underline underline-offset-4">
+                            {section.heading}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </nav>
+                </details>
                 <div className="border-b border-[var(--border)] pb-10 text-lg leading-8 text-[var(--foreground)]">
                   {article.introduction.map((paragraph) => <p key={paragraph} className="mt-5 first:mt-0">{paragraph}</p>)}
                 </div>
@@ -165,7 +181,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                       {section.reference && <p className="mt-5 text-sm font-extrabold text-[var(--olive-dark)]">Referências para leitura: {section.reference}</p>}
                       {section.sources && (
                         <div className="mt-6 border-t border-[var(--border)] pt-5">
-                          <p className="text-sm font-extrabold text-[var(--navy)]">Fontes oficiais consultadas</p>
+                          <p className="text-sm font-extrabold text-[var(--navy)]">Recursos para complementar</p>
                           <ul className="mt-3 grid gap-2 text-sm leading-6">
                             {section.sources.map((source) => (
                               <li key={source.href}>
@@ -181,8 +197,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
               </div>
 
               <aside className="h-fit border-t border-[var(--border)] pt-6 lg:sticky lg:top-28">
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--olive-dark)]">Neste conteúdo</p>
-                <ol className="mt-5 grid gap-3 text-sm leading-6">
+                <p className="hidden text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--olive-dark)] lg:block">Neste conteúdo</p>
+                <ol className="mt-5 hidden gap-3 text-sm leading-6 lg:grid">
                   {article.sections.map((section, index) => (
                     <li key={section.heading}><a href={`#secao-${index + 1}`} className="text-[var(--muted)] no-underline hover:text-[var(--navy)]">{section.heading}</a></li>
                   ))}
@@ -191,7 +207,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   <strong className="block text-[var(--navy)]">Autoria e revisão</strong>
                   <p className="mt-2">Conteúdo preparado e revisado pelo projeto independente Bíblia Clube.</p>
                   <p className="mt-3">Atualizado em {article.updatedAt}.</p>
-                  <Link href="/sobre" className="mt-4 inline-flex font-extrabold text-[var(--olive-dark)] no-underline">Conheça os critérios editoriais →</Link>
+                  <Link href="/como-produzimos-conteudos" className="mt-4 inline-flex font-extrabold text-[var(--olive-dark)] no-underline">Conheça os critérios editoriais →</Link>
                 </div>
               </aside>
             </div>

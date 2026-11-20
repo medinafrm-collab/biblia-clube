@@ -4,10 +4,10 @@ import { Logo } from "./Logo";
 
 const links = [
   { label: "Biblioteca", href: "/biblioteca" },
-  { label: "Guias", href: "/guias" },
+  { label: "Guias para conduzir encontros", href: "/guias" },
   { label: "Dinâmicas", href: "/dinamicas-para-celulas" },
   { label: "Monte seu encontro", href: "/monte-seu-encontro" },
-  { label: "Materiais", href: "/materiais" },
+  { label: "Materiais para imprimir", href: "/materiais" },
   { label: "Sobre", href: "/sobre" },
   { label: "Como produzimos", href: "/como-produzimos-conteudos" },
   { label: "Contato", href: "/contato" },
