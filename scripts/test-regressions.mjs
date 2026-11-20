@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { loadTs } from './audit-loader.mjs';
@@ -9,6 +10,26 @@ const { cellDynamics } = loadTs('src/data/cellDynamics.ts');
 const { whoAmICharacters, whoAmIJourneys } = loadTs('src/data/whoAmICharacters.ts');
 const { isAdEligiblePath } = loadTs('src/lib/adEligibility.ts');
 const { quizQuestions } = loadTs('src/data/quizQuestions.ts');
+
+test('Library metadata does not invent a publication or fallback modification date', () => {
+  const page = readFileSync('src/app/biblioteca/[slug]/page.tsx', 'utf8');
+  assert.doesNotMatch(page, /datePublished\s*:/);
+  assert.match(page, /dateModified:\s*article\.updatedAtISO\s*,/);
+  assert.doesNotMatch(page, /2026-08-29/);
+});
+
+test('Every published article has a valid modification date matching the visible date', () => {
+  const { editorialArticles } = loadTs('src/data/editorialContent.ts');
+  const formatter = new Intl.DateTimeFormat('pt-BR', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+  for (const article of editorialArticles) {
+    assert.match(article.updatedAtISO, /^\d{4}-\d{2}-\d{2}$/, article.slug);
+    const date = new Date(`${article.updatedAtISO}T00:00:00Z`);
+    assert.equal(date.toISOString().slice(0, 10), article.updatedAtISO, article.slug);
+    assert.equal(formatter.format(date), article.updatedAt, article.slug);
+  }
+});
 
 test('Memory symbol feedback explains each association with a resolvable passage', () => {
   const { memoryGameModes } = loadTs('src/data/memoryGamePairs.ts');
