@@ -195,7 +195,7 @@ export const quizQuestionJourneyFour: QuizQuestion[] = [
     id: 520,
     topics: ["jesus-evangelhos"],
     journey: 4,
-    question: "A quem Jesus mandou os dez homens se apresentarem antes de um deles voltar para agradecer?",
+    question: "O que Jesus orientou os dez homens a fazer antes de um deles voltar para agradecer?",
     options: ["Apresentar-se aos sacerdotes", "Voltar para casa sem falar", "Buscar água num poço", "Levar pão aos discípulos"],
     correctAnswer: "Apresentar-se aos sacerdotes",
     explanation: "A orientação foi dada aos dez: apresentarem-se aos sacerdotes. A cura ocorreu enquanto iam, e um deles voltou para agradecer.",
@@ -289,7 +289,7 @@ export const quizQuestionJourneyFour: QuizQuestion[] = [
     options: ["A Porta dos Peixes", "A Porta do Vale", "A Porta da Fonte", "A Porta das Ovelhas"],
     correctAnswer: "A Porta das Ovelhas",
     explanation: "Neemias 3 começa com Eliasibe e os sacerdotes construindo a Porta das Ovelhas. As outras três portas também constam no capítulo, mas são atribuídas a outros grupos.",
-    reference: "Neemias 3:1-3",
+    reference: "Neemias 3:1-3; 3:13-15",
   },
   {
     id: 530,

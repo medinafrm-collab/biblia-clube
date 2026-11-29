@@ -129,7 +129,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
     id: "references",
     title: "Verso e referência",
     description:
-      "Conecte trechos curtos às referências correspondentes.",
+      "Conecte trechos em linguagem simplificada às referências correspondentes.",
     firstLabel: "Trecho",
     secondLabel: "Referência",
     pairs: [
@@ -139,7 +139,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Gênesis 1:1",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "A Bíblia começa apresentando Deus como Criador.",
+        note: "Gênesis 1:1 apresenta Deus criando os céus e a terra. O versículo abre o relato; a sequência dos dias é desenvolvida nos versículos seguintes.",
       },
       {
         id: "psalm-23-1",
@@ -147,7 +147,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Salmos 23:1",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "O salmo expressa confiança no cuidado de Deus.",
+        note: "Salmos 23:1 compara o cuidado do Senhor ao de um pastor. O mesmo salmo menciona o vale da sombra da morte no versículo 4: a confiança expressa não significa ausência de dificuldades.",
       },
       {
         id: "psalm-119-105",
@@ -155,7 +155,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Salmos 119:105",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "A Palavra de Deus orienta o caminho do seu povo.",
+        note: "Salmos 119:105 usa duas imagens de orientação: lâmpada para os pés e luz para o caminho. A carta traz apenas a primeira parte; o versículo 106 liga essa orientação ao compromisso de guardar os juízos de Deus.",
       },
       {
         id: "matthew-5-9",
@@ -163,7 +163,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Mateus 5:9",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "Jesus ensina sobre o caráter daqueles que promovem paz.",
+        note: "Mateus 5:9 associa os pacificadores ao nome filhos de Deus. Essa bem-aventurança faz parte do ensino de Jesus no monte; não é uma promessa de que promover a paz evitará toda oposição.",
       },
       {
         id: "matthew-5-14",
@@ -171,7 +171,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Mateus 5:14",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "Jesus chama seus discípulos a viverem como testemunho visível.",
+        note: "Mateus 5:14 compara os discípulos à luz do mundo e a uma cidade que não pode ficar escondida. Nos versículos 15-16, a imagem da lâmpada se liga às boas obras e à glorificação do Pai, não à busca de destaque pessoal.",
       },
       {
         id: "romans-12-2",
@@ -179,7 +179,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Romanos 12:2",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "A vida cristã envolve transformação e discernimento.",
+        note: "Romanos 12:2 contrasta conformar-se à presente era com transformar-se pela renovação da mente. O versículo relaciona essa renovação a discernir a vontade de Deus; a carta resume uma parte dessa orientação.",
       },
       {
         id: "john-14-6",
@@ -187,7 +187,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "João 14:6",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "Jesus apresenta a si mesmo como o caminho para o Pai.",
+        note: "João 14:6 registra a resposta de Jesus à pergunta de Tomé sobre o caminho, no versículo 5. Caminho, verdade e vida são apresentados na mesma fala, que termina mencionando o acesso ao Pai por Jesus.",
       },
       {
         id: "philippians-4-4",
@@ -195,7 +195,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Filipenses 4:4",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "Paulo chama a igreja a cultivar alegria no Senhor.",
+        note: "Filipenses 4:4 repete o convite a alegrar-se no Senhor. Nos versículos 5-7, essa orientação aparece junto de bondade, oração, gratidão e paz, compondo uma sequência de instruções à comunidade.",
       },
       {
         id: "psalm-37-5",
@@ -203,7 +203,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Salmos 37:5",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "O salmo convida a colocar os caminhos diante de Deus com confiança.",
+        note: "Salmos 37:5 reúne entregar o caminho ao Senhor e confiar nele. O versículo 7 acrescenta descanso e espera; o trecho não oferece um prazo para que um desejo pessoal se realize.",
       },
       {
         id: "proverbs-17-22",
@@ -211,7 +211,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "Provérbios 17:22",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "Provérbios relaciona a alegria interior ao bem-estar da pessoa.",
+        note: "Provérbios 17:22 contrasta um coração alegre com um espírito abatido usando as imagens de remédio e ossos ressecados. É uma comparação do provérbio, não uma prescrição médica nem motivo para culpar quem está doente.",
       },
       {
         id: "1-thessalonians-5-17",
@@ -219,7 +219,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "1 Tessalonicenses 5:17",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "A breve orientação aparece entre práticas simples para a vida da comunidade.",
+        note: "1 Tessalonicenses 5:17 traz uma orientação breve sobre a constância da oração. Ela aparece entre alegrar-se e agradecer, nos versículos 16-18, dentro de instruções dirigidas à comunidade.",
       },
       {
         id: "1-john-4-19",
@@ -227,7 +227,7 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         second: "1 João 4:19",
         firstKind: "Trecho",
         secondKind: "Referência",
-        note: "O amor de Deus é apresentado como a origem da resposta de amor das pessoas.",
+        note: "1 João 4:19 apresenta o amor de Deus como anterior à resposta humana. Os versículos 20-21 ligam amar a Deus a amar também o irmão; a carta não encerra a ideia numa declaração isolada de sentimento.",
       },
     ],
   },

@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/test-regressions.mjs",
+    "test": "node --test scripts/test-regressions.mjs scripts/test-editorial-quality.mjs",
     "check": "npm run content:check && npm run test && npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {

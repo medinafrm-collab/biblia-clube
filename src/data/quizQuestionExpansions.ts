@@ -14,12 +14,12 @@ export const quizQuestionExpansions: QuizQuestion[] = [
   {
     id: 44,
     topics: ["geral"],
-    question: "Qual livro vem logo depois de Gênesis?",
-    options: ["Levítico", "Êxodo", "Números", "Josué"],
-    correctAnswer: "Êxodo",
+    question: "O que Jesus fez quando os discípulos tentaram impedir que as crianças se aproximassem?",
+    options: ["Mandou que fossem embora", "Acolheu e abençoou as crianças", "Pediu que esperassem do lado de fora", "Encerrou o encontro sem recebê-las"],
+    correctAnswer: "Acolheu e abençoou as crianças",
     explanation:
-      "Êxodo é o segundo livro na organização usual das Bíblias cristãs, logo depois de Gênesis; confira a posição no índice. A abertura retoma a família de Jacó no Egito, menciona a morte de José e descreve o crescimento dos israelitas. Assim, o relato estabelece continuidade antes de narrar a libertação do Egito.",
-    reference: "Êxodo 1:1-7",
+      "Jesus disse para deixarem as crianças vir até ele e para não as impedirem. Depois, tomou-as nos braços e as abençoou, impondo as mãos sobre elas. O relato mostra sua reação ao impedimento dos discípulos e o acolhimento que se seguiu.",
+    reference: "Marcos 10:13-16",
   },
   {
     id: 45,

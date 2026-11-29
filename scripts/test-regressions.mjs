@@ -441,8 +441,8 @@ test('General quiz first journey preserves all rounds with readable references',
   assert.match(questions.find(question => question.id === 12).question, /Romanos 1:1/);
   assert.match(questions.find(question => question.id === 12).explanation, /versículo 7.*destinatários/);
   assert.equal(questions.find(question => question.id === 12).correctAnswer, 'Paulo');
-  assert.match(questions.find(question => question.id === 25).question, /objetivos na abertura/);
-  assert.equal(questions.find(question => question.id === 25).correctAnswer, 'Provérbios');
+  assert.match(questions.find(question => question.id === 25).question, /Provérbios 15:1/);
+  assert.equal(questions.find(question => question.id === 25).correctAnswer, 'Uma resposta branda');
 });
 
 test('General quiz FAQ answers specific organization questions without changing other topics', () => {
@@ -1109,10 +1109,10 @@ test('Blocked browser storage is non-fatal', () => {
 test('Saved progress rejects unsafe routes and impossible state', () => {
   let value;
   globalThis.window = { localStorage: { getItem: () => value, removeItem: () => { value = null; } }, dispatchEvent: () => {} };
-  const valid = { version: 1, topic: 'geral', topicLabel: 'Geral', topicPath: '/quiz-biblico', journey: 1, currentIndex: 0, selectedAnswer: null, score: 0, total: 10, updatedAt: Date.now() };
+  const valid = { version: 1, contentRevision: 2, topic: 'geral', topicLabel: 'Geral', topicPath: '/quiz-biblico', journey: 1, currentIndex: 0, selectedAnswer: null, score: 0, total: 10, updatedAt: Date.now() };
   value = JSON.stringify(valid);
   assert.ok(progress.readQuizProgress());
-  const fourth = { ...valid, topic: 'antigo-testamento', topicLabel: 'Antigo Testamento', topicPath: '/quiz-biblico/antigo-testamento', journey: 4, total: 12 };
+  const fourth = { ...valid, contentRevision: 1, topic: 'antigo-testamento', topicLabel: 'Antigo Testamento', topicPath: '/quiz-biblico/antigo-testamento', journey: 4, total: 12 };
   value = JSON.stringify(fourth);
   assert.equal(progress.readQuizProgress()?.journey, 4);
   value = JSON.stringify({ version: 1, completed: { 'antigo-testamento:4': { topic: fourth.topic, journey: 4, score: 10, total: 12, completedAt: Date.now() } } });

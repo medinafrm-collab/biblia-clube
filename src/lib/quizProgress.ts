@@ -1,6 +1,6 @@
 "use client";
 
-import { isQuizJourney, type QuizJourney, type QuizTopicId } from "@/data/quizQuestions";
+import { getQuizContentRevision, isQuizJourney, type QuizJourney, type QuizTopicId } from "@/data/quizQuestions";
 import { quizTopics } from "@/data/quizTopics";
 
 const PROGRESS_KEY = "biblia-clube:quiz-progress:v1";
@@ -10,6 +10,7 @@ const MAX_PROGRESS_AGE = 30 * 24 * 60 * 60 * 1000;
 
 export type SavedQuizProgress = {
   version: 1;
+  contentRevision?: number;
   topic: QuizTopicId;
   topicLabel: string;
   topicPath: string;
@@ -65,6 +66,7 @@ export function readQuizProgress(): SavedQuizProgress | null {
       typeof parsed.updatedAt !== "number" ||
       !quizTopics.some((topic) => topic.id === parsed.topic && topic.path === parsed.topicPath) ||
       !isQuizJourney(parsed.journey) ||
+      (parsed.contentRevision ?? 1) !== getQuizContentRevision(parsed.topic as QuizTopicId, parsed.journey) ||
       !Number.isSafeInteger(parsed.currentIndex) ||
       !Number.isSafeInteger(parsed.score) ||
       !Number.isSafeInteger(parsed.total) ||
@@ -96,7 +98,7 @@ export function saveQuizProgress(
   try {
     window.localStorage.setItem(
       PROGRESS_KEY,
-      JSON.stringify({ ...progress, updatedAt: Date.now() }),
+      JSON.stringify({ ...progress, contentRevision: getQuizContentRevision(progress.topic, progress.journey), updatedAt: Date.now() }),
     );
     notifyProgressUpdate();
   } catch {

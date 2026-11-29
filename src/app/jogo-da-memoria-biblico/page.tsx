@@ -43,7 +43,7 @@ export default function BibleMemoryGamePage() {
             "Ao encontrar um par, convide alguém a explicar a conexão.",
             "Use uma referência da rodada para encerrar com uma leitura breve.",
           ]}
-          sourceNote="os pares são revisados para apresentar relações claras. No modo de referências, os trechos utilizam conteúdo em domínio público e permanecem identificados."
+          sourceNote="os pares relacionam elementos de passagens identificadas. No modo Verso e referência, as cartas usam recortes em linguagem simplificada, não uma transcrição uniforme de uma tradução. Confira a redação completa na Bíblia que utiliza; as notas indicam detalhes do contexto."
         />
       </main>
       <Footer />

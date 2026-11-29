@@ -25,6 +25,10 @@ export type QuizQuestion = {
 
 export type QuizJourney = 1 | 2 | 3 | 4;
 
+export function getQuizContentRevision(topic: QuizTopicId, journey: QuizJourney) {
+  return topic === "geral" && journey === 1 ? 2 : 1;
+}
+
 export function isQuizJourney(value: unknown): value is QuizJourney {
   return value === 1 || value === 2 || value === 3 || value === 4;
 }
@@ -228,42 +232,42 @@ export const quizQuestions: QuizQuestion[] = [
   {
     id: 19,
     topics: ["geral"],
-    question: "Qual livro vem imediatamente depois dos quatro Evangelhos?",
-    options: ["Romanos", "Atos", "Hebreus", "Apocalipse"],
-    correctAnswer: "Atos",
+    question: "O que a pomba trouxe no bico quando voltou a Noé após o dilúvio?",
+    options: ["Uma pedra", "Uma folha de oliveira", "Um pedaço de pão", "Um peixe"],
+    correctAnswer: "Uma folha de oliveira",
     explanation:
-      "Na organização usual do Novo Testamento, Atos vem depois de João, o quarto Evangelho; confira essa posição no índice da sua edição. Sua abertura retoma o relato sobre Jesus e anuncia o testemunho dos discípulos de Jerusalém até lugares distantes. A passagem explica essa continuidade, não a ordem editorial dos livros.",
-    reference: "Atos 1:1-8",
+      "A pomba voltou ao entardecer com uma folha nova de oliveira no bico. Noé entendeu que as águas estavam baixando. O relato distingue esse retorno da ocasião seguinte, quando a pomba não voltou mais à arca.",
+    reference: "Gênesis 8:10-12",
   },
   {
     id: 20,
     topics: ["geral"],
-    question: "Na numeração usada neste quiz, qual livro da Bíblia possui 150 capítulos?",
-    options: ["Provérbios", "Isaías", "Salmos", "Jeremias"],
-    correctAnswer: "Salmos",
+    question: "Na oração ensinada por Jesus, o pedido de perdão é acompanhado de qual atitude?",
+    options: ["Evitar qualquer conversa", "Guardar ressentimento", "Perdoar outras pessoas", "Buscar elogios"],
+    correctAnswer: "Perdoar outras pessoas",
     explanation:
-      "Salmos reúne 150 salmos na numeração da edição utilizada pelo quiz. Há diferenças de numeração entre tradições; consulte o índice da sua edição para a contagem. O Salmo 150 encerra essa sequência com um convite ao louvor e a menção de instrumentos. A passagem exemplifica o encerramento, não lista os 150 salmos.",
-    reference: "Salmos 150:1-6",
+      "No Pai Nosso, Jesus une o pedido de perdão ao perdão concedido a outras pessoas. Os versículos seguintes retomam essa orientação. A pergunta destaca uma atitude ensinada nessa oração, não uma maneira de esconder o erro ou evitar a responsabilidade por ele.",
+    reference: "Mateus 6:12-15",
   },
   {
     id: 21,
     topics: ["geral"],
-    question: "Como são conhecidos os cinco primeiros livros da Bíblia?",
-    options: ["Evangelhos", "Pentateuco", "Profetas Menores", "Cartas Gerais"],
-    correctAnswer: "Pentateuco",
+    question: "O que chamou a atenção de Moisés enquanto ele cuidava do rebanho perto do monte de Deus?",
+    options: ["Uma sarça que ardia sem se consumir", "Um barco no deserto", "Uma muralha caindo", "Um palácio de ouro"],
+    correctAnswer: "Uma sarça que ardia sem se consumir",
     explanation:
-      "Pentateuco é o nome dado ao conjunto de Gênesis, Êxodo, Levítico, Números e Deuteronômio. Confira os cinco títulos no índice. A leitura indicada é um trecho de Deuteronômio sobre recordar e ensinar as palavras recebidas; exemplifica um desses livros, mas não define o nome do conjunto.",
-    reference: "Deuteronômio 6:4-9",
+      "Moisés viu uma sarça em chamas que não se consumia e se aproximou para observar. Deus o chamou do meio da sarça e orientou que tirasse as sandálias, pois aquele lugar era santo. A cena acontece antes das instruções para voltar ao Egito.",
+    reference: "Êxodo 3:1-6",
   },
   {
     id: 22,
     topics: ["geral"],
-    question: "Qual carta aparece logo depois do livro de Atos?",
-    options: ["Romanos", "Gálatas", "Hebreus", "Tiago"],
-    correctAnswer: "Romanos",
+    question: "O que Davi tocava para trazer alívio a Saul?",
+    options: ["Uma trombeta", "Um tambor", "Uma flauta", "Uma harpa"],
+    correctAnswer: "Uma harpa",
     explanation:
-      "Romanos aparece imediatamente depois de Atos na organização usual do Novo Testamento. Essa é uma informação do índice, não uma afirmação sobre qual carta foi escrita primeiro. A abertura identifica Paulo e os destinatários em Roma, ajudando a reconhecer o livro e seu formato de carta.",
-    reference: "Romanos 1:1-7",
+      "Davi tomava a harpa e a tocava quando Saul era atormentado; o texto relata que Saul sentia alívio. A passagem apresenta o serviço de Davi junto ao rei, não o episódio posterior de seu confronto com Golias.",
+    reference: "1 Samuel 16:21-23",
   },
   {
     id: 23,
@@ -278,32 +282,32 @@ export const quizQuestions: QuizQuestion[] = [
   {
     id: 24,
     topics: ["geral"],
-    question: "Qual livro aparece imediatamente antes de Apocalipse?",
-    options: ["Hebreus", "Judas", "3 João", "Tiago"],
-    correctAnswer: "Judas",
+    question: "Segundo Tiago, qual atitude deve vir antes de falar e de se irritar?",
+    options: ["Ouvir com atenção", "Interromper a conversa", "Responder com raiva", "Espalhar a discussão"],
+    correctAnswer: "Ouvir com atenção",
     explanation:
-      "Judas aparece imediatamente antes de Apocalipse na organização usual do Novo Testamento; confira a sequência no índice. Sua abertura identifica Judas como servo de Jesus Cristo e irmão de Tiago. A pergunta trata da posição da carta, não de identificar o autor com outra pessoa de mesmo nome.",
-    reference: "Judas 1:1-3",
+      "Tiago orienta a ser pronto para ouvir, tardio para falar e tardio para se irar. Em seguida, explica que a ira humana não produz a justiça de Deus. A pergunta resume essa orientação de escuta, sem exigir silêncio diante de injustiças.",
+    reference: "Tiago 1:19-20",
   },
   {
     id: 25,
     topics: ["geral"],
-    question: "Qual livro apresenta conhecer a sabedoria e a instrução entre seus objetivos na abertura?",
-    options: ["Provérbios", "Levítico", "Atos", "Ezequiel"],
-    correctAnswer: "Provérbios",
+    question: "Segundo Provérbios 15:1, que tipo de resposta ajuda a acalmar a ira?",
+    options: ["Uma resposta ofensiva", "Uma resposta branda", "Uma ameaça", "Uma provocação"],
+    correctAnswer: "Uma resposta branda",
     explanation:
-      "A abertura de Provérbios apresenta o propósito de conhecer a sabedoria, compreender a instrução e desenvolver discernimento. O livro reúne ensinamentos práticos em formas breves. Reconhecer esse propósito não significa transformar cada provérbio em garantia automática de resultado, sem observar a situação e o contexto.",
-    reference: "Provérbios 1:1-7",
+      "O provérbio contrasta a resposta branda, que desvia o furor, com a palavra dura, que desperta a ira. É uma orientação sobre a maneira de responder, não uma garantia de controlar a reação de qualquer pessoa nem uma obrigação de permanecer em uma situação de violência.",
+    reference: "Provérbios 15:1",
   },
   {
     id: 26,
     topics: ["geral"],
-    question: "Em qual parte da Bíblia encontramos o livro de Atos?",
-    options: ["Antigo Testamento", "Novo Testamento", "Livros Poéticos", "Pentateuco"],
-    correctAnswer: "Novo Testamento",
+    question: "Na entrada de Jesus em Jerusalém, o que a multidão estendeu pelo caminho?",
+    options: ["Redes de pesca", "Vasos de barro", "Mantos e ramos de árvores", "Mesas e cadeiras"],
+    correctAnswer: "Mantos e ramos de árvores",
     explanation:
-      "Atos integra o Novo Testamento, como mostra o índice da edição. Na abertura, Jesus se apresenta vivo aos discípulos depois de seu sofrimento e fala sobre o testemunho que eles darão. Esse ponto de partida situa o relato; não é necessário ler os 28 capítulos para conferir a divisão em que o livro aparece.",
-    reference: "Atos 1:1-8",
+      "Mateus relata que a multidão estendia mantos pelo caminho e que outros cortavam ramos de árvores para espalhar na estrada. O povo acompanhava Jesus com aclamações. O texto de Mateus menciona ramos sem identificar a espécie da árvore.",
+    reference: "Mateus 21:6-9",
   },
   {
     id: 27,

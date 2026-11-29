@@ -424,6 +424,19 @@ export function MemoryGame() {
                   Ver outros jogos
                 </Link>
               </div>
+              <details className="mt-8 border-y border-[var(--border)] text-left">
+                <summary className="cursor-pointer py-4 font-bold text-[var(--navy)] focus-visible:outline-2 focus-visible:outline-offset-2">
+                  Conferir os pares desta rodada
+                </summary>
+                <dl className="divide-y divide-[var(--border)]">
+                  {mode.pairs.filter((pair) => matched.includes(pair.id)).map((pair) => (
+                    <div key={pair.id} className="py-4">
+                      <dt className="font-bold text-[var(--navy)]">{pair.first} — {pair.second}</dt>
+                      <dd className="mt-2 text-sm leading-6 text-[var(--muted)]">{pair.note}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
               <FeedbackPrompt game="jogo-da-memoria" label="jogo_da_memoria_result" />
             </div>
           </div>
