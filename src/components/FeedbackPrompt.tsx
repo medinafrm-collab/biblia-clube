@@ -2,7 +2,6 @@
 
 import { trackGameEvent, type GameId } from "@/lib/analytics";
 import { feedbackFormUrl } from "@/lib/feedbackForm";
-import { AppInterestDialog } from "./AppInterestDialog";
 
 type FeedbackPromptProps = {
   game: GameId;
@@ -10,11 +9,10 @@ type FeedbackPromptProps = {
   topic?: { id: string; name: string; journey: number };
 };
 
-export function FeedbackPrompt({ game, label, topic }: FeedbackPromptProps) {
+export function FeedbackPrompt({ game, label }: FeedbackPromptProps) {
 
   return (
     <>
-      {game === "quiz" && <AppInterestDialog topic={topic?.id} journey={topic?.journey} />}
     {feedbackFormUrl && (
     <div className="mt-8 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-5 text-left">
       <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--olive-dark)]">

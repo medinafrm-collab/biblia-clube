@@ -3,6 +3,13 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { loadTs } from './audit-loader.mjs';
 
+test('App interest survey stays disabled while optional feedback remains available', () => {
+  const prompt = readFileSync('src/components/FeedbackPrompt.tsx', 'utf8');
+  assert.doesNotMatch(prompt, /AppInterestDialog/);
+  assert.match(prompt, /href=\{feedbackFormUrl\}/);
+  assert.match(prompt, /feedback_open/);
+});
+
 const { quizQuestions } = loadTs('src/data/quizQuestions.ts');
 const { memoryGameModes } = loadTs('src/data/memoryGamePairs.ts');
 const { whoAmICharacters } = loadTs('src/data/whoAmICharacters.ts');
