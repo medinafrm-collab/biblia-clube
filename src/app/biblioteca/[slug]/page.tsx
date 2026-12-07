@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     image: `https://www.bibliaclube.com.br${article.image}`,
     dateModified: article.updatedAtISO,
     inLanguage: "pt-BR",
-    author: { "@type": "Organization", name: "Bíblia Clube", url: "https://www.bibliaclube.com.br/sobre" },
+    author: { "@type": "Person", name: "Fernando", url: "https://www.bibliaclube.com.br/sobre" },
     publisher: { "@type": "Organization", name: "Bíblia Clube" },
     mainEntityOfPage: url,
   };
@@ -203,8 +203,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   ))}
                 </ol>
                 <div className="mt-8 border-t border-[var(--border)] pt-6 text-sm leading-6 text-[var(--muted)]">
-                  <strong className="block text-[var(--navy)]">Autoria e revisão</strong>
-                  <p className="mt-2">Conteúdo preparado e revisado pelo projeto independente Bíblia Clube.</p>
+                  <strong className="block text-[var(--navy)]">Responsável</strong>
+                  <p className="mt-2">Curadoria e publicação de <Link href="/sobre" className="font-extrabold text-[var(--navy)]">Fernando</Link>, criador do Bíblia Clube.</p>
                   <p className="mt-3">Atualizado em {article.updatedAt}.</p>
                   <Link href="/como-produzimos-conteudos" className="mt-4 inline-flex font-extrabold text-[var(--olive-dark)] no-underline">Conheça os critérios editoriais →</Link>
                 </div>

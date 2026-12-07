@@ -222,7 +222,7 @@ export default async function DynamicPage({ params }: DynamicPageProps) {
                   </Link>
                 ))}
               </div>
-              <p className="mt-10 text-sm leading-6 text-[var(--muted)]">Conteúdo preparado e revisado pelo Bíblia Clube. As sugestões podem ser adaptadas à realidade e à faixa etária de cada grupo.</p>
+              <p className="mt-10 text-sm leading-6 text-[var(--muted)]">Curadoria e publicação de Fernando, criador do Bíblia Clube. As sugestões podem ser adaptadas à realidade e à faixa etária de cada grupo.</p>
             </div>
           </section>
         </article>
