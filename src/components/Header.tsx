@@ -76,7 +76,7 @@ export function Header() {
 
         <Link
           href="/quiz-biblico"
-          className="hidden min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--navy)] bg-[var(--navy)] px-5 text-sm font-extrabold text-white no-underline shadow-[0_12px_30px_rgba(23,60,77,0.18)] transition hover:-translate-y-0.5 hover:bg-[var(--navy-light)] lg:inline-flex"
+          className="hidden min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--navy)] bg-white px-5 text-sm font-extrabold text-[var(--navy)] no-underline shadow-[0_12px_30px_rgba(23,60,77,0.18)] transition hover:-translate-y-0.5 hover:bg-[var(--navy)] hover:text-white lg:inline-flex"
         >
           Jogar agora
           <span aria-hidden="true">→</span>
