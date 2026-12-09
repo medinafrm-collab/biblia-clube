@@ -24,6 +24,7 @@ export type EditorialArticle = {
   imageSource: string;
   updatedAt: string;
   updatedAtISO?: string;
+  isNew?: boolean;
   introduction: string[];
   sections: EditorialSection[];
   relatedPaths: string[];
@@ -1402,6 +1403,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...familyImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Em dezembro, muitos grupos querem fazer um encontro diferente, mas acabam repetindo a mesma leitura rápida antes do lanche. Este roteiro propõe outra coisa: olhar com calma para o que Lucas 2:1-20 realmente diz, perceber detalhes que costumam passar despercebidos e separar o texto bíblico das imagens que a tradição natalina acrescentou ao longo do tempo.",
       "A sessão dura cerca de 60 minutos e funciona com 5 a 20 pessoas, inclusive com crianças acompanhadas por adultos. Não é preciso imprimir nada: quem conduz lê as perguntas e o grupo confere as respostas na Bíblia. Os tempos são sugestões de organização, não medições feitas em grupos reais, e podem ser encurtados sem perder a conferência das referências.",
@@ -1490,6 +1492,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...gamesImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Uma gincana bíblica reúne várias provas curtas, disputadas por equipes, em um único evento. Bem planejada, ela mistura movimento, leitura e cooperação e costuma funcionar em datas especiais, retiros ou no encerramento de um semestre de Escola Bíblica. Mal planejada, vira correria, discussões sobre pontos e uma sensação de que só os que sabem mais participaram.",
       "Este artigo propõe um modelo de 90 minutos para 20 a 60 pessoas, divididas em quatro equipes. As cinco provas foram pensadas para que pessoas de idades e conhecimentos diferentes tenham algo a fazer em cada uma. Os tempos e as pontuações são sugestões para adaptar à realidade da sua igreja, não regras testadas em um evento específico.",
@@ -1570,6 +1573,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...groupStudyImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Rute é um dos livros mais curtos da Bíblia, com apenas quatro capítulos, e isso o torna ideal para um grupo que quer estudar um livro inteiro sem assumir um compromisso de meses. A história começa com fome, mudança e perdas, passa por um campo de cevada e termina numa genealogia que chega ao rei Davi. Em poucas páginas, aparecem temas como lealdade, trabalho, generosidade e o cuidado de Deus no cotidiano.",
       "Este plano divide o livro em quatro encontros de cerca de 45 minutos, um capítulo por vez. Cada encontro traz um resumo para quem conduz, três perguntas de observação com resposta no próprio texto, uma pergunta de conversa e uma atividade curta. O objetivo é que o grupo leia com atenção e descubra o texto, não que memorize respostas. Os tempos são sugestões e podem ser ajustados ao ritmo do grupo.",
@@ -1675,6 +1679,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...childrenGamesImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "As parábolas de Jesus usam coisas do dia a dia, como sementes, ovelhas e plantas, para falar de verdades sobre o Reino de Deus. Isso as torna um bom ponto de partida com crianças: elas reconhecem os objetos e conseguem acompanhar a história. O cuidado está em não transformar cada parábola numa lição de moral solta, nem em explicar demais a ponto de a história perder a graça.",
       "Este artigo propõe três encontros de cerca de 25 minutos para crianças de 5 a 10 anos, em sala de aula, culto infantil ou em casa. Cada encontro tem leitura, um objeto concreto, perguntas com resposta no texto e uma atividade. As sugestões de tempo e de idade são orientações gerais; quem conhece as crianças sabe ajustar melhor.",
@@ -1752,6 +1757,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...planningImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Muitos professores de Escola Bíblica Dominical recebem uma revista com a lição pronta e, mesmo assim, chegam ao domingo sem saber bem como conduzir a aula. Outros têm liberdade para escolher o texto e não sabem por onde começar. Nos dois casos, o desafio é o mesmo: transformar um trecho da Bíblia em uma conversa que ajude a turma a entender o texto, e não apenas ouvir uma exposição.",
       "Este artigo apresenta um método em cinco passos para preparar uma aula de cerca de 40 minutos. Para mostrar o método funcionando, cada passo é aplicado a um exemplo: Atos 6:1-7, a escolha dos sete para o serviço diário em Jerusalém. O método também funciona com a lição da revista, servindo como roteiro de preparação pessoal.",
@@ -1828,6 +1834,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...coupleImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Louça, compras, contas, horários, quem leva e quem busca: boa parte da vida a dois acontece em tarefas pequenas e repetidas. É um tema que todo casal reconhece, mas que pode ficar pesado se o encontro virar um tribunal sobre quem faz mais. Este roteiro propõe o contrário: um encontro leve, com uma leitura bíblica, um desafio em dupla sobre uma casa inventada e uma conversa que cada casal leva para casa, sem precisar relatar nada ao grupo.",
       "A proposta dura cerca de 50 minutos e funciona para grupos de três a dez casais. Ninguém precisa contar como divide as tarefas em casa, e o encontro não pretende dizer qual é o jeito certo de organizar uma rotina. Cada casal tem sua realidade de trabalho, saúde, filhos e horários. Os tempos sugeridos são uma referência para organizar o encontro.",
@@ -1908,6 +1915,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...couplesGroupImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Muitos pais cristãos querem conversar sobre a Bíblia com os filhos, mas não sabem como encaixar isso numa rotina cheia, ou se sentem inseguros por não serem professores. Este encontro de casais parte de uma ideia simples, tirada de Deuteronômio 6:7: as palavras de Deus podem estar presentes em casa, no caminho, ao deitar e ao levantar. Em vez de propor um culto doméstico longo, o encontro ajuda cada casal a planejar quatro momentos curtos, ligados à rotina que já existe.",
       "O encontro dura cerca de 50 minutos e não é uma aula sobre como educar filhos. Ninguém vai avaliar a criação de ninguém nem comparar famílias. Casais sem filhos, com filhos adultos ou que convivem com sobrinhos e afilhados também podem participar, planejando para as crianças com quem têm contato.",
@@ -1983,6 +1991,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...couplesGroupImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Em muitas células, uma única pessoa recebe, conduz a leitura, faz as perguntas, cuida do lanche, manda mensagens e lembra os aniversários. Funciona por um tempo, até que essa pessoa viaja, adoece ou simplesmente se cansa. Além do desgaste, o grupo perde a chance de ver outras pessoas crescerem servindo.",
       "Este artigo mostra como dividir funções dentro do grupo e como preparar um auxiliar ao longo de seis encontros, passando responsabilidades de forma gradual. O ponto de partida é um conselho antigo, registrado em Êxodo 18, quando Jetro observa Moisés atendendo o povo sozinho da manhã até a tarde. As sugestões aqui são práticas de organização; cada igreja tem suas próprias orientações sobre liderança, que devem ser seguidas.",
@@ -2063,6 +2072,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...discussionImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Muitas passagens bíblicas ganham sentido quando sabemos onde as coisas aconteceram. A fuga de Jonas fica mais clara quando vemos que Nínive estava a leste e Társis na direção oposta. A conversa de Jesus com a mulher samaritana fica mais rica quando percebemos que Samaria ficava no caminho entre a Judeia e a Galileia. Um mapa simples, usado no momento certo, ajuda o grupo a ver a história.",
       "Ao mesmo tempo, geografia bíblica pode virar uma aula cheia de nomes e datas que ninguém vai lembrar. Este artigo mostra como usar lugares de forma pontual, com quatro percursos prontos e uma atividade em que o grupo monta seu próprio mapa. Também indica cuidados com afirmações sobre locais cuja identificação ainda é debatida por estudiosos.",
@@ -2131,6 +2141,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     ...groupStudyImage,
     updatedAt: "9 de dezembro de 2026",
     updatedAtISO: "2026-12-09",
+    isNew: true,
     introduction: [
       "Os Salmos eram cantados e orados em conjunto, e muitos deles foram escritos para serem lidos em voz alta, com repetições e respostas. Mesmo assim, em muitos grupos, eles aparecem só como versículos soltos de encorajamento. Este encontro propõe outra forma de ler: perceber que há tipos diferentes de salmo, cada um com um jeito próprio de falar com Deus, e ler alguns deles inteiros, juntos.",
       "O roteiro usa quatro salmos curtos, um de cada tipo: louvor (Salmo 8), lamento (Salmo 13), confiança (Salmo 121) e gratidão (Salmo 136). A divisão em tipos é uma ferramenta de leitura usada por muitos estudiosos, não uma classificação do próprio livro, e alguns salmos misturam mais de um tipo. O encontro dura cerca de 50 minutos e funciona com 4 a 20 pessoas.",

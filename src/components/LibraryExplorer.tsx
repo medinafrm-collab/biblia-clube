@@ -100,7 +100,10 @@ export function LibraryExplorer({ items }: LibraryExplorerProps) {
                 className="group flex min-h-64 flex-col border-t border-[var(--border)] py-7 text-[var(--foreground)] no-underline transition hover:border-[var(--gold)]"
               >
                 <div className="flex items-center justify-between gap-4 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--olive-dark)]">
-                  <span>{item.type}</span>
+                  <span className="flex items-center gap-2">
+                    {item.type}
+                    {item.isNew && <span className="rounded bg-[#ffe08a] px-1.5 py-0.5 text-xs font-bold normal-case tracking-normal text-[var(--navy)]">Novo</span>}
+                  </span>
                   <span className="normal-case tracking-normal text-[var(--muted)]">{item.meta}</span>
                 </div>
                 <h3 className="mt-5 font-serif text-2xl leading-tight text-[var(--navy)] transition group-hover:text-[var(--olive-dark)]">
