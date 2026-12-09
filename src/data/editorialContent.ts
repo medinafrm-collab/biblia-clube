@@ -68,6 +68,34 @@ const coupleImage = {
     "https://www.pexels.com/photo/black-couple-sitting-at-table-in-apartment-and-talking-6578997/",
 };
 
+const groupStudyImage = {
+  image: "/images/editorial/grupo-estudo-mesa-preta.webp",
+  imageAlt: "Grupo de diferentes idades reunido à mesa para estudar a Bíblia",
+  imageCredit: "Imagem criada para o Bíblia Clube",
+  imageSource: "/como-produzimos-conteudos",
+};
+
+const childrenGamesImage = {
+  image: "/images/editorial/criancas-jogando-com-biblia-tablet.webp",
+  imageAlt: "Crianças relacionando cartas em uma mesa com Bíblia e tablet",
+  imageCredit: "Imagem criada para o Bíblia Clube",
+  imageSource: "/como-produzimos-conteudos",
+};
+
+const planningImage = {
+  image: "/images/editorial/roteiro-folhas.webp",
+  imageAlt: "Folhas impressas com um roteiro de encontro ao lado de uma Bíblia",
+  imageCredit: "Imagem criada para o Bíblia Clube",
+  imageSource: "/como-produzimos-conteudos",
+};
+
+const couplesGroupImage = {
+  image: "/images/editorial/casal-encontro-noturno.webp",
+  imageAlt: "Casal conduzindo uma conversa bíblica com adultos reunidos à mesa em um encontro noturno",
+  imageCredit: "Imagem criada para o Bíblia Clube",
+  imageSource: "/como-produzimos-conteudos",
+};
+
 const editorialArticleDrafts: EditorialArticle[] = [
   {
     slug: "como-montar-uma-noite-de-jogos-biblicos",
@@ -1361,6 +1389,809 @@ const editorialArticleDrafts: EditorialArticle[] = [
       },
     ],
       relatedPaths: ["/guias/dinamicas-biblicas-para-jovens", "/dinamicas-para-celulas/amizades-que-edificam", "/monte-seu-encontro"],
+  },
+  {
+    slug: "encontro-de-natal-com-lucas-2",
+    title: "Encontro de Natal em grupo com Lucas 2",
+    eyebrow: "Roteiro de época",
+    summary:
+      "Um encontro de 60 minutos para dezembro, com leitura de Lucas 2:1-20, rodada de perguntas com gabarito, linha do tempo da narrativa e comparação com Mateus 2.",
+    audience: "Células, famílias e grupos",
+    category: "Datas especiais",
+    readTime: "6 min de leitura",
+    ...familyImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Em dezembro, muitos grupos querem fazer um encontro diferente, mas acabam repetindo a mesma leitura rápida antes do lanche. Este roteiro propõe outra coisa: olhar com calma para o que Lucas 2:1-20 realmente diz, perceber detalhes que costumam passar despercebidos e separar o texto bíblico das imagens que a tradição natalina acrescentou ao longo do tempo.",
+      "A sessão dura cerca de 60 minutos e funciona com 5 a 20 pessoas, inclusive com crianças acompanhadas por adultos. Não é preciso imprimir nada: quem conduz lê as perguntas e o grupo confere as respostas na Bíblia. Os tempos são sugestões de organização, não medições feitas em grupos reais, e podem ser encurtados sem perder a conferência das referências.",
+    ],
+    sections: [
+      {
+        heading: "O que preparar antes do encontro",
+        bullets: [
+          "Leia Lucas 2:1-20 e Mateus 2:1-12 na tradução que o grupo costuma usar. As perguntas deste artigo foram conferidas na tradução Almeida usada no site; outras traduções podem trocar palavras, mas não os fatos perguntados.",
+          "Separe Bíblias ou aplicativos para pelo menos uma pessoa a cada três participantes. Um celular para quem conduz é suficiente se o grupo preferir ouvir a leitura.",
+          "Escreva em uma folha ou anotação os sete acontecimentos da linha do tempo, já embaralhados (veja a seção abaixo). Se preferir, apenas leia em voz alta.",
+          "Combine com antecedência quem vai ler. Ninguém precisa ler em público se não quiser, e a leitura pode ser feita inteira por quem conduz.",
+          "Se houver lanche ou troca de lembranças, deixe para o fim. O roteiro não depende de decoração, presépio ou música, embora nada disso atrapalhe.",
+        ],
+      },
+      {
+        heading: "Roteiro de sessenta minutos",
+        schedule: [
+          { time: "0–8 min", title: "Chegada e pergunta de abertura", text: "Pergunte: 'Que imagem do Natal vem primeiro à sua cabeça?'. Ouça algumas respostas sem corrigir ninguém. Explique que o encontro vai comparar essas imagens com o texto de Lucas." },
+          { time: "8–18 min", title: "Leitura de Lucas 2:1-20", text: "Leia o texto em três partes: viagem e nascimento (1-7), anúncio aos pastores (8-14) e visita dos pastores (15-20). Faça uma pausa curta entre as partes." },
+          { time: "18–33 min", title: "Rodada de perguntas", text: "Use as seis perguntas com gabarito abaixo. Divida o grupo em duas equipes ou jogue todos juntos. Dê tempo para consultar o texto antes de revelar a resposta." },
+          { time: "33–45 min", title: "Linha do tempo", text: "As equipes colocam em ordem os sete acontecimentos e conferem nos versículos. Quem terminar primeiro não ganha pontos extras; o objetivo é conferir." },
+          { time: "45–55 min", title: "O que está em Mateus 2", text: "Leia Mateus 2:1-2 e 2:9-11 e compare: magos, estrela, casa e presentes aparecem em Mateus, não em Lucas. Use as perguntas de conversa da última seção." },
+          { time: "55–60 min", title: "Encerramento", text: "Releia Lucas 2:14 e 2:19. Quem quiser pode encerrar com uma oração breve ou um cântico conhecido do grupo." },
+        ],
+        note: "Se o tempo for curto, mantenha a leitura e a rodada de perguntas e deixe a linha do tempo para outro dia. Não corte a conferência das respostas no texto.",
+      },
+      {
+        heading: "Seis perguntas com gabarito",
+        paragraphs: [
+          "Leia a pergunta e as alternativas. Depois da escolha, peça que alguém localize o versículo antes de revelar a resposta. A explicação ajuda quem conduz a comentar sem improvisar.",
+        ],
+        steps: [
+          { title: "1. Por que José e Maria foram a Belém?", text: "A) Para visitar parentes; B) Para se registrar no recenseamento; C) Para participar de uma festa. Resposta: B. Lucas 2:1-5 fala de um decreto de César Augusto para que todos se registrassem, cada um em sua cidade. José era da casa e família de Davi, por isso foi a Belém, chamada cidade de Davi." },
+          { title: "2. De onde José e Maria saíram?", text: "A) Nazaré, na Galileia; B) Jerusalém; C) Jericó. Resposta: A. O versículo 4 diz que José subiu da Galileia, da cidade de Nazaré, à Judeia. Vale mostrar num mapa que a viagem ia do norte para o sul." },
+          { title: "3. Onde o menino foi deitado?", text: "A) Num berço emprestado; B) Numa manjedoura; C) Numa cama da hospedaria. Resposta: B. O versículo 7 explica que não havia lugar para eles na hospedaria. Manjedoura é o cocho onde se coloca comida para os animais." },
+          { title: "4. Quem recebeu o primeiro anúncio do nascimento, segundo Lucas?", text: "A) Pastores que vigiavam o rebanho; B) Sacerdotes do templo; C) O rei Herodes. Resposta: A. Lucas 2:8-11 descreve pastores no campo, durante a noite. Herodes aparece em Mateus 2, não neste trecho." },
+          { title: "5. Qual foi o sinal dado aos pastores?", text: "A) Uma estrela parada sobre a casa; B) Um menino envolto em panos, deitado numa manjedoura; C) Um anjo esperando na porta. Resposta: B. O versículo 12 traz o sinal. A estrela pertence ao relato de Mateus 2:9, que fala dos magos." },
+          { title: "6. O que Maria fez com tudo o que ouviu?", text: "A) Contou a todos na cidade; B) Guardava essas palavras e as considerava no coração; C) Escreveu uma carta à família. Resposta: B. Lucas 2:19 contrasta os pastores, que contaram o que tinham ouvido, com Maria, que guardava e refletia." },
+        ],
+        reference: "Lucas 2:1-20",
+      },
+      {
+        heading: "Linha do tempo: coloque em ordem",
+        paragraphs: [
+          "Leia os acontecimentos misturados e peça que as equipes proponham a ordem. Depois, confiram juntos seguindo o texto. Um detalhe que vale destacar na conferência: no relato de Lucas, o anúncio aos pastores acontece depois do nascimento, e não antes.",
+          "Acontecimentos misturados: (A) Os pastores voltam louvando a Deus; (B) Sai o decreto de César Augusto; (C) Um anjo aparece aos pastores no campo; (D) José e Maria viajam de Nazaré a Belém; (E) Os pastores encontram Maria, José e o menino; (F) Maria dá à luz e deita o menino na manjedoura; (G) Uma multidão celestial louva a Deus.",
+          "Gabarito: B (versículo 1), D (4-5), F (6-7), C (8-10), G (13-14), E (16), A (20). Se alguma equipe colocar a multidão celestial antes do anjo, releia os versículos 9 a 13: o anjo fala primeiro e a multidão aparece 'no mesmo instante' com ele, depois do anúncio.",
+        ],
+      },
+      {
+        heading: "Lucas e Mateus: o que cada evangelho conta",
+        paragraphs: [
+          "Boa parte das imagens de Natal junta os dois relatos numa só cena. Isso não é um problema, mas o encontro fica mais rico quando o grupo percebe o que vem de cada texto. Lucas conta a viagem, a manjedoura, os pastores e os anjos. Mateus conta a visita dos magos, a estrela, a reação de Herodes e os presentes.",
+          "Mateus 2:11 diz que os magos entraram na casa e encontraram o menino com Maria. O texto cita três presentes (ouro, incenso e mirra), mas não diz quantos magos eram. O número três é uma tradição posterior, provavelmente ligada à quantidade de presentes. Vale dizer isso com leveza, sem ridicularizar quem sempre imaginou a cena assim.",
+        ],
+        questions: [
+          "Qual detalhe de Lucas 2 você não tinha percebido antes?",
+          "Por que você acha que os pastores 'foram apressadamente' (versículo 16)?",
+          "O que muda quando lemos os dois relatos separadamente antes de juntá-los?",
+          "Que frase do texto você gostaria de levar para casa nesta semana?",
+        ],
+        reference: "Mateus 2:1-12",
+      },
+      {
+        heading: "Adaptações para crianças e grupos grandes",
+        bullets: [
+          "Com crianças pequenas, use apenas as perguntas 3, 4 e 5 e peça que elas mostrem com gestos: embrulhar um bebê, vigiar ovelhas, apontar para o céu. Um adulto lê o texto em voz alta.",
+          "Com mais de 15 pessoas, forme equipes de quatro ou cinco e peça que cada equipe tenha alguém com a Bíblia aberta. Ouça só uma resposta por pergunta para não estender demais.",
+          "Se quiser usar um jogo digital depois, o Quiz sobre Jesus e os Evangelhos e o Quem sou eu? funcionam bem como segunda parte, mas não trazem necessariamente perguntas sobre o Natal.",
+          "Para um grupo que já conhece bem o texto, troque a linha do tempo por uma pergunta aberta: 'Quem, em Lucas 2, recebe uma notícia e precisa decidir o que fazer com ela?'.",
+        ],
+      },
+    ],
+    relatedPaths: ["/quiz-biblico/jesus-e-evangelhos", "/quem-sou-eu", "/biblioteca/culto-domestico-com-criancas"],
+  },
+  {
+    slug: "como-organizar-uma-gincana-biblica",
+    title: "Como organizar uma gincana bíblica",
+    eyebrow: "Eventos em equipe",
+    summary:
+      "Planejamento de uma gincana de 90 minutos com cinco provas cooperativas, regras de pontuação, funções da equipe organizadora e cuidados com segurança e inclusão.",
+    audience: "Igrejas, grupos de jovens e EBD",
+    category: "Jogos bíblicos",
+    readTime: "5 min de leitura",
+    ...gamesImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Uma gincana bíblica reúne várias provas curtas, disputadas por equipes, em um único evento. Bem planejada, ela mistura movimento, leitura e cooperação e costuma funcionar em datas especiais, retiros ou no encerramento de um semestre de Escola Bíblica. Mal planejada, vira correria, discussões sobre pontos e uma sensação de que só os que sabem mais participaram.",
+      "Este artigo propõe um modelo de 90 minutos para 20 a 60 pessoas, divididas em quatro equipes. As cinco provas foram pensadas para que pessoas de idades e conhecimentos diferentes tenham algo a fazer em cada uma. Os tempos e as pontuações são sugestões para adaptar à realidade da sua igreja, não regras testadas em um evento específico.",
+    ],
+    sections: [
+      {
+        heading: "Antes de tudo: defina objetivo, público e espaço",
+        paragraphs: [
+          "Comece respondendo três perguntas. Qual é o objetivo da gincana: integrar novos membros, revisar um livro estudado ou celebrar uma data? Quem vai participar: só jovens, famílias inteiras, crianças com adultos? Onde vai acontecer: salão, pátio, sala de aula? As respostas mudam o tipo de prova. Uma prova de corrida não faz sentido num salão com cadeiras fixas, e uma prova de leitura longa não funciona com crianças de seis anos.",
+          "Se a gincana revisar um conteúdo, escolha um recorte bíblico definido, por exemplo o livro de Rute ou as parábolas de Lucas 15. Isso permite que todas as perguntas sejam conferidas no texto e evita discussões sobre detalhes que não estão na Bíblia.",
+        ],
+      },
+      {
+        heading: "Monte a equipe organizadora",
+        steps: [
+          { title: "Coordenação geral", text: "Uma pessoa controla o tempo, anuncia as provas e decide dúvidas de regra. Ela não participa de nenhuma equipe." },
+          { title: "Juízes de prova", text: "Uma ou duas pessoas por prova conferem as respostas no gabarito e registram os pontos. É bom que tenham lido o texto bíblico antes." },
+          { title: "Placar", text: "Uma pessoa recebe os pontos de cada prova e atualiza o placar geral, em papel ou numa planilha. Divulgue o placar entre as provas, não durante." },
+          { title: "Apoio e segurança", text: "Pelo menos um adulto fica atento a crianças, água, saídas e primeiros socorros. Em eventos com menores, siga as regras de cuidado da sua igreja." },
+        ],
+        note: "Uma gincana de quatro equipes precisa de pelo menos quatro organizadores. Com menos gente, reduza o número de provas simultâneas.",
+      },
+      {
+        heading: "Cinco provas para um evento de 90 minutos",
+        schedule: [
+          { time: "0–10 min", title: "Abertura e formação das equipes", text: "Forme as equipes por sorteio ou por cores, misturando idades. Cada equipe escolhe um nome bíblico e um representante para levar respostas." },
+          { time: "10–25 min", title: "Prova 1: caça ao versículo", text: "O juiz lê uma referência (por exemplo, Rute 1:16). A equipe encontra o versículo e lê a primeira frase em voz alta. Cinco referências, 2 pontos cada." },
+          { time: "25–40 min", title: "Prova 2: quem sou eu?", text: "O juiz lê até três pistas sobre um personagem. Acertar na primeira pista vale 3 pontos; na segunda, 2; na terceira, 1. Use o jogo Quem sou eu? do site ou pistas próprias com referência." },
+          { time: "40–55 min", title: "Prova 3: cena em ordem", text: "Cada equipe recebe seis acontecimentos de uma narrativa, embaralhados em tiras de papel ou lidos em voz alta. A ordem correta conferida no texto vale 10 pontos; cada acontecimento fora do lugar desconta 1." },
+          { time: "55–70 min", title: "Prova 4: mímica bíblica", text: "Um voluntário da equipe representa uma cena sem falar (Davi e Golias, a pesca maravilhosa, a arca de Noé). A equipe tem um minuto para adivinhar. Cada acerto vale 3 pontos." },
+          { time: "70–80 min", title: "Prova 5: missão coletiva", text: "Todas as equipes juntas precisam montar, em dez minutos, uma lista de 20 personagens bíblicos diferentes, sem repetir. Se conseguirem, todas ganham 5 pontos. A prova termina a gincana com cooperação, não com disputa." },
+          { time: "80–90 min", title: "Placar e encerramento", text: "Anuncie o resultado, agradeça os organizadores e, se quiser, leia Neemias 4:6 sobre o povo que trabalhou junto na reconstrução do muro." },
+        ],
+        note: "Os tempos incluem explicação e conferência. Se uma prova atrasar, reduza o número de itens da próxima em vez de apressar a conferência.",
+      },
+      {
+        heading: "Regras que evitam brigas",
+        bullets: [
+          "Anuncie todas as regras de pontuação antes da primeira prova e não as mude durante o evento. Se surgir uma situação não prevista, a coordenação decide e explica o motivo.",
+          "Respostas são conferidas no texto bíblico, não na memória do juiz. Tenha o gabarito escrito com a referência ao lado.",
+          "Não dê pontos por animação, grito de guerra ou fantasia, a não ser que isso esteja combinado desde o início e valha igual para todas.",
+          "Evite provas que dependam de força física, velocidade de corrida ou comer algo, porque deixam de fora pessoas com limitações e geram riscos desnecessários.",
+          "Não use castigos, prendas constrangedoras ou exposição de quem errou. Errar faz parte do jogo.",
+          "Combine um sinal de silêncio, como mão levantada, para retomar a atenção sem precisar gritar.",
+        ],
+      },
+      {
+        heading: "Inclusão: todos com algo para fazer",
+        paragraphs: [
+          "Em uma gincana, é comum que as mesmas pessoas respondam tudo. Para evitar isso, defina que cada prova seja respondida por um representante diferente, ou que a resposta seja dada por quem ainda não falou. Crianças podem ser responsáveis por encontrar a página, adolescentes por ler, adultos por anotar. Quem não quer se expor pode ajudar na consulta sem precisar falar em público.",
+          "Romanos 12:4-5 compara a comunidade a um corpo com muitos membros, cada um com sua função. É uma boa leitura para a abertura, desde que não seja usada para cobrar participação de quem prefere ficar mais quieto.",
+        ],
+        reference: "Neemias 4:6; Romanos 12:4-5",
+      },
+      {
+        heading: "Checklist da semana anterior",
+        questions: [
+          "O recorte bíblico está definido e todos os gabaritos têm referência?",
+          "Cada prova tem um juiz que leu as regras e o texto?",
+          "O espaço comporta as provas sem risco de quedas ou esbarrões?",
+          "Há água, um adulto responsável pelas crianças e uma saída livre?",
+          "O placar está pronto e a regra de desempate está escrita (por exemplo, uma pergunta extra)?",
+          "Existe um plano B se faltar internet ou energia?",
+        ],
+      },
+    ],
+    relatedPaths: ["/modo-grupo", "/quem-sou-eu", "/materiais/folha-de-pontuacao"],
+  },
+  {
+    slug: "estudo-de-rute-em-quatro-encontros",
+    title: "Estudo de Rute em quatro encontros",
+    eyebrow: "Plano de estudo",
+    summary:
+      "Um capítulo por encontro, com resumo, perguntas de observação com resposta no texto, contexto cultural essencial e uma atividade curta para cada sessão de 45 minutos.",
+    audience: "Células e grupos de estudo",
+    category: "Estudo bíblico",
+    readTime: "6 min de leitura",
+    ...groupStudyImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Rute é um dos livros mais curtos da Bíblia, com apenas quatro capítulos, e isso o torna ideal para um grupo que quer estudar um livro inteiro sem assumir um compromisso de meses. A história começa com fome, mudança e perdas, passa por um campo de cevada e termina numa genealogia que chega ao rei Davi. Em poucas páginas, aparecem temas como lealdade, trabalho, generosidade e o cuidado de Deus no cotidiano.",
+      "Este plano divide o livro em quatro encontros de cerca de 45 minutos, um capítulo por vez. Cada encontro traz um resumo para quem conduz, três perguntas de observação com resposta no próprio texto, uma pergunta de conversa e uma atividade curta. O objetivo é que o grupo leia com atenção e descubra o texto, não que memorize respostas. Os tempos são sugestões e podem ser ajustados ao ritmo do grupo.",
+    ],
+    sections: [
+      {
+        heading: "Como cada encontro está organizado",
+        schedule: [
+          { time: "0–5 min", title: "Retomada", text: "Do segundo encontro em diante, alguém resume em duas frases o capítulo anterior. Quem conduz completa se faltar algo importante." },
+          { time: "5–15 min", title: "Leitura do capítulo", text: "Leiam o capítulo inteiro. Os capítulos de Rute têm entre 18 e 23 versículos, então a leitura leva de 4 a 6 minutos." },
+          { time: "15–30 min", title: "Perguntas de observação", text: "Use as três perguntas do encontro. Cada uma tem resposta no texto, com o versículo indicado para conferência." },
+          { time: "30–40 min", title: "Conversa e atividade", text: "Faça a pergunta de conversa e a atividade sugerida. Ninguém precisa compartilhar histórias pessoais." },
+          { time: "40–45 min", title: "Encerramento", text: "Anuncie o capítulo do próximo encontro e, se o grupo quiser, termine com oração." },
+        ],
+        note: "Se o grupo se reúne a cada quinze dias, sugira que as pessoas leiam o capítulo seguinte em casa. Não cobre a leitura prévia: o encontro sempre começa lendo o texto junto.",
+      },
+      {
+        heading: "Encontro 1: a volta para Belém (Rute 1)",
+        paragraphs: [
+          "Resumo para quem conduz: por causa da fome, Elimeleque leva a esposa Noemi e os dois filhos de Belém para Moabe. Lá, os filhos se casam com duas moabitas, Orfa e Rute. Elimeleque e os filhos morrem. Noemi decide voltar a Belém e pede que as noras voltem para suas famílias. Orfa volta; Rute insiste em acompanhar a sogra. As duas chegam a Belém no início da colheita da cevada.",
+          "Contexto útil: Moabe ficava a leste do mar Morto, e havia tensões antigas entre moabitas e israelitas. Isso torna mais forte a decisão de Rute de dizer 'teu povo será meu povo'.",
+        ],
+        steps: [
+          { title: "Por que a família saiu de Belém?", text: "Porque houve fome na terra (versículo 1). Vale observar a ironia: Belém significa 'casa do pão'." },
+          { title: "O que Orfa e Rute fizeram quando Noemi pediu que voltassem?", text: "Orfa beijou a sogra e voltou; Rute ficou com ela (versículo 14). O texto não critica Orfa, que fez o que Noemi pediu." },
+          { title: "Que nome Noemi pede para ser chamada ao chegar a Belém?", text: "Mara, porque, segundo ela, o Todo-Poderoso a encheu de amargura (versículo 20)." },
+        ],
+        questions: [
+          "Conversa: o que a resposta de Rute nos versículos 16 e 17 mostra sobre lealdade?",
+        ],
+        reference: "Rute 1:1-22",
+      },
+      {
+        heading: "Encontro 2: no campo de Boaz (Rute 2)",
+        paragraphs: [
+          "Resumo para quem conduz: Rute vai ao campo recolher espigas deixadas pelos ceifeiros e, sem saber, chega ao campo de Boaz, parente de Elimeleque. Boaz sabe o que ela fez por Noemi, a protege, oferece comida e manda os trabalhadores deixarem espigas a mais para ela. À noite, Noemi reconhece Boaz como um parente com direito de resgate.",
+          "Contexto útil: a lei de Israel mandava não colher os cantos do campo nem recolher o que caía, deixando isso para o pobre e o estrangeiro (Levítico 19:9-10). Rute, pobre e estrangeira, se encaixa nas duas condições.",
+        ],
+        steps: [
+          { title: "Quanto Rute recolheu no primeiro dia?", text: "Cerca de um efa de cevada (versículo 17), uma quantidade generosa para um dia de trabalho de alguém que apenas recolhia sobras." },
+          { title: "Por que Boaz tratou Rute com favor?", text: "Porque soube de tudo o que ela fez pela sogra depois da morte do marido e de ela ter deixado sua terra (versículo 11)." },
+          { title: "O que Boaz mandou os trabalhadores fazerem?", text: "Deixar Rute colher entre os feixes e até tirar espigas de propósito para ela, sem envergonhá-la (versículos 15 e 16)." },
+        ],
+        questions: [
+          "Conversa: que gestos de cuidado aparecem neste capítulo, e quem os pratica?",
+        ],
+        reference: "Rute 2:1-23; Levítico 19:9-10",
+      },
+      {
+        heading: "Encontro 3: na eira (Rute 3)",
+        paragraphs: [
+          "Resumo para quem conduz: Noemi orienta Rute a ir à eira, onde Boaz separava a cevada, e se deitar aos pés dele. À meia-noite, Boaz acorda, e Rute pede que ele estenda a capa sobre ela, porque ele é parente próximo. Boaz aceita, mas explica que há outro parente mais próximo, que tem prioridade. Ele envia Rute para casa com seis medidas de cevada.",
+          "Contexto útil: o pedido de Rute é uma proposta de casamento dentro do costume do resgate familiar, em que um parente assumia a responsabilidade pela terra e pela família de quem tinha morrido. A cena é delicada e cheia de costumes antigos. Com grupos de adolescentes ou crianças, explique o sentido geral sem se demorar em detalhes.",
+        ],
+        steps: [
+          { title: "O que Rute pede a Boaz?", text: "Que ele estenda a borda da capa sobre ela, porque ele é parente próximo (versículo 9)." },
+          { title: "Por que Boaz não resolve tudo naquela noite?", text: "Porque havia um parente mais próximo do que ele, com direito anterior (versículo 12)." },
+          { title: "O que Boaz diz sobre a reputação de Rute?", text: "Que toda a cidade sabe que ela é uma mulher virtuosa (versículo 11)." },
+        ],
+        questions: [
+          "Conversa: como Boaz mostra respeito pela lei e pelas pessoas envolvidas neste capítulo?",
+        ],
+        reference: "Rute 3:1-18",
+      },
+      {
+        heading: "Encontro 4: na porta da cidade (Rute 4)",
+        paragraphs: [
+          "Resumo para quem conduz: Boaz vai à porta da cidade, chama o parente mais próximo e dez anciãos como testemunhas. O parente quer a terra, mas desiste quando sabe que terá de assumir também Rute. O negócio é confirmado com a entrega de uma sandália. Boaz se casa com Rute, nasce Obede, e as mulheres de Belém celebram com Noemi. O livro termina com a genealogia que vai de Perez a Davi.",
+          "Contexto útil: a porta da cidade era o lugar onde se resolviam negócios e questões jurídicas diante de testemunhas. Rute aparece também na genealogia de Jesus em Mateus 1:5.",
+        ],
+        steps: [
+          { title: "Quantos anciãos Boaz chamou como testemunhas?", text: "Dez (versículo 2)." },
+          { title: "Como o parente confirmou que desistia do resgate?", text: "Tirou a sandália e a entregou, segundo o costume da época (versículos 7 e 8)." },
+          { title: "Quem é Obede, segundo o final do livro?", text: "O filho de Boaz e Rute, pai de Jessé, que é pai de Davi (versículo 17)." },
+        ],
+        questions: [
+          "Conversa: compare a Noemi do capítulo 1, que se chamou de Mara, com a cena dos versículos 14 a 17. O que mudou?",
+        ],
+        reference: "Rute 4:1-22; Mateus 1:5",
+      },
+      {
+        heading: "Atividades curtas para cada encontro",
+        bullets: [
+          "Encontro 1: desenhem juntos um mapa simples com Belém e Moabe e o mar Morto entre eles. O objetivo é visualizar a viagem, não acertar escalas.",
+          "Encontro 2: façam uma lista no papel com as três pessoas que mais falam no capítulo e uma frase de cada uma.",
+          "Encontro 3: proponha uma pergunta de 'verdadeiro ou falso' preparada pelo grupo, com a referência ao lado, para usar no encontro seguinte.",
+          "Encontro 4: montem a linha de gerações dos versículos 18 a 22 em voz alta, cada pessoa lendo um nome. Termine com a pergunta 'que personagem do livro mais chamou sua atenção?'.",
+          "Depois do último encontro, o Quiz sobre mulheres da Bíblia pode servir como revisão divertida, embora não traga apenas perguntas sobre Rute.",
+        ],
+      },
+    ],
+    relatedPaths: ["/quiz-biblico/mulheres-da-biblia", "/biblioteca/plano-de-quatro-encontros-em-marcos", "/materiais/roteiro-de-encontro"],
+  },
+  {
+    slug: "parabolas-para-criancas-em-tres-encontros",
+    title: "Parábolas para crianças em três encontros curtos",
+    eyebrow: "Ensino infantil",
+    summary:
+      "Três sessões de 25 minutos para crianças de 5 a 10 anos com o semeador, a ovelha perdida e o grão de mostarda: leitura, objeto concreto, perguntas simples e atividade.",
+    audience: "Professores de crianças e famílias",
+    category: "Crianças",
+    readTime: "5 min de leitura",
+    ...childrenGamesImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "As parábolas de Jesus usam coisas do dia a dia, como sementes, ovelhas e plantas, para falar de verdades sobre o Reino de Deus. Isso as torna um bom ponto de partida com crianças: elas reconhecem os objetos e conseguem acompanhar a história. O cuidado está em não transformar cada parábola numa lição de moral solta, nem em explicar demais a ponto de a história perder a graça.",
+      "Este artigo propõe três encontros de cerca de 25 minutos para crianças de 5 a 10 anos, em sala de aula, culto infantil ou em casa. Cada encontro tem leitura, um objeto concreto, perguntas com resposta no texto e uma atividade. As sugestões de tempo e de idade são orientações gerais; quem conhece as crianças sabe ajustar melhor.",
+    ],
+    sections: [
+      {
+        heading: "Princípios para ensinar parábolas a crianças",
+        bullets: [
+          "Leia o texto bíblico, mesmo que depois conte com suas palavras. As crianças precisam saber que a história vem da Bíblia, não da imaginação do professor.",
+          "Conte primeiro a história e só depois explique. Deixe a criança imaginar a cena antes de ouvir o significado.",
+          "Quando o próprio Jesus explica a parábola, como no caso do semeador, use a explicação dele. Quando não explica, ofereça uma ideia principal simples e evite inventar significados para cada detalhe.",
+          "Faça perguntas que a criança consiga responder olhando para a história: 'Onde caiu a semente?' funciona melhor que 'O que essa parábola significa para você?'.",
+          "Evite usar as parábolas para assustar ou para comparar crianças ('você é o terreno de pedras'). O objetivo é conhecer Jesus e o que ele ensinou.",
+        ],
+      },
+      {
+        heading: "Encontro 1: o semeador (Marcos 4:3-8 e 14-20)",
+        schedule: [
+          { time: "0–5 min", title: "Objeto", text: "Mostre um punhado de sementes (feijão, milho ou alpiste) e pergunte: 'O que precisa acontecer para uma semente virar planta?'." },
+          { time: "5–10 min", title: "História", text: "Leia Marcos 4:3-8 devagar. Enquanto lê, aponte quatro lugares desenhados no chão ou no quadro: caminho, pedras, espinhos e terra boa." },
+          { time: "10–17 min", title: "Perguntas", text: "Onde caíram as sementes? (quatro lugares). O que aconteceu com a semente do caminho? (os pássaros comeram, versículo 4). Em qual terreno a semente deu fruto? (na terra boa, versículo 8)." },
+          { time: "17–25 min", title: "Explicação e atividade", text: "Leia uma frase da explicação de Jesus: 'O semeador semeia a palavra' (versículo 14). Diga que a terra boa representa quem ouve, recebe e dá fruto (versículo 20). Depois, cada criança planta uma semente num copinho com algodão ou terra para levar para casa." },
+        ],
+        note: "Para os menores, basta saber que a semente é a palavra de Deus e que Jesus quer que ela cresça em nós. Os maiores podem ler os versículos 15 a 19 com ajuda.",
+        reference: "Marcos 4:3-8; Marcos 4:14-20",
+      },
+      {
+        heading: "Encontro 2: a ovelha perdida (Lucas 15:3-7)",
+        schedule: [
+          { time: "0–5 min", title: "Objeto e brincadeira", text: "Antes de as crianças chegarem, esconda uma ovelhinha de papel ou de pelúcia na sala. Conte que o pastor perdeu uma ovelha e peça ajuda para procurá-la." },
+          { time: "5–10 min", title: "História", text: "Com a ovelha encontrada, leia Lucas 15:4-6. Mostre os números: cem ovelhas, uma perdida, noventa e nove que ficaram." },
+          { time: "10–17 min", title: "Perguntas", text: "Quantas ovelhas o pastor tinha? (cem, versículo 4). O que ele fez quando encontrou a perdida? (colocou nos ombros, com alegria, versículo 5). Quem ele chamou para comemorar? (amigos e vizinhos, versículo 6)." },
+          { time: "17–25 min", title: "Explicação e atividade", text: "Leia o versículo 7 e explique que Jesus fala da alegria no céu quando alguém volta para Deus. Cada criança faz uma ovelha com algodão colado num papel e escreve ou copia 'Alegrai-vos comigo' (versículo 6)." },
+        ],
+        note: "Lucas 15:1-2 mostra que Jesus contou essa parábola respondendo a quem criticava sua convivência com pecadores. Com crianças maiores, vale mencionar esse contexto.",
+        reference: "Lucas 15:1-7",
+      },
+      {
+        heading: "Encontro 3: o grão de mostarda (Mateus 13:31-32)",
+        schedule: [
+          { time: "0–5 min", title: "Objeto", text: "Mostre sementes de mostarda (vendidas como tempero em mercados) ao lado de uma semente maior, como feijão. Peça que as crianças adivinhem qual vira a planta maior." },
+          { time: "5–10 min", title: "História", text: "Leia Mateus 13:31-32. É a parábola mais curta das três, então leia duas vezes." },
+          { time: "10–17 min", title: "Perguntas", text: "Com o que Jesus compara o Reino dos céus? (um grão de mostarda, versículo 31). O que acontece quando a semente cresce? (fica maior que as hortaliças e vira árvore, versículo 32). Quem vem morar nos ramos? (as aves do céu, versículo 32)." },
+          { time: "17–25 min", title: "Explicação e atividade", text: "Explique que o Reino de Deus começa pequeno e cresce de um jeito que surpreende. Desenhem juntos uma árvore grande num papel pardo, com uma semente pequena no pé, e cada criança desenha um passarinho nos galhos." },
+        ],
+        note: "Algumas crianças perguntam se a mostarda é mesmo a menor semente do mundo. Uma resposta honesta: Jesus usou uma semente que seus ouvintes conheciam como muito pequena para mostrar o contraste entre o começo e o resultado.",
+        reference: "Mateus 13:31-32",
+      },
+      {
+        heading: "Adaptações por idade",
+        steps: [
+          { title: "5 e 6 anos", text: "Foque na história e no objeto. Use uma pergunta por vez e aceite respostas com gestos. A atividade manual pode ocupar mais tempo do que a conversa." },
+          { title: "7 e 8 anos", text: "Peça que uma criança encontre o versículo com ajuda. Faça as três perguntas e acrescente 'qual parte da história você mais gostou?'." },
+          { title: "9 e 10 anos", text: "Deixe as crianças lerem em voz alta, se quiserem. No terceiro encontro, compare as três parábolas: o que elas têm em comum? (todas falam de coisas da natureza ou do campo para ensinar sobre Deus)." },
+        ],
+      },
+      {
+        heading: "Para continuar em casa",
+        paragraphs: [
+          "Ao final de cada encontro, envie aos pais ou responsáveis a referência bíblica e uma pergunta para conversarem em casa, como 'Onde caiu a semente que deu fruto?'. Não peça que as famílias devolvam tarefas ou comprovem a leitura. Se o grupo gostar das parábolas, o Quiz sobre as parábolas de Jesus traz outras histórias para explorar com crianças maiores, com acompanhamento de um adulto.",
+        ],
+      },
+    ],
+    relatedPaths: ["/quiz-biblico/parabolas-de-jesus", "/biblioteca/como-adaptar-uma-dinamica-por-idade", "/biblioteca/culto-domestico-com-criancas"],
+  },
+  {
+    slug: "como-preparar-uma-aula-de-ebd",
+    title: "Como preparar uma aula de Escola Bíblica em cinco passos",
+    eyebrow: "Preparação de aula",
+    summary:
+      "Um método para sair do texto bíblico e chegar a uma aula de 40 minutos: escolher o recorte, observar, definir uma ideia central, montar perguntas e planejar o tempo, com exemplo completo em Atos 6:1-7.",
+    audience: "Professores de EBD",
+    category: "Escola Bíblica",
+    readTime: "5 min de leitura",
+    ...planningImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Muitos professores de Escola Bíblica Dominical recebem uma revista com a lição pronta e, mesmo assim, chegam ao domingo sem saber bem como conduzir a aula. Outros têm liberdade para escolher o texto e não sabem por onde começar. Nos dois casos, o desafio é o mesmo: transformar um trecho da Bíblia em uma conversa que ajude a turma a entender o texto, e não apenas ouvir uma exposição.",
+      "Este artigo apresenta um método em cinco passos para preparar uma aula de cerca de 40 minutos. Para mostrar o método funcionando, cada passo é aplicado a um exemplo: Atos 6:1-7, a escolha dos sete para o serviço diário em Jerusalém. O método também funciona com a lição da revista, servindo como roteiro de preparação pessoal.",
+    ],
+    sections: [
+      {
+        heading: "Passo 1: delimite o recorte",
+        paragraphs: [
+          "Uma aula de 40 minutos comporta bem de 5 a 15 versículos. Mais do que isso, o tempo vai embora só na leitura; menos, e talvez falte contexto. Escolha um trecho que tenha começo, meio e fim: uma cena, um diálogo, um argumento completo.",
+          "Exemplo: Atos 6:1-7 é uma cena completa. Começa com um problema (as viúvas dos judeus de fala grega eram esquecidas na distribuição diária), passa por uma decisão dos apóstolos e termina com um resumo do crescimento da igreja. Se a revista indicar um trecho maior, escolha o núcleo para ler em sala e mencione o restante.",
+        ],
+      },
+      {
+        heading: "Passo 2: observe antes de interpretar",
+        paragraphs: [
+          "Leia o trecho pelo menos três vezes, em dias diferentes se possível. Na primeira leitura, apenas entenda a história. Na segunda, anote quem são as pessoas, onde estão, o que acontece e o que é dito. Na terceira, anote palavras que se repetem e perguntas que surgem. Só depois consulte comentários ou a revista.",
+          "Exemplo de anotações em Atos 6:1-7: o número de discípulos estava crescendo (versículos 1 e 7); havia uma reclamação dos 'gregos' contra os 'hebreus' (versículo 1); os doze reuniram a multidão (versículo 2); a solução foi escolher sete homens de bom testemunho, cheios do Espírito e de sabedoria (versículo 3); os apóstolos continuariam na oração e no ministério da palavra (versículo 4); a proposta agradou a todos (versículo 5); os escolhidos foram apresentados, e os apóstolos oraram e impuseram as mãos (versículo 6).",
+        ],
+        note: "Neemias 8:8 descreve leitores que liam o livro da lei e explicavam o sentido para que o povo entendesse. Essa é uma boa imagem do papel do professor: ajudar a turma a entender o que foi lido.",
+        reference: "Neemias 8:8",
+      },
+      {
+        heading: "Passo 3: escreva a ideia central em uma frase",
+        paragraphs: [
+          "Antes de montar a aula, escreva numa frase o que o texto ensina. Ela deve vir do texto, não de um tema que você gostaria de abordar. Se não couber em uma frase, provavelmente o recorte está grande demais ou a observação ainda não terminou.",
+          "Exemplo: 'Diante de um problema real no cuidado com as viúvas, a igreja de Jerusalém dividiu responsabilidades, escolhendo pessoas confiáveis para o serviço, e a palavra continuou a se espalhar.' Repare que a frase não diz 'devemos ter diáconos na igreja' nem 'reclamar é errado'. Essas podem ser aplicações discutidas, mas não são a ideia central do trecho.",
+        ],
+      },
+      {
+        heading: "Passo 4: monte três tipos de pergunta",
+        paragraphs: [
+          "Perguntas fazem a turma voltar ao texto. Prepare pelo menos uma de cada tipo, escrevendo a resposta esperada e o versículo ao lado.",
+        ],
+        steps: [
+          { title: "Observação: o que o texto diz?", text: "Exemplo: 'Qual era a reclamação descrita no versículo 1?'. Resposta: as viúvas do grupo chamado de 'gregos' estavam sendo desprezadas no serviço diário de distribuição de comida. Explique que eram judeus de língua e cultura grega, em contraste com os 'hebreus', de cultura local. Essas perguntas dão segurança a quem conhece pouco a Bíblia, porque a resposta está escrita." },
+          { title: "Interpretação: o que o texto significa?", text: "Exemplo: 'Por que os apóstolos disseram que não era bom deixar a palavra de Deus para servir às mesas?' (versículo 2). Resposta possível: não estavam desprezando o serviço, que consideraram tão importante a ponto de exigir pessoas cheias do Espírito e de sabedoria (versículo 3); estavam dividindo funções para que nenhuma fosse abandonada." },
+          { title: "Aplicação: o que isso muda para nós?", text: "Exemplo: 'Que necessidades práticas existem na nossa igreja que poderiam ser cuidadas por mais pessoas?'. Aqui não existe resposta única. Evite perguntas que exponham pessoas ou situações internas delicadas da igreja." },
+        ],
+        reference: "Atos 6:1-7",
+      },
+      {
+        heading: "Passo 5: distribua o tempo",
+        schedule: [
+          { time: "0–5 min", title: "Abertura", text: "Uma pergunta que desperta interesse sem exigir conhecimento: 'Quando um grupo cresce, que problemas costumam aparecer?'." },
+          { time: "5–12 min", title: "Contexto e leitura", text: "Em duas ou três frases, situe o trecho: estamos no início da igreja em Jerusalém, depois de Pentecostes. Leia Atos 6:1-7 em voz alta." },
+          { time: "12–25 min", title: "Observação e interpretação", text: "Faça as perguntas de observação e interpretação. Peça que a turma aponte os versículos. Complete com as anotações do passo 2." },
+          { time: "25–35 min", title: "Aplicação", text: "Faça a pergunta de aplicação em duplas ou no grupo todo. Ouça algumas respostas e retome a ideia central." },
+          { time: "35–40 min", title: "Fechamento", text: "Releia o versículo 7 e anuncie o texto da próxima aula. Se houver tempo, uma revisão rápida com duas perguntas de verdadeiro ou falso." },
+        ],
+        note: "Se a turma for participativa, a etapa de interpretação tende a se estender. Decida antes o que pode ser cortado: normalmente, a revisão final.",
+      },
+      {
+        heading: "Erros comuns na preparação",
+        bullets: [
+          "Começar pelo comentário ou pela revista e só depois ler o texto. A observação pessoal fica contaminada e o professor repete conclusões que não entendeu.",
+          "Preparar conteúdo demais. Uma aula com três ideias bem conversadas vale mais do que dez ideias apenas mencionadas.",
+          "Fazer só perguntas de aplicação. Sem observação, a turma responde com frases prontas, sem olhar para o texto.",
+          "Usar o texto como pretexto para um assunto que o professor queria abordar. Se o tema é importante, procure um texto que fale dele.",
+          "Não prever o que fazer quando alguém responde errado. Tenha à mão o versículo que esclarece e corrija com gentileza, voltando ao texto.",
+        ],
+      },
+    ],
+    relatedPaths: ["/biblioteca/quiz-para-escola-biblica-dominical", "/biblioteca/como-transformar-respostas-erradas-em-aprendizado", "/quiz-biblico/igreja-primitiva"],
+  },
+  {
+    slug: "encontro-de-casais-sobre-o-dia-a-dia",
+    title: "Encontro de casais sobre o dia a dia da casa",
+    eyebrow: "Casais e vida prática",
+    summary:
+      "Um encontro leve de 50 minutos com Priscila e Áquila, Eclesiastes 4:9-10 e um desafio cooperativo de planejar a semana de uma casa fictícia, sem expor a rotina de ninguém.",
+    audience: "Casais",
+    category: "Relacionamentos",
+    readTime: "5 min de leitura",
+    ...coupleImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Louça, compras, contas, horários, quem leva e quem busca: boa parte da vida a dois acontece em tarefas pequenas e repetidas. É um tema que todo casal reconhece, mas que pode ficar pesado se o encontro virar um tribunal sobre quem faz mais. Este roteiro propõe o contrário: um encontro leve, com uma leitura bíblica, um desafio em dupla sobre uma casa inventada e uma conversa que cada casal leva para casa, sem precisar relatar nada ao grupo.",
+      "A proposta dura cerca de 50 minutos e funciona para grupos de três a dez casais. Ninguém precisa contar como divide as tarefas em casa, e o encontro não pretende dizer qual é o jeito certo de organizar uma rotina. Cada casal tem sua realidade de trabalho, saúde, filhos e horários. Os tempos sugeridos são uma referência para organizar o encontro.",
+    ],
+    sections: [
+      {
+        heading: "Combinados para um encontro leve",
+        bullets: [
+          "Ninguém é convidado a contar quem faz o quê em casa. A atividade usa uma casa fictícia.",
+          "Não há modelo certo de divisão de tarefas. O encontro não compara casais nem dá notas.",
+          "Piadas sobre o cônjuge ('ele nunca lava nada', 'ela manda em tudo') ficam de fora, mesmo que pareçam inofensivas.",
+          "Se um casal estiver passando por um momento difícil, a liderança conversa em particular depois, e não durante a atividade.",
+        ],
+      },
+      {
+        heading: "Roteiro de cinquenta minutos",
+        schedule: [
+          { time: "0–8 min", title: "Abertura com quiz rápido", text: "Cada casal responde junto, em voz baixa, três perguntas leves: 'Qual tarefa da casa vocês acham mais rápida? Qual demora mais? Qual vocês fariam com música?'. Não é preciso compartilhar." },
+          { time: "8–18 min", title: "Leitura", text: "Leia Atos 18:1-3 e 18:24-26, sobre Priscila e Áquila, e depois Eclesiastes 4:9-10. Use as perguntas de observação abaixo." },
+          { time: "18–33 min", title: "Desafio da casa fictícia", text: "Cada casal recebe a semana da família Nunes (veja a seção seguinte) e tenta montar um plano de tarefas que caiba na agenda deles." },
+          { time: "33–43 min", title: "Comparação dos planos", text: "Dois ou três casais voluntários mostram as soluções para a família Nunes. O grupo observa como há mais de uma resposta possível." },
+          { time: "43–50 min", title: "Conversa para casa e oração", text: "Entregue as perguntas para conversar em casa. Encerre com oração breve pela rotina das famílias, sem pedidos individuais em voz alta." },
+        ],
+      },
+      {
+        heading: "Perguntas de observação nos textos",
+        steps: [
+          { title: "Qual era o ofício de Priscila e Áquila?", text: "Faziam tendas, e Paulo trabalhou com eles por ter o mesmo ofício (Atos 18:3)." },
+          { title: "O que o casal fez quando ouviu Apolo ensinar?", text: "Tomaram-no consigo e explicaram com mais detalhes o caminho de Deus (Atos 18:26). O texto mostra o casal agindo junto também fora do trabalho." },
+          { title: "Por que dois são melhores que um, segundo Eclesiastes?", text: "Porque têm melhor recompensa pelo trabalho e, se um cair, o outro o levanta (Eclesiastes 4:9-10). O texto fala de parceria em geral, não apenas de casamento." },
+        ],
+        note: "O texto de Atos não descreve como Priscila e Áquila dividiam as tarefas de casa. Use a passagem para observar uma parceria no trabalho e no serviço, sem inventar detalhes da rotina deles.",
+        reference: "Atos 18:1-3; Atos 18:24-26; Eclesiastes 4:9-10",
+      },
+      {
+        heading: "Desafio: a semana da família Nunes",
+        paragraphs: [
+          "Leia a situação: Ana e Marcos têm dois filhos, de 7 e 11 anos. Ana trabalha das 8h às 17h de segunda a sexta. Marcos trabalha em turnos: de segunda a quarta, das 14h às 22h; quinta e sexta, das 6h às 14h. O filho mais velho tem treino de futebol na terça e na quinta às 18h. A mais nova tem aula de música no sábado às 9h. A família quer reservar o domingo à tarde para descansar juntos.",
+          "Tarefas da semana: fazer compras de mercado uma vez; preparar o jantar todos os dias; levar as crianças à escola de manhã (aulas às 7h30) e buscar ao meio-dia; levar e buscar no futebol; levar à aula de música; lavar roupa duas vezes; pagar as contas do mês; limpar a casa uma vez.",
+          "Missão de cada casal: em 15 minutos, montar uma distribuição de tarefas que respeite os horários de Ana e Marcos. Vale incluir as crianças em tarefas adequadas à idade e sugerir ajuda de avós ou vizinhos, desde que o casal explique como. Não existe gabarito único.",
+        ],
+      },
+      {
+        heading: "O que observar nos planos",
+        bullets: [
+          "Alguns horários não fecham com um adulto só: buscar as crianças ao meio-dia na quinta e na sexta, por exemplo, coincide com o turno de Marcos e com o trabalho de Ana. Os casais precisam perceber essa dificuldade e propor uma saída, como uma carona combinada.",
+          "Uma divisão justa não é necessariamente meio a meio em cada tarefa. Pode levar em conta horários, habilidades e fases da vida.",
+          "Planos que funcionam costumam ter um momento combinado para revisar o que não deu certo.",
+          "O descanso de domingo também precisa de planejamento: alguém faz as compras antes, a roupa está lavada, o almoço é simples.",
+        ],
+        note: "A família Nunes é fictícia. Se algum casal se identificar demais com a situação, não peça que comente o próprio caso.",
+      },
+      {
+        heading: "Perguntas para conversar em casa",
+        questions: [
+          "Qual tarefa da nossa semana poderia ficar mais leve com um pequeno ajuste?",
+          "Existe alguma tarefa que um de nós faz sem o outro perceber?",
+          "Quando seria um bom momento, nesta semana, para conversarmos sobre a rotina sem pressa?",
+          "O que queremos proteger no nosso tempo de descanso?",
+        ],
+        paragraphs: [
+          "Essas perguntas são para o casal, em casa, sem prazo nem relatório para o grupo. Colossenses 3:23 fala em fazer tudo de coração, como para o Senhor. Pode ser um bom versículo para encerrar, lembrando que o trabalho comum da casa também é parte da vida diante de Deus.",
+        ],
+        reference: "Colossenses 3:23",
+      },
+    ],
+    relatedPaths: ["/dinamicas-para-celulas/planejar-juntos", "/guias/quiz-biblico-para-casais", "/materiais/cartoes-para-casais"],
+  },
+  {
+    slug: "encontro-de-casais-sobre-atividades-com-os-filhos",
+    title: "Encontro de casais: planejar momentos bíblicos com os filhos",
+    eyebrow: "Casais e família",
+    summary:
+      "Um encontro de 50 minutos para casais montarem um plano simples de quatro momentos bíblicos na semana, inspirado em Deuteronômio 6:7, com ideias por idade e sem avaliar a criação de ninguém.",
+    audience: "Casais com filhos",
+    category: "Família",
+    readTime: "5 min de leitura",
+    ...couplesGroupImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Muitos pais cristãos querem conversar sobre a Bíblia com os filhos, mas não sabem como encaixar isso numa rotina cheia, ou se sentem inseguros por não serem professores. Este encontro de casais parte de uma ideia simples, tirada de Deuteronômio 6:7: as palavras de Deus podem estar presentes em casa, no caminho, ao deitar e ao levantar. Em vez de propor um culto doméstico longo, o encontro ajuda cada casal a planejar quatro momentos curtos, ligados à rotina que já existe.",
+      "O encontro dura cerca de 50 minutos e não é uma aula sobre como educar filhos. Ninguém vai avaliar a criação de ninguém nem comparar famílias. Casais sem filhos, com filhos adultos ou que convivem com sobrinhos e afilhados também podem participar, planejando para as crianças com quem têm contato.",
+    ],
+    sections: [
+      {
+        heading: "Combinados do encontro",
+        bullets: [
+          "Ninguém precisa contar como está a vida espiritual da família. O planejamento é feito pelo casal, em dupla.",
+          "Não existe plano ideal. Quatro minutos por dia valem mais do que um plano bonito que não cabe na semana.",
+          "Pais que criam os filhos sozinhos, avós que cuidam de netos e casais em situações diferentes são bem-vindos; adapte as palavras para não excluir ninguém.",
+          "O encontro não substitui orientação pastoral ou profissional em situações difíceis com os filhos. Se surgir uma preocupação séria, a liderança conversa em particular depois.",
+        ],
+      },
+      {
+        heading: "Roteiro de cinquenta minutos",
+        schedule: [
+          { time: "0–7 min", title: "Abertura", text: "Pergunte: 'Que história da Bíblia vocês lembram de ter ouvido na infância?'. Quem quiser responde; não é obrigatório." },
+          { time: "7–17 min", title: "Leitura e observação", text: "Leia Deuteronômio 6:6-7, Salmos 78:4 e 2 Timóteo 1:5. Use as perguntas de observação abaixo." },
+          { time: "17–37 min", title: "Plano dos quatro momentos", text: "Cada casal escolhe um momento para cada situação de Deuteronômio 6:7 (em casa, no caminho, ao deitar, ao levantar) e define o que fazer. Use as ideias por idade como inspiração." },
+          { time: "37–45 min", title: "Trocar ideias", text: "Casais voluntários compartilham uma ideia que gostaram, não o plano inteiro. Quem conduz anota as sugestões para enviar depois a todos." },
+          { time: "45–50 min", title: "Encerramento", text: "Ore pelas crianças e pelas famílias de forma geral, sem citar nomes ou situações particulares." },
+        ],
+      },
+      {
+        heading: "Perguntas de observação",
+        steps: [
+          { title: "Em que situações Deuteronômio 6:7 diz que as palavras devem ser repetidas aos filhos?", text: "Estando em casa, andando pelo caminho, ao deitar e ao levantar. O texto descreve a vida comum, não um horário especial." },
+          { title: "O que Salmos 78:4 diz que não será encoberto dos filhos?", text: "Os louvores do Senhor, seu poder e as maravilhas que ele fez. A ideia é contar à próxima geração o que Deus fez." },
+          { title: "Quem 2 Timóteo 1:5 cita como exemplo de fé antes de Timóteo?", text: "A avó Loide e a mãe Eunice. É um bom lembrete de que avós, mães e outros familiares também participam dessa transmissão." },
+        ],
+        reference: "Deuteronômio 6:6-7; Salmos 78:4; 2 Timóteo 1:5",
+      },
+      {
+        heading: "Ideias de momentos por idade",
+        steps: [
+          { title: "Até 5 anos", text: "Em casa: contar uma história bíblica curta com bonecos ou objetos. No caminho: cantar uma música infantil cristã. Ao deitar: uma oração de uma frase, repetida pela criança. Ao levantar: um 'bom dia' com um versículo curto, como 'Deus cuida de mim'." },
+          { title: "De 6 a 9 anos", text: "Em casa: uma rodada de três perguntas do Quem sou eu? ou do Jogo da Memória bíblico. No caminho: adivinhar um personagem por pistas ditas pelos pais. Ao deitar: ler poucos versículos de um evangelho, como Marcos, e perguntar 'quem estava na história?'. Ao levantar: escolher juntos uma pessoa para quem orar durante o dia." },
+          { title: "De 10 a 13 anos", text: "Em casa: ler um capítulo curto juntos uma vez por semana e cada um escolher o versículo que mais chamou atenção. No caminho: conversar sobre uma pergunta da Bíblia que a criança tenha. Ao deitar: deixar que ela leia em voz alta. Ao levantar: um versículo do dia enviado por mensagem, se ela já usar celular com supervisão." },
+          { title: "Adolescentes", text: "Proponha em vez de impor: convidar para escolher um livro curto para ler em família, ouvir as dúvidas sem pressa e aceitar que nem toda conversa vai ser longa. Respeite o momento de cada um." },
+        ],
+      },
+      {
+        heading: "Modelo de plano para preencher",
+        paragraphs: [
+          "Cada casal anota quatro linhas, uma por situação: quando (dia e horário aproximado), o que vamos fazer, quem vai puxar e quanto tempo leva. Exemplo de linha: 'Ao deitar, de segunda a quinta, um de nós lê três versículos de Marcos e faz uma pergunta; até 5 minutos'.",
+          "Sugira que o casal comece por um ou dois momentos e só acrescente os outros depois de algumas semanas. Um plano pequeno que acontece é melhor do que um plano completo abandonado na primeira semana.",
+        ],
+        note: "Não peça que os casais devolvam o plano nem relatem no próximo encontro se cumpriram. Se quiserem compartilhar algo que funcionou, ótimo, mas a iniciativa é deles.",
+      },
+      {
+        heading: "Quando o plano não funciona",
+        bullets: [
+          "Se a criança não quer participar, reduza o tempo e mude o formato. Um jogo ou uma história contada costumam funcionar melhor do que uma leitura longa.",
+          "Se a semana sair do controle, retome no dia seguinte sem culpa. Não existe placar de dias cumpridos.",
+          "Se um dos dois tem mais facilidade, ele pode puxar mais vezes. O importante é que o casal combine, e não que tudo seja dividido igualmente.",
+          "Lucas 2:52 lembra que Jesus crescia em sabedoria, estatura e graça. Crescimento leva tempo, e isso vale para as crianças e para os pais.",
+        ],
+        reference: "Lucas 2:52",
+      },
+    ],
+    relatedPaths: ["/biblioteca/culto-domestico-com-criancas", "/materiais/plano-familiar-semanal", "/jogo-da-memoria-biblico"],
+  },
+  {
+    slug: "como-dividir-funcoes-e-preparar-um-auxiliar-de-celula",
+    title: "Como dividir funções e preparar um auxiliar de célula",
+    eyebrow: "Liderança",
+    summary:
+      "Funções que podem ser compartilhadas num pequeno grupo, como convidar alguém sem pressão e um plano de seis encontros para um auxiliar assumir partes da condução, com base em Êxodo 18.",
+    audience: "Líderes de célula",
+    category: "Liderança",
+    readTime: "5 min de leitura",
+    ...couplesGroupImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Em muitas células, uma única pessoa recebe, conduz a leitura, faz as perguntas, cuida do lanche, manda mensagens e lembra os aniversários. Funciona por um tempo, até que essa pessoa viaja, adoece ou simplesmente se cansa. Além do desgaste, o grupo perde a chance de ver outras pessoas crescerem servindo.",
+      "Este artigo mostra como dividir funções dentro do grupo e como preparar um auxiliar ao longo de seis encontros, passando responsabilidades de forma gradual. O ponto de partida é um conselho antigo, registrado em Êxodo 18, quando Jetro observa Moisés atendendo o povo sozinho da manhã até a tarde. As sugestões aqui são práticas de organização; cada igreja tem suas próprias orientações sobre liderança, que devem ser seguidas.",
+    ],
+    sections: [
+      {
+        heading: "O que Êxodo 18 mostra",
+        paragraphs: [
+          "Em Êxodo 18:13-26, Moisés passa o dia inteiro resolvendo questões do povo. Jetro, seu sogro, observa e pergunta por que ele faz tudo sozinho (versículo 14). O diagnóstico é direto: 'o negócio é demasiado pesado para ti; não poderás fazê-lo tu sozinho' (versículo 18). A proposta é escolher pessoas capazes, tementes a Deus e confiáveis, que cuidem das questões menores, enquanto os casos difíceis continuam com Moisés (versículos 21 e 22). Moisés ouve e faz o que Jetro disse (versículo 24).",
+          "Três observações para a célula: o problema foi percebido por alguém de fora, que via o quadro inteiro; a solução não tirou a responsabilidade de Moisés, apenas a dividiu; e os escolhidos tinham critérios de caráter, não só de habilidade. Uma célula não é um tribunal nem uma nação, mas o princípio de que ninguém deve carregar sozinho o que pode ser compartilhado se aplica bem.",
+        ],
+        reference: "Êxodo 18:13-26",
+      },
+      {
+        heading: "Funções que podem ser compartilhadas",
+        steps: [
+          { title: "Recepção", text: "Recebe as pessoas na porta, apresenta visitantes a alguém do grupo e cuida para que ninguém fique sozinho no início. É uma boa primeira função para quem está chegando." },
+          { title: "Comunicação", text: "Envia o lembrete do encontro, o endereço e o texto que será lido. Combina com o líder o que pode ser enviado no grupo de mensagens." },
+          { title: "Lanche e espaço", text: "Organiza a escala do lanche e ajuda a arrumar cadeiras. Evite que a mesma família sempre fique com essa parte." },
+          { title: "Leitura", text: "Lê o texto bíblico em voz alta ou organiza quem vai ler. Só deve ser oferecida a quem se sente à vontade lendo em público." },
+          { title: "Atividade ou jogo", text: "Prepara e conduz a dinâmica ou o jogo do encontro, a partir do roteiro combinado com o líder." },
+          { title: "Oração e cuidado", text: "Anota pedidos de oração, quando o grupo quiser compartilhá-los, e lembra o líder de quem precisa de visita ou contato. Deve ser alguém discreto." },
+        ],
+        note: "Não é preciso preencher todas as funções. Em grupos pequenos, duas ou três já aliviam muito o líder. Rodízio a cada dois ou três meses ajuda mais pessoas a experimentar.",
+      },
+      {
+        heading: "Como convidar sem pressionar",
+        bullets: [
+          "Faça o convite em particular, não na frente do grupo, para que a pessoa possa recusar sem constrangimento.",
+          "Seja específico: 'Você toparia receber as pessoas na porta nos próximos quatro encontros?' funciona melhor que 'Você quer ajudar mais?'.",
+          "Diga por que pensou na pessoa, citando algo que você observou, e não uma obrigação ('todo mundo precisa servir').",
+          "Combine um prazo. Funções sem fim cansam; funções com prazo podem ser renovadas.",
+          "Aceite um não. Em Marcos 6:7 e Lucas 10:1, Jesus envia discípulos de dois em dois: o serviço é compartilhado, mas cada um precisa estar disposto.",
+        ],
+        reference: "Marcos 6:7; Lucas 10:1",
+      },
+      {
+        heading: "Plano de seis encontros para preparar um auxiliar",
+        paragraphs: [
+          "O auxiliar é alguém que, com o tempo, consegue conduzir um encontro inteiro quando o líder não puder. A preparação abaixo passa uma parte da condução por vez, sempre com uma conversa curta antes e depois do encontro.",
+        ],
+        schedule: [
+          { time: "Encontro 1", title: "Observar com um roteiro na mão", text: "O auxiliar acompanha o encontro com o roteiro impresso ou no celular e anota onde o líder mudou o plano e por quê. Depois, conversem 10 minutos sobre o que ele percebeu." },
+          { time: "Encontro 2", title: "Conduzir a abertura", text: "O auxiliar recebe, explica os combinados e faz a pergunta de abertura. O líder assume a partir da leitura." },
+          { time: "Encontro 3", title: "Conduzir a leitura e as perguntas de observação", text: "O líder prepara as perguntas junto com o auxiliar durante a semana. No encontro, o auxiliar conduz essa parte e o líder só intervém se for necessário." },
+          { time: "Encontro 4", title: "Conduzir a atividade", text: "O auxiliar escolhe e conduz a dinâmica ou o jogo, a partir de um roteiro pronto do site ou da igreja." },
+          { time: "Encontro 5", title: "Preparar sozinho, conduzir com apoio", text: "O auxiliar prepara o encontro inteiro e apresenta o plano ao líder dois dias antes. No encontro, conduz tudo, com o líder presente." },
+          { time: "Encontro 6", title: "Conduzir e avaliar juntos", text: "O auxiliar conduz o encontro do início ao fim. Depois, os dois conversam sobre o que funcionou e o que ainda precisa de prática." },
+        ],
+        note: "Os encontros não precisam ser seguidos. Se o auxiliar precisar de mais tempo em uma etapa, repita a etapa. O plano termina quando os dois se sentirem seguros, não na sexta semana obrigatoriamente.",
+      },
+      {
+        heading: "Conversas antes e depois do encontro",
+        questions: [
+          "Antes: qual parte você vai conduzir e o que vai precisar?",
+          "Antes: o que fazemos se o tempo apertar ou se alguém fizer uma pergunta difícil?",
+          "Depois: em que momento você se sentiu mais seguro?",
+          "Depois: o que você faria diferente da próxima vez?",
+          "Depois: tem alguma pergunta sobre o texto que precisamos estudar juntos?",
+        ],
+        paragraphs: [
+          "Em 2 Timóteo 2:2, Paulo orienta Timóteo a confiar o que aprendeu a pessoas fiéis, capazes de ensinar outros. A preparação de um auxiliar segue essa lógica: o que um aprende é passado adiante. Comece elogiando o que deu certo e trate os ajustes como parte do aprendizado, não como avaliação.",
+        ],
+        reference: "2 Timóteo 2:2",
+      },
+    ],
+    relatedPaths: ["/guias/como-conduzir-uma-celula-participativa", "/materiais/checklist-do-lider", "/biblioteca/roteiro-completo-de-celula-em-60-minutos"],
+  },
+  {
+    slug: "lugares-da-biblia-no-estudo-em-grupo",
+    title: "Lugares da Bíblia no estudo em grupo: como usar mapas e contexto",
+    eyebrow: "Contexto bíblico",
+    summary:
+      "Como incluir geografia no estudo sem transformá-lo em aula de história: quatro percursos com referência (Abrão, Jonas, Belém e Samaria), um mapa feito pelo grupo e cuidados com afirmações incertas.",
+    audience: "Grupos de estudo e professores",
+    category: "Estudo bíblico",
+    readTime: "5 min de leitura",
+    ...discussionImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Muitas passagens bíblicas ganham sentido quando sabemos onde as coisas aconteceram. A fuga de Jonas fica mais clara quando vemos que Nínive estava a leste e Társis na direção oposta. A conversa de Jesus com a mulher samaritana fica mais rica quando percebemos que Samaria ficava no caminho entre a Judeia e a Galileia. Um mapa simples, usado no momento certo, ajuda o grupo a ver a história.",
+      "Ao mesmo tempo, geografia bíblica pode virar uma aula cheia de nomes e datas que ninguém vai lembrar. Este artigo mostra como usar lugares de forma pontual, com quatro percursos prontos e uma atividade em que o grupo monta seu próprio mapa. Também indica cuidados com afirmações sobre locais cuja identificação ainda é debatida por estudiosos.",
+    ],
+    sections: [
+      {
+        heading: "Quando vale a pena parar para olhar o mapa",
+        bullets: [
+          "Quando o texto descreve uma viagem ou um movimento, como a saída de Abrão de Harã ou a ida de José e Maria de Nazaré a Belém.",
+          "Quando a direção da viagem faz parte da mensagem, como em Jonas, que vai para o lado contrário ao que Deus mandou.",
+          "Quando a relação entre regiões explica a reação das pessoas, como entre judeus e samaritanos.",
+          "Quando o grupo fica confuso com nomes de cidades parecidos ou com a mesma região chamada de formas diferentes.",
+          "Se o lugar não muda a compreensão da passagem, não é necessário parar. Um nome de cidade pode ser só um nome.",
+        ],
+      },
+      {
+        heading: "Quatro percursos prontos",
+        steps: [
+          { title: "Abrão: de Harã a Canaã (Gênesis 12:4-9)", text: "Abrão sai de Harã, ao norte, e chega à terra de Canaã. O texto cita Siquém, o carvalho de Moré, um monte entre Betel e Ai, e depois a ida para o Sul (Neguebe). Pergunta para o grupo: em quais lugares Abrão construiu altares? Resposta: em Siquém (versículo 7) e no monte perto de Betel (versículo 8)." },
+          { title: "Jonas: Nínive ou Társis (Jonas 1:1-3)", text: "Deus manda Jonas a Nínive, cidade da Assíria, a leste. Jonas desce a Jope, um porto no Mediterrâneo, e embarca para Társis, em direção ao oeste. A localização exata de Társis é discutida, mas o texto deixa claro que era longe e na direção contrária. Pergunta: em que cidade Jonas pegou o navio? Resposta: Jope (versículo 3)." },
+          { title: "José e Maria: de Nazaré a Belém (Lucas 2:4)", text: "José sobe da Galileia, da cidade de Nazaré, para a Judeia, à cidade de Davi, Belém. É uma viagem de norte a sul, de mais de cem quilômetros. Pergunta: por que Belém é chamada de cidade de Davi? Resposta: porque era a cidade de origem da família de Davi; Lucas diz que José era da casa e família de Davi." },
+          { title: "Jesus: da Judeia à Galileia passando por Samaria (João 4:3-6)", text: "Jesus deixa a Judeia rumo à Galileia, e o texto diz que era necessário passar por Samaria. Ele para em Sicar, junto à fonte de Jacó. Pergunta: que lugar ligado a um patriarca aparece no versículo 6? Resposta: a fonte de Jacó. João 4:9 observa que os judeus não se comunicavam com os samaritanos, o que torna a conversa surpreendente." },
+        ],
+        reference: "Gênesis 12:4-9; Jonas 1:1-3; Lucas 2:4; João 4:3-9",
+      },
+      {
+        heading: "Atividade: o grupo monta o mapa",
+        paragraphs: [
+          "Em vez de mostrar um mapa pronto, desenhe com o grupo um mapa simples numa folha grande ou no quadro. Comece por três referências: o mar Mediterrâneo à esquerda, o rio Jordão descendo do mar da Galileia até o mar Morto, e Jerusalém um pouco a oeste do mar Morto. A partir daí, o grupo vai acrescentando os lugares que aparecem nos textos estudados.",
+          "A cada novo estudo, alguém acrescenta os lugares da passagem com caneta de outra cor e a referência ao lado. Depois de alguns meses, o grupo tem um mapa construído junto, que ajuda a revisar o que já foi lido. Não se preocupe com escala ou precisão: o objetivo é a posição relativa (norte, sul, perto do mar, perto do rio), não um mapa técnico.",
+        ],
+        note: "Se quiser usar um mapa pronto, prefira os das próprias Bíblias de estudo ou de atlas bíblicos publicados. Imagens soltas na internet nem sempre indicam a fonte e às vezes misturam épocas diferentes.",
+      },
+      {
+        heading: "Roteiro de trinta minutos para um encontro sobre lugares",
+        schedule: [
+          { time: "0–5 min", title: "Mapa base", text: "Desenhem juntos o Mediterrâneo, o Jordão, o mar da Galileia, o mar Morto e Jerusalém." },
+          { time: "5–20 min", title: "Dois percursos", text: "Escolha dois dos quatro percursos. Leia o texto, marque os lugares no mapa e faça a pergunta de cada um." },
+          { time: "20–27 min", title: "Rodada rápida", text: "Use cinco perguntas do Quiz sobre lugares da Bíblia, lidas em voz alta, e confira as referências." },
+          { time: "27–30 min", title: "Fechamento", text: "Pergunte: 'Que lugar do mapa mudou a forma como você entende a história?'." },
+        ],
+      },
+      {
+        heading: "Cuidados com o que se afirma sobre lugares",
+        bullets: [
+          "Diferencie o que o texto diz do que estudiosos propõem. 'O texto diz que Jonas foi a Jope' é uma afirmação segura; 'Társis ficava na Espanha' é uma hipótese entre outras.",
+          "Distâncias e tempos de viagem variam conforme o caminho. Prefira expressões como 'mais de cem quilômetros' ou 'vários dias de caminhada' a números exatos sem fonte.",
+          "Nomes mudam com o tempo. A mesma região pode aparecer como Canaã, Israel, Judá ou Judeia, dependendo da época do texto.",
+          "Locais turísticos atuais nem sempre correspondem com certeza aos lugares bíblicos. Quando mencionar um, diga 'tradicionalmente identificado como'.",
+          "Atos 1:8 menciona Jerusalém, Judeia, Samaria e os confins da terra. Pode ser um bom versículo para mostrar como a geografia também aparece na missão, sem forçar paralelos com o mapa do grupo.",
+        ],
+        reference: "Atos 1:8",
+      },
+    ],
+    relatedPaths: ["/quiz-biblico/lugares-da-biblia", "/biblioteca/plano-de-leitura-de-atos-com-jogos", "/guias/ideias-para-estudo-biblico-em-grupo"],
+  },
+  {
+    slug: "como-ler-os-salmos-em-grupo",
+    title: "Como ler os Salmos em grupo: louvor, lamento, confiança e gratidão",
+    eyebrow: "Leitura em grupo",
+    summary:
+      "Um encontro de 50 minutos com quatro salmos curtos (8, 13, 121 e 136), leitura responsiva, perguntas de observação e uma atividade em que o grupo escreve sua própria estrofe.",
+    audience: "Células e grupos de estudo",
+    category: "Estudo bíblico",
+    readTime: "5 min de leitura",
+    ...groupStudyImage,
+    updatedAt: "9 de dezembro de 2026",
+    updatedAtISO: "2026-12-09",
+    introduction: [
+      "Os Salmos eram cantados e orados em conjunto, e muitos deles foram escritos para serem lidos em voz alta, com repetições e respostas. Mesmo assim, em muitos grupos, eles aparecem só como versículos soltos de encorajamento. Este encontro propõe outra forma de ler: perceber que há tipos diferentes de salmo, cada um com um jeito próprio de falar com Deus, e ler alguns deles inteiros, juntos.",
+      "O roteiro usa quatro salmos curtos, um de cada tipo: louvor (Salmo 8), lamento (Salmo 13), confiança (Salmo 121) e gratidão (Salmo 136). A divisão em tipos é uma ferramenta de leitura usada por muitos estudiosos, não uma classificação do próprio livro, e alguns salmos misturam mais de um tipo. O encontro dura cerca de 50 minutos e funciona com 4 a 20 pessoas.",
+    ],
+    sections: [
+      {
+        heading: "Roteiro de cinquenta minutos",
+        schedule: [
+          { time: "0–5 min", title: "Abertura", text: "Pergunte: 'Que salmo ou versículo dos Salmos você conhece de cor?'. Ouça algumas respostas e explique que o encontro vai ler quatro salmos inteiros." },
+          { time: "5–15 min", title: "Salmo 8: louvor", text: "Leia o salmo inteiro em voz alta. Mostre que ele começa e termina com a mesma frase. Faça a pergunta de observação." },
+          { time: "15–25 min", title: "Salmo 13: lamento", text: "Leia devagar. Mostre a mudança entre os versículos 1 a 4 e 5 a 6. Faça a pergunta de observação." },
+          { time: "25–33 min", title: "Salmo 121: confiança", text: "Leia em duas vozes: uma pessoa lê os versículos 1 e 2 e outra responde com os versículos 3 a 8." },
+          { time: "33–43 min", title: "Salmo 136: gratidão", text: "Faça a leitura responsiva dos versículos 1 a 9 e 26: quem conduz lê a primeira parte de cada versículo e o grupo responde 'porque sua bondade dura para sempre'." },
+          { time: "43–50 min", title: "Estrofe do grupo e encerramento", text: "O grupo escreve uma estrofe própria no modelo do Salmo 136 e a lê junto como oração final." },
+        ],
+        note: "Se o tempo for curto, escolha dois salmos, um de louvor ou gratidão e um de lamento ou confiança. O contraste entre os tipos é o que torna o encontro interessante.",
+      },
+      {
+        heading: "Os quatro salmos e as perguntas de observação",
+        steps: [
+          { title: "Salmo 8: louvor", text: "Salmos de louvor exaltam quem Deus é e o que ele fez. Pergunta: que frase abre e fecha o salmo? Resposta: 'quão glorioso é o teu nome sobre toda a terra' (versículos 1 e 9). Pergunta extra: que elementos da criação o salmista observa no versículo 3? Resposta: os céus, a lua e as estrelas." },
+          { title: "Salmo 13: lamento", text: "Salmos de lamento expressam dor, dúvida ou angústia diante de Deus, e muitos terminam em confiança. Pergunta: quantas vezes aparece 'até quando' nos versículos 1 e 2? Resposta: quatro vezes, na tradução usada no site (outras traduções podem variar). Pergunta extra: o que muda a partir do versículo 5? Resposta: o salmista declara que confia na bondade de Deus e que vai cantar." },
+          { title: "Salmo 121: confiança", text: "Salmos de confiança afirmam a segurança em Deus, mesmo diante de perigos. Pergunta: de onde vem o socorro, segundo o versículo 2? Resposta: do Senhor, que fez os céus e a terra. Pergunta extra: que palavra se repete várias vezes nos versículos 3 a 8? Resposta: formas de 'guardar' e 'guardião'." },
+          { title: "Salmo 136: gratidão", text: "Salmos de gratidão agradecem por ações concretas de Deus. Pergunta: qual frase se repete em todos os versículos? Resposta: 'porque sua bondade dura para sempre'. Pergunta extra: que ações de Deus os versículos 5 a 9 lembram? Resposta: a criação dos céus, da terra, das grandes fontes de luz, do sol, da lua e das estrelas." },
+        ],
+        reference: "Salmos 8:1-9; Salmos 13:1-6; Salmos 121:1-8; Salmos 136:1-9",
+      },
+      {
+        heading: "Como conduzir o salmo de lamento com cuidado",
+        paragraphs: [
+          "O Salmo 13 costuma surpreender quem nunca leu um lamento: o salmista pergunta a Deus até quando será esquecido. Vale explicar que a Bíblia inclui orações honestas sobre a dor e que esse tipo de oração faz parte da fé, não é falta dela. Cerca de um terço dos salmos é frequentemente classificado como lamento, individual ou coletivo, embora as contagens variem entre os estudiosos.",
+          "Não peça que as pessoas digam qual é o 'até quando' delas. Algumas podem estar passando por situações difíceis e não querem expô-las no grupo. Se alguém compartilhar espontaneamente algo sério, agradeça, ofereça uma conversa depois do encontro e siga o roteiro. Situações de risco devem ser encaminhadas à liderança pastoral e, se for o caso, a serviços de apoio especializados.",
+        ],
+      },
+      {
+        heading: "Atividade: a estrofe do grupo",
+        paragraphs: [
+          "Depois de ler o Salmo 136, convide o grupo a escrever novas linhas no mesmo modelo: uma ação de Deus seguida da resposta 'porque sua bondade dura para sempre'. Cada pessoa ou dupla sugere uma linha, oralmente ou num papel. Exemplos de início: 'Ao que nos deu este grupo para estudar juntos...', 'Ao que cuidou de nós nesta semana...'.",
+          "Quem conduz junta as linhas e lê a primeira parte de cada uma, e o grupo responde. Ninguém é obrigado a sugerir uma linha, e não é preciso explicar a razão da gratidão. A estrofe não precisa ser guardada nem publicada; se o grupo quiser guardá-la, peça permissão antes de fotografar ou compartilhar.",
+        ],
+      },
+      {
+        heading: "Perguntas para continuar a conversa",
+        questions: [
+          "Qual dos quatro tipos de salmo você costuma ler mais? E qual lê menos?",
+          "O que o Salmo 13 ensina sobre como podemos falar com Deus?",
+          "Por que você acha que o Salmo 136 repete a mesma frase em todos os versículos?",
+          "Que salmo você gostaria de ler com o grupo no próximo encontro?",
+        ],
+      },
+      {
+        heading: "Para quem quer ir além",
+        bullets: [
+          "Outros salmos curtos de cada tipo: louvor (Salmo 100 e 117), lamento (Salmo 142), confiança (Salmo 23 e 131), gratidão (Salmo 107:1-9).",
+          "Uma sequência de quatro encontros pode dedicar um encontro a cada tipo, lendo dois salmos por vez.",
+          "Os títulos que aparecem no início de muitos salmos, como 'Salmo de Davi' ou 'Cântico dos degraus', fazem parte do texto tradicional e podem render uma boa conversa sobre como os salmos eram usados.",
+          "O Complete a Frase do site traz versículos conhecidos dos Salmos e pode ser uma revisão leve depois do encontro.",
+        ],
+      },
+    ],
+    relatedPaths: ["/complete-a-frase", "/biblioteca/como-adaptar-uma-dinamica-por-idade", "/biblioteca/roteiro-completo-de-celula-em-60-minutos"],
   },
 ];
 
