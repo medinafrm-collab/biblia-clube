@@ -7,7 +7,8 @@ import "./globals.css";
 
 const adEligiblePaths = [
   "/",
-  ...editorialArticles.map((article) => `/biblioteca/${article.slug}`),
+  // Conteúdos dirigidos a crianças nunca recebem anúncios.
+  ...editorialArticles.filter((article) => !article.forChildren).map((article) => `/biblioteca/${article.slug}`),
   ...cellDynamics.map((dynamic) => `/dinamicas-para-celulas/${dynamic.id}`),
   ...libraryItems.filter((item) => item.type === "Guia").map((item) => item.href),
 ];
