@@ -339,7 +339,7 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
 
         <section className="border-t border-[var(--border)] bg-white py-10">
           <div className="container-site flex flex-col justify-between gap-4 text-sm leading-6 text-[var(--muted)] sm:flex-row sm:items-center">
-            <p>Conteúdo preparado e revisado pelo Bíblia Clube com base nas referências indicadas.</p>
+            <p>Curadoria e publicação de Fernando, criador do Bíblia Clube, com base nas referências indicadas.</p>
             <Link href="/como-produzimos-conteudos" className="font-bold text-[var(--navy)] no-underline">Conheça nossos critérios editoriais →</Link>
           </div>
         </section>

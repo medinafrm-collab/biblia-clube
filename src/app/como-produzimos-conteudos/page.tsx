@@ -50,7 +50,9 @@ export default function EditorialProcessPage() {
         <div>
           <h2>Responsabilidade editorial</h2>
           <p className="mt-4">
-            A autoria institucional dos conteúdos é do Bíblia Clube. Não
+            O Bíblia Clube foi criado e é mantido por Fernando, responsável
+            pela curadoria e pela decisão de publicar cada conteúdo. A história
+            do projeto está na página <Link href="/sobre">Sobre</Link>. Não
             atribuímos formação acadêmica, vínculo denominacional, equipe ou
             credenciais que não possuímos. Quando um conteúdo exigir
             conhecimento profissional específico, deixamos seus limites claros
@@ -66,7 +68,7 @@ export default function EditorialProcessPage() {
             <li>3. Preparamos um rascunho com linguagem adequada ao contexto.</li>
             <li>4. Conferimos referências, respostas e possíveis ambiguidades.</li>
             <li>5. Revisamos clareza, repetição, acessibilidade e experiência em celular e computador.</li>
-            <li>6. Publicamos com autoria institucional e data de revisão quando aplicável.</li>
+            <li>6. Publicamos com a identificação do responsável e a data de revisão quando aplicável.</li>
           </ol>
         </div>
 
@@ -108,7 +110,7 @@ export default function EditorialProcessPage() {
           <p className="mt-4">
             A assistência de IA e os testes automáticos não equivalem a uma revisão
             por especialistas. O projeto não possui conselho editorial ou assessoria
-            profissional; a decisão de publicação é do responsável pelo Bíblia Clube.
+            profissional; a decisão de publicação é de Fernando, responsável pelo Bíblia Clube.
             Nosso foco é leitura e divertimento, não aconselhamento médico, financeiro
             ou conjugal. Sugestões de jogos e roteiros não são relatos de aplicação
             real, salvo quando isso estiver expressamente identificado.

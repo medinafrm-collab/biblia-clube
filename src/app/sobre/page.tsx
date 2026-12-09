@@ -8,12 +8,12 @@ import { printableResources } from "@/data/printableResources";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Conheça a proposta, a responsabilidade editorial e os canais para enviar sugestões ao Bíblia Clube.",
+    "Conheça Fernando, criador do Bíblia Clube, a história e a proposta do projeto e os canais para enviar sugestões.",
   alternates: { canonical: "/sobre" },
   openGraph: {
     title: "Sobre",
     description:
-      "Conheça a proposta, a responsabilidade editorial e os canais para enviar sugestões ao Bíblia Clube.",
+      "Conheça Fernando, criador do Bíblia Clube, a história e a proposta do projeto e os canais para enviar sugestões.",
     url: "/sobre",
   },
 };
@@ -26,6 +26,31 @@ export default function SobrePage() {
       intro="O Bíblia Clube é um projeto independente que aproxima pessoas da Bíblia por meio de jogos, conteúdos editoriais, materiais e ferramentas gratuitas para preparar encontros."
     >
       <div>
+        <h2>Quem está por trás do Bíblia Clube</h2>
+        <p className="mt-4">
+          Meu nome é Fernando e sou o criador do Bíblia Clube. Por um período,
+          ajudei crianças ministrando aulas de inglês com temática bíblica. O que
+          mais senti falta nessa época foi de conteúdos assim na internet:
+          atividades prontas, que auxiliassem no aprendizado e deixassem o
+          encontro com a Bíblia mais leve.
+        </p>
+        <p className="mt-4">
+          Vendo essa carência, tive a ideia de criar um site que reunisse
+          diversas dinâmicas para diferentes aplicações: células, reuniões,
+          encontros entre amigos e momentos em família. Assim nasceu o Bíblia
+          Clube.
+        </p>
+        <p className="mt-4">
+          Espero que você goste e que o site ajude nos seus encontros. Se tiver
+          sugestões, ideias de temas ou encontrar algo para corrigir, escreva
+          para{" "}
+          <a href="mailto:bibliaclubeweb@gmail.com?subject=Sugest%C3%A3o%20para%20o%20B%C3%ADblia%20Clube">
+            bibliaclubeweb@gmail.com
+          </a>
+          . Vou gostar de saber como você usou os jogos e as dinâmicas.
+        </p>
+      </div>
+      <div>
         <h2>Nossa proposta</h2>
         <p className="mt-4">
           Criamos quizzes, jogos, dinâmicas, artigos, materiais para imprimir e
@@ -37,7 +62,7 @@ export default function SobrePage() {
       <div>
         <h2>Responsabilidade editorial</h2>
         <p className="mt-4">
-          A publicação é de responsabilidade do projeto independente Bíblia Clube.
+          A publicação é de responsabilidade de Fernando, criador do projeto independente Bíblia Clube.
           Nosso compromisso é apresentar informações claras, referências
           verificáveis e atividades respeitosas para diferentes contextos
           cristãos.
@@ -46,7 +71,7 @@ export default function SobrePage() {
       <div>
         <h2>Quem produz o conteúdo</h2>
         <p className="mt-4">
-          O Bíblia Clube é um projeto independente, sem conselho editorial ou assessoria profissional. Ferramentas de IA auxiliam a preparação e a conferência; isso não significa revisão por especialistas. A decisão de publicar cabe ao responsável pelo projeto. Nosso foco é leitura bíblica e divertimento, não aconselhamento médico, financeiro ou conjugal.
+          O Bíblia Clube é um projeto independente criado e mantido por Fernando, sem conselho editorial ou assessoria profissional. Ferramentas de IA auxiliam a preparação e a conferência; isso não significa revisão por especialistas. A curadoria e a decisão de publicar cada conteúdo cabem a ele. Nosso foco é leitura bíblica e divertimento, não aconselhamento médico, financeiro ou conjugal.
         </p>
         <p className="mt-4">
           O acervo atual inclui {editorialArticles.length} artigos editoriais, {cellDynamics.length} dinâmicas completas e {printableResources.length} materiais para imprimir, além dos jogos e guias interativos.
@@ -76,7 +101,7 @@ export default function SobrePage() {
           Artigos editoriais informam a data da revisão mais recente. Sugestões de atividades são verificadas quanto à clareza, ao contexto bíblico e ao risco de exposição desnecessária de participantes. Correções relevantes são incorporadas ao conteúdo assim que confirmadas.
         </p>
         <p className="mt-4">
-          A última revisão desta página foi feita em 12 de outubro de 2026. O <Link href="/como-produzimos-conteudos">registro de revisões</Link> descreve exemplos concretos das mudanças, seus critérios e limites. Os roteiros são sugestões; não alegamos aplicação presencial quando ela não ocorreu.
+          A última revisão desta página foi feita em 7 de dezembro de 2026. O <Link href="/como-produzimos-conteudos">registro de revisões</Link> descreve exemplos concretos das mudanças, seus critérios e limites. Os roteiros são sugestões; não alegamos aplicação presencial quando ela não ocorreu.
         </p>
       </div>
       <div>
