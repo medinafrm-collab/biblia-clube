@@ -71,6 +71,14 @@ const games: Array<{
     imageAlt: "Pessoa jogando Complete a frase no celular em uma mesa branca de jardim",
   },
   {
+    title: "Palavra escondida",
+    description: "Descubra palavras da Bíblia letra por letra, com um versículo como dica.",
+    href: "/palavra-escondida",
+    action: "Jogar agora",
+    image: "/images/games/palavra-escondida-letras.webp",
+    imageAlt: "Ilustração do jogo Palavra Escondida com letras reveladas e lâmpadas de chances",
+  },
+  {
     title: "Modo grupo",
     description: "Forme equipes, acompanhe os pontos e jogue no mesmo ambiente.",
     href: "/modo-grupo",
