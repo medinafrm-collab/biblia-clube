@@ -454,7 +454,7 @@ export function PuzzleGame() {
                           dragFromRef.current = null;
                         }}
                         onClick={() => choosePiece(position)}
-                        aria-pressed={isSelected}
+                        aria-selected={isSelected}
                         aria-label={`Peça na linha ${row}, coluna ${column}${
                           showPlacementHints && isCorrect ? ", no lugar certo" : ""
                         }`}
