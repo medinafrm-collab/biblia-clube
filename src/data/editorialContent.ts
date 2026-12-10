@@ -28,6 +28,8 @@ export type EditorialArticle = {
   introduction: string[];
   sections: EditorialSection[];
   relatedPaths: string[];
+  /** Conteúdo dirigido a crianças: fica sem anúncios (ECA Digital e políticas do AdSense). */
+  forChildren?: boolean;
 };
 
 const discussionImage = {
@@ -431,6 +433,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
   {
     slug: "culto-domestico-com-criancas",
     title: "No lar: um roteiro com crianças",
+    forChildren: true,
     eyebrow: "Fé em família",
     summary:
       "Um encontro de 15 minutos sobre Jesus e as crianças, com Marcos 10:13-16, perguntas comentadas, jogo de sequência e adaptações para diferentes idades.",
