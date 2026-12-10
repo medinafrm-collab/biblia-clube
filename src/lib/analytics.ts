@@ -1,6 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { trackGoogleAnalyticsEvent } from "@/lib/googleAnalytics";
 
 export type AnalyticsValue = string | number | boolean | null;
@@ -22,15 +21,8 @@ export function trackGameEvent(
   action: string,
   properties: GameEventProperties = {},
 ) {
-  try {
-    track(`game_${action}`, {
-      game,
-      ...properties,
-    });
-  } catch {
-    // Analytics should never interrupt the game experience.
-  }
-
+  // Os eventos vão só para o GA4. O Vercel Analytics continua medindo as
+  // visitas, mas no plano Hobby não permite ler eventos personalizados.
   try {
     trackGoogleAnalyticsEvent(`game_${action}`, {
       game,

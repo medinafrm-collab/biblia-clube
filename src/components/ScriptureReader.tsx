@@ -8,6 +8,7 @@ import {
   type MouseEvent,
 } from "react";
 import { createPortal } from "react-dom";
+import { trackSiteEvent } from "@/lib/siteEvents";
 
 type PassageVerse = {
   chapter: number;
@@ -78,6 +79,10 @@ export function ScriptureReader({ reference }: ScriptureReaderProps) {
     requestRef.current = controller;
     setOpen(true);
     setError(null);
+    trackSiteEvent("scripture_open", {
+      reference,
+      page_path: window.location.pathname,
+    });
     setPassage(null);
     setLoading(false);
 

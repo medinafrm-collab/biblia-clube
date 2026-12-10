@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "./GoogleAnalytics";
+import { InteractionTracker } from "./InteractionTracker";
 import { isAdEligiblePath } from "@/lib/adEligibility";
 
 export function SiteIntegrations({ adEligiblePaths }: { adEligiblePaths: string[] }) {
@@ -34,6 +35,7 @@ export function SiteIntegrations({ adEligiblePaths }: { adEligiblePaths: string[
         crossOrigin="anonymous"
       /> : null}
       <GoogleAnalytics />
+      <InteractionTracker />
       <Analytics />
       <SpeedInsights />
     </>
