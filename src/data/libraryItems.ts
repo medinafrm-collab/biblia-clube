@@ -118,6 +118,15 @@ const games: LibraryItem[] = [
     meta: "Jogar online",
   },
   {
+    title: "Palavra Escondida",
+    description: "Descubra palavras da Bíblia letra por letra em três níveis, com um versículo como dica.",
+    href: "/palavra-escondida",
+    type: "Jogo",
+    audience: "Todos",
+    topic: "Vocabulário bíblico",
+    meta: "Jogar online",
+  },
+  {
     title: "Jogo da Memória Bíblico",
     description: "Encontre pares de personagens, símbolos, versos e referências.",
     href: "/jogo-da-memoria-biblico",

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/desafios-por-tema",
     "/ligue-os-pares",
     "/complete-a-frase",
+    "/palavra-escondida",
     "/quem-sou-eu",
     "/jogo-da-memoria-biblico",
     "/quebra-cabeca-biblico",

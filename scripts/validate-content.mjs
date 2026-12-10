@@ -285,6 +285,7 @@ const knownRelatedRoutes = new Set([
   "/modo-grupo",
   "/ligue-os-pares",
   "/complete-a-frase",
+  "/palavra-escondida",
   "/jogo-da-memoria-biblico",
   "/quebra-cabeca-biblico",
   "/quem-sou-eu",

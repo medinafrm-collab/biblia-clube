@@ -1140,3 +1140,42 @@ test('Puzzle images are original local SVGs tied to resolvable passages', () => 
     assert.ok(item.summary.length > 40 && item.alt.length > 30, item.id);
   }
 });
+test('Palavra Escondida: each hint is a verbatim Bible excerpt that contains and hides the word', () => {
+  const { hiddenWords, hiddenWordLevels, HIDDEN_WORD_ROUND_SIZE } = loadTs('src/data/hiddenWords.ts');
+  const { maskWordInText, textContainsWord, lettersToFind } = loadTs('src/lib/hiddenWord.ts');
+  const ids = new Set();
+  const words = new Set();
+  for (const item of hiddenWords) {
+    assert.ok(!ids.has(item.id), `id repetido: ${item.id}`);
+    ids.add(item.id);
+    const folded = item.word.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    assert.ok(!words.has(folded), `palavra repetida: ${item.word}`);
+    words.add(folded);
+    assert.ok(hiddenWordLevels.some(level => level.id === item.level), item.id);
+    assert.ok(item.explanation.length > 60, `explicação curta: ${item.id}`);
+    const passage = resolveBibleReference(item.reference);
+    assert.equal(passage.sections.length, 1, item.reference);
+    assert.equal(passage.sections[0].verses.length, 1, `${item.id}: use um único versículo`);
+    const verse = passage.sections[0].verses[0].text;
+    assert.ok(verse.includes(item.hintText), `${item.id}: a dica não é um trecho literal de ${item.reference}`);
+    assert.ok(textContainsWord(item.hintText, item.word), `${item.id}: a dica não contém a palavra`);
+    const masked = maskWordInText(item.hintText, item.word);
+    assert.ok(!textContainsWord(masked, item.word), `${item.id}: a palavra continua visível`);
+    assert.equal([...masked].length, [...item.hintText.normalize('NFC')].length, item.id);
+    assert.ok(lettersToFind(item.word).size >= 3, item.id);
+  }
+  for (const level of hiddenWordLevels) {
+    const count = hiddenWords.filter(item => item.level === level.id).length;
+    assert.ok(count >= HIDDEN_WORD_ROUND_SIZE * 2, `${level.id} tem só ${count} palavras`);
+  }
+});
+
+test('Palavra Escondida: accented letters are revealed by their base letter', () => {
+  const { isWordSolved, isLetterInWord, maskWordInText } = loadTs('src/lib/hiddenWord.ts');
+  assert.ok(isLetterInWord('Maná', 'A'));
+  assert.ok(isLetterInWord('Jordão', 'a'));
+  assert.ok(isWordSolved('Pães', new Set(['P', 'A', 'E', 'S'])));
+  assert.ok(!isWordSolved('Pães', new Set(['P', 'A', 'E'])));
+  assert.equal(maskWordInText('E disse Deus: Haja luz; e houve luz.', 'Luz'), 'E disse Deus: Haja ___; e houve ___.');
+  assert.equal(maskWordInText('cidade chamada Nazaré, e Nazareno', 'Nazaré'), 'cidade chamada ______, e Nazareno');
+});

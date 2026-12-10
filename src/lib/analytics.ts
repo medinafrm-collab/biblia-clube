@@ -14,7 +14,8 @@ export type GameId =
   | "jogo-da-memoria"
   | "complete-a-frase"
   | "quem-sou-eu"
-  | "quebra-cabeca";
+  | "quebra-cabeca"
+  | "palavra-escondida";
 
 export function trackGameEvent(
   game: GameId,
