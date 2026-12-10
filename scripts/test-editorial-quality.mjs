@@ -25,7 +25,7 @@ test('Reviewed General quiz, memory, characters and couples references remain re
       reference: mode.id === 'references' ? pair.second : pair.note.match(/(?:[1-3] )?[\p{L}]+ \d+:\d+(?:-\d+)?/u)?.[0],
     }))),
   ];
-  assert.equal(items.length, 104);
+  assert.equal(items.length, 140);
   for (const item of items) {
     assert.ok(item.reference);
     const resolved = resolveBibleReference(item.reference);

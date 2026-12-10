@@ -458,7 +458,7 @@ test('General quiz FAQ answers specific organization questions without changing 
 });
 
 test('Who am I journeys contain complete and unambiguous character rounds', () => {
-  assert.equal(whoAmIJourneys.length, 2);
+  assert.equal(whoAmIJourneys.length, 3);
   for (const journey of whoAmIJourneys) {
     const characters = whoAmICharacters.filter(character => character.journey === journey.id);
     assert.equal(characters.length, 12);
@@ -877,7 +877,7 @@ test('Characters introduction distinguishes names, ancestry and roles with compl
   const topic = getQuizTopic('personagens');
   const context = getQuizTopicContext(topic.id);
   assert.equal(topic.path, '/quiz-biblico/personagens-biblicos');
-  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 36);
+  assert.equal(quizQuestions.filter(question => question.topics.includes(topic.id)).length, 48);
   assert.equal(context.sections.length, 3);
   assert.match(context.sections[0].description, /Tabita se traduz Dorcas/);
   assert.match(context.sections[1].description, /Boaz como bisavô/);
@@ -959,11 +959,14 @@ test('Bible reference cannot stall the process with unsafe integers', () => {
 });
 test('New quiz journeys have readable passages and only appear in the intended topics', () => {
   const fourth = quizQuestions.filter(question => question.journey === 4);
-  assert.equal(fourth.length, 36);
-  for (const topic of ['geral', 'antigo-testamento', 'jesus-evangelhos']) {
+  assert.equal(fourth.length, 60);
+  for (const topic of ['geral', 'antigo-testamento', 'jesus-evangelhos', 'personagens', 'mulheres-da-biblia']) {
     assert.equal(fourth.filter(question => question.topics.length === 1 && question.topics[0] === topic).length, 12);
   }
-  for (const question of fourth) {
+  const fifth = quizQuestions.filter(question => question.journey === 5);
+  assert.equal(fifth.length, 12);
+  assert.ok(fifth.every(question => question.topics.length === 1 && question.topics[0] === 'geral'));
+  for (const question of [...fourth, ...fifth]) {
     const passage = resolveBibleReference(question.reference);
     assert.equal(passage.sections.length, question.reference.split(';').length, question.reference);
   }
@@ -973,7 +976,7 @@ test('New General quiz prompts do not reuse verses from any other quiz question'
   const verseKeys = question => resolveBibleReference(question.reference).sections.flatMap(section =>
     section.verses.map(verse => `${section.reference.split(':')[0]}:${verse.number}`)
   );
-  const newGeneral = quizQuestions.filter(question => question.journey === 4 && question.topics.includes('geral'));
+  const newGeneral = quizQuestions.filter(question => (question.journey ?? 1) >= 4 && question.topics.includes('geral'));
   for (const question of newGeneral) {
     const otherVerses = new Set(quizQuestions.filter(other => other.id !== question.id).flatMap(verseKeys));
     assert.ok(verseKeys(question).length > 0, question.reference);

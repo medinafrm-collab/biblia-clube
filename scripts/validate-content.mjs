@@ -97,6 +97,7 @@ const quizQuestions = [
   ...loadArray("src/data/quizQuestionExpansions.ts", "quizQuestionExpansions"),
   ...loadArray("src/data/quizQuestionJourneyThree.ts", "quizQuestionJourneyThree"),
   ...loadArray("src/data/quizQuestionJourneyFour.ts", "quizQuestionJourneyFour"),
+  ...loadArray("src/data/quizQuestionJourneyFive.ts", "quizQuestionJourneyFive"),
 ];
 
 assertUnique(quizQuestions, (item) => item.id, "ID de pergunta");
@@ -145,7 +146,7 @@ for (let index = 0; index < newQuestions.length; index += 1) {
     }
 
     const sharesTopic = current.topics.some((topic) => candidate.topics.includes(topic));
-    const compareAcrossTopics = current.journey === 4 && current.topics.includes("geral");
+    const compareAcrossTopics = (current.journey ?? 1) >= 4 && current.topics.includes("geral");
     const similarity = jaccardSimilarity(
       `${current.question} ${current.correctAnswer}`,
       `${candidate.question} ${candidate.correctAnswer}`,
@@ -173,9 +174,14 @@ const topicIds = [
   "igreja-primitiva",
 ];
 for (const topic of topicIds) {
-  for (const journey of [3, 4]) {
+  for (const journey of [3, 4, 5]) {
     const count = newQuestions.filter((question) => question.journey === journey && question.topics.includes(topic)).length;
-    const expected = journey === 3 || ["geral", "antigo-testamento", "jesus-evangelhos"].includes(topic) ? 12 : 0;
+    const topicsWithJourney = {
+      3: topicIds,
+      4: ["geral", "antigo-testamento", "jesus-evangelhos", "personagens", "mulheres-da-biblia"],
+      5: ["geral"],
+    };
+    const expected = topicsWithJourney[journey].includes(topic) ? 12 : 0;
     if (count !== expected) errors.push(`A jornada ${journey} de ${topic} possui ${count} perguntas; esperado: ${expected}.`);
   }
 }
@@ -246,7 +252,7 @@ for (const character of whoAmICharacters) {
     errors.push(`Personagem ${character.id} não possui explicação ou referência.`);
   }
 }
-for (const journey of ["known", "intermediate"]) {
+for (const journey of ["known", "intermediate", "details"]) {
   const count = whoAmICharacters.filter((character) => character.journey === journey).length;
   if (count !== 12) errors.push(`Jornada ${journey} do Quem sou eu possui ${count} personagens; esperado: 12.`);
 }
@@ -309,12 +315,12 @@ for (const article of editorialArticles) {
   }
 }
 
-console.log(`Quiz: ${quizQuestions.length} perguntas (${newQuestions.length} nas jornadas 3 e 4).`);
-console.log(`Respostas A-D nas jornadas 3 e 4: ${answerDistribution.join(" / ")}.`);
+console.log(`Quiz: ${quizQuestions.length} perguntas (${newQuestions.length} nas jornadas 3 a 5).`);
+console.log(`Respostas A-D nas jornadas 3 a 5: ${answerDistribution.join(" / ")}.`);
 console.log(`Memória: ${memoryPairs.length} pares em ${memoryModes.length} modos.`);
 console.log(`Ligue os Pares: ${matchingThemes.length} temas.`);
 console.log(`Complete a Frase: ${phrases.length} frases.`);
-console.log(`Quem sou eu: ${whoAmICharacters.length} personagens em 2 jornadas; ${existingKnowledge.length} itens existentes comparados.`);
+console.log(`Quem sou eu: ${whoAmICharacters.length} personagens em 3 jornadas; ${existingKnowledge.length} itens existentes comparados.`);
 console.log(`Dinâmicas: ${dynamics.length} roteiros.`);
 console.log(`Biblioteca editorial: ${editorialArticles.length} artigos.`);
 console.log(`Materiais: ${printableResources.length} recursos imprimíveis.`);

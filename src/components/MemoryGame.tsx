@@ -268,9 +268,9 @@ export function MemoryGame() {
                 Jogo da memória para aprender conectando.
               </h1>
               <p className="section-copy mx-auto">
-                Encontre pares entre personagens e símbolos ou conecte trechos
-                às suas referências. Uma dinâmica leve para jogar sozinho, em
-                família ou em grupo.
+                Encontre pares entre personagens e símbolos, conecte trechos
+                às suas referências ou ligue lugares aos acontecimentos. Uma
+                dinâmica leve para jogar sozinho, em família ou em grupo.
               </p>
             </div>
           </div>
@@ -296,8 +296,13 @@ export function MemoryGame() {
                             : "border-[var(--border)] bg-white text-[var(--navy)] hover:border-[var(--gold)] hover:bg-[var(--gold-soft)]"
                         }`}
                       >
-                        <strong className="block font-serif text-2xl">
+                        <strong className="flex flex-wrap items-center gap-2 font-serif text-2xl">
                           {item.title}
+                          {item.isNew && (
+                            <span className="rounded bg-[#ffe08a] px-1.5 py-0.5 font-sans text-xs font-bold text-[var(--navy)]">
+                              Novo
+                            </span>
+                          )}
                         </strong>
                         <span
                           className={`mt-3 block text-sm leading-6 ${
