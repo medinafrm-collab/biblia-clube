@@ -11,6 +11,7 @@ export type LibraryItem = {
   audience: string;
   topic: string;
   meta: string;
+  isNew?: boolean;
 };
 
 const guides: LibraryItem[] = [
@@ -128,15 +129,18 @@ const games: LibraryItem[] = [
 ];
 
 export const libraryItems: LibraryItem[] = [
-  ...editorialArticles.map((article) => ({
-    title: article.title,
-    description: article.summary,
-    href: `/biblioteca/${article.slug}`,
-    type: "Artigo" as const,
-    audience: article.audience,
-    topic: article.category,
-    meta: article.readTime,
-  })),
+  ...[...editorialArticles]
+    .sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)))
+    .map((article) => ({
+      title: article.title,
+      description: article.summary,
+      href: `/biblioteca/${article.slug}`,
+      type: "Artigo" as const,
+      audience: article.audience,
+      topic: article.category,
+      meta: article.readTime,
+      isNew: article.isNew,
+    })),
   ...guides,
   ...cellDynamics.map((dynamic) => ({
     title: dynamic.title,
