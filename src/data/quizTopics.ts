@@ -1,4 +1,4 @@
-import type { QuizJourney, QuizTopicId } from "./quizQuestions";
+import type { QuizJourney, QuizTopicId } from "./quizJourney";
 
 export type QuizTopic = {
   id: QuizTopicId;

@@ -3,15 +3,10 @@ import { quizQuestionJourneyThree } from "./quizQuestionJourneyThree";
 import { quizQuestionJourneyFour } from "./quizQuestionJourneyFour";
 import { quizQuestionJourneyFive } from "./quizQuestionJourneyFive";
 
-export type QuizTopicId =
-  | "geral"
-  | "antigo-testamento"
-  | "jesus-evangelhos"
-  | "personagens"
-  | "mulheres-da-biblia"
-  | "parabolas-de-jesus"
-  | "lugares-da-biblia"
-  | "igreja-primitiva";
+import type { QuizJourney, QuizTopicId } from "./quizJourney";
+
+export { getQuizContentRevision, isQuizJourney } from "./quizJourney";
+export type { QuizJourney, QuizTopicId } from "./quizJourney";
 
 export type QuizQuestion = {
   id: number;
@@ -23,16 +18,6 @@ export type QuizQuestion = {
   explanation: string;
   reference: string;
 };
-
-export type QuizJourney = 1 | 2 | 3 | 4 | 5;
-
-export function getQuizContentRevision(topic: QuizTopicId, journey: QuizJourney) {
-  return topic === "geral" && journey === 1 ? 2 : 1;
-}
-
-export function isQuizJourney(value: unknown): value is QuizJourney {
-  return value === 1 || value === 2 || value === 3 || value === 4 || value === 5;
-}
 
 export const quizQuestions: QuizQuestion[] = [
   {

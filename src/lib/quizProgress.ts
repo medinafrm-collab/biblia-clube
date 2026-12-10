@@ -1,6 +1,6 @@
 "use client";
 
-import { getQuizContentRevision, isQuizJourney, type QuizJourney, type QuizTopicId } from "@/data/quizQuestions";
+import { getQuizContentRevision, isQuizJourney, type QuizJourney, type QuizTopicId } from "@/data/quizJourney";
 import { quizTopics } from "@/data/quizTopics";
 
 const PROGRESS_KEY = "biblia-clube:quiz-progress:v1";
