@@ -19,6 +19,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico",
     eyebrow: "Quiz bíblico grátis",
     title: "Quiz geral para testar seus conhecimentos",
+    newJourney: 5,
     description:
       "Jogue uma rodada grátis com perguntas variadas, respostas comentadas e referências para continuar aprendendo.",
     introduction: [
@@ -76,6 +77,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico/personagens-biblicos",
     eyebrow: "Desafio por tema",
     title: "Quiz de personagens bíblicos",
+    newJourney: 4,
     description:
       "Distinga pessoas, parentescos e funções em relatos do Antigo e do Novo Testamento: quem aconselha, quem trabalha e quem realiza a ação perguntada.",
     introduction: [
@@ -96,6 +98,7 @@ export const quizTopics: QuizTopic[] = [
     path: "/quiz-biblico/mulheres-da-biblia",
     eyebrow: "Desafio por tema",
     title: "Quiz sobre mulheres da Bíblia",
+    newJourney: 4,
     description:
       "Acompanhe mulheres em cenas de cuidado, liderança e discipulado. Identifique suas ações e relações nas passagens, com perguntas comentadas e referências.",
     introduction: [

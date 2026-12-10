@@ -61,9 +61,9 @@ export default function QuemSouEuPage() {
                   />
                 </div>
                 <dl className="mt-3 grid rounded-lg border border-[var(--border)] bg-white sm:grid-cols-3">
-                  <div className="border-b border-[var(--border)] p-4 sm:border-b-0 sm:border-r"><dt className="text-xs font-extrabold text-[var(--olive-dark)]">Conteúdo</dt><dd className="mt-1 font-serif text-xl text-[var(--navy)]">24 personagens</dd></div>
+                  <div className="border-b border-[var(--border)] p-4 sm:border-b-0 sm:border-r"><dt className="text-xs font-extrabold text-[var(--olive-dark)]">Conteúdo</dt><dd className="mt-1 font-serif text-xl text-[var(--navy)]">36 personagens</dd></div>
                   <div className="border-b border-[var(--border)] p-4 sm:border-b-0 sm:border-r"><dt className="text-xs font-extrabold text-[var(--olive-dark)]">Duração</dt><dd className="mt-1 font-serif text-xl text-[var(--navy)]">8 a 12 minutos</dd></div>
-                  <div className="p-4"><dt className="text-xs font-extrabold text-[var(--olive-dark)]">Formato</dt><dd className="mt-1 font-serif text-xl text-[var(--navy)]">2 jornadas</dd></div>
+                  <div className="p-4"><dt className="text-xs font-extrabold text-[var(--olive-dark)]">Formato</dt><dd className="mt-1 font-serif text-xl text-[var(--navy)]">3 jornadas</dd></div>
                 </dl>
               </div>
             </div>
@@ -76,7 +76,7 @@ export default function QuemSouEuPage() {
               <div><span className="eyebrow">Antes de jogar</span><h2 className="section-title">Observe detalhes, conecte histórias.</h2></div>
               <div className="space-y-5 text-lg leading-8 text-[var(--muted)]">
                 <p>Quem sou eu? trabalha com pistas que vão do detalhe menos evidente ao mais reconhecível. A proposta não é adivinhar no escuro: é relacionar lugares, decisões, funções e encontros registrados nas narrativas.</p>
-                <p>A primeira jornada revisita personagens conhecidos por ângulos menos repetidos. A segunda apresenta colaboradores, profetas e pessoas que tiveram participações breves, mas importantes. Ao responder, você confere uma explicação autoral e a passagem usada como referência.</p>
+                <p>A primeira jornada revisita personagens conhecidos por ângulos menos repetidos. A segunda apresenta colaboradores, profetas e pessoas que tiveram participações breves, mas importantes. A terceira, Detalhes que revelam, pede atenção a pistas de família, lugar e ação para reconhecer reis, profetas e discípulos. Ao responder, você confere uma explicação autoral e a passagem usada como referência.</p>
               </div>
             </div>
             <div className="mt-12 grid border-y border-[var(--border)] md:grid-cols-3">

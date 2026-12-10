@@ -1,6 +1,7 @@
 import { quizQuestionExpansions } from "./quizQuestionExpansions";
 import { quizQuestionJourneyThree } from "./quizQuestionJourneyThree";
 import { quizQuestionJourneyFour } from "./quizQuestionJourneyFour";
+import { quizQuestionJourneyFive } from "./quizQuestionJourneyFive";
 
 export type QuizTopicId =
   | "geral"
@@ -23,14 +24,14 @@ export type QuizQuestion = {
   reference: string;
 };
 
-export type QuizJourney = 1 | 2 | 3 | 4;
+export type QuizJourney = 1 | 2 | 3 | 4 | 5;
 
 export function getQuizContentRevision(topic: QuizTopicId, journey: QuizJourney) {
   return topic === "geral" && journey === 1 ? 2 : 1;
 }
 
 export function isQuizJourney(value: unknown): value is QuizJourney {
-  return value === 1 || value === 2 || value === 3 || value === 4;
+  return value === 1 || value === 2 || value === 3 || value === 4 || value === 5;
 }
 
 export const quizQuestions: QuizQuestion[] = [
@@ -472,4 +473,5 @@ export const quizQuestions: QuizQuestion[] = [
   ...quizQuestionExpansions,
   ...quizQuestionJourneyThree,
   ...quizQuestionJourneyFour,
+  ...quizQuestionJourneyFive,
 ];

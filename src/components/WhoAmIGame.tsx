@@ -91,11 +91,14 @@ export function WhoAmIGame() {
               Cada rodada reúne 12 personagens. Comece com uma pista e decida entre responder ou revelar outra.
             </p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
+          <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3">
             {whoAmIJourneys.map((journey, index) => (
               <article key={journey.id} className="card flex h-full flex-col !rounded-lg p-6 sm:p-8">
-                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
+                <span className="flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--gold-ink)]">
                   Jornada {index + 1}
+                  {journey.isNew && (
+                    <span className="rounded bg-[#ffe08a] px-1.5 py-0.5 text-xs font-bold normal-case tracking-normal text-[var(--navy)]">Novo</span>
+                  )}
                 </span>
                 <h3 className="mt-3 font-serif text-3xl text-[var(--navy)]">{journey.title}</h3>
                 <p className="mt-4 flex-1 leading-7 text-[var(--muted)]">{journey.description}</p>

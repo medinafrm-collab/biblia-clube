@@ -1,4 +1,4 @@
-export type WhoAmIJourneyId = "known" | "intermediate";
+export type WhoAmIJourneyId = "known" | "intermediate" | "details";
 
 export type WhoAmICharacter = {
   id: string;
@@ -15,6 +15,7 @@ export type WhoAmIJourney = {
   title: string;
   description: string;
   level: string;
+  isNew?: boolean;
 };
 
 export const whoAmIJourneys: WhoAmIJourney[] = [
@@ -29,6 +30,13 @@ export const whoAmIJourneys: WhoAmIJourney[] = [
     title: "Quem é este personagem?",
     description: "Descubra pessoas menos lembradas e observe como elas participaram da narrativa bíblica.",
     level: "Intermediário",
+  },
+  {
+    id: "details",
+    title: "Detalhes que revelam",
+    description: "Use pistas de família, lugar e ação para identificar reis, profetas e discípulos em momentos decisivos.",
+    level: "Intermediário a avançado",
+    isNew: true,
   },
 ];
 
@@ -344,5 +352,161 @@ export const whoAmICharacters: WhoAmICharacter[] = [
     options: ["Áquila", "Apolo", "Crispo", "Sóstenes"],
     explanation: "Áquila e Priscila acolheram Paulo em Corinto e trabalharam com ele antes de seguirem para Éfeso.",
     reference: "Atos 18:1-3; 18:18-19",
+  },
+  {
+    id: "isaque",
+    journey: "details",
+    name: "Isaque",
+    clues: [
+      "Reabri os poços que meu pai havia cavado e que os filisteus tinham entupido.",
+      "Dei a um poço o nome de Reobote, porque enfim houve espaço para nós.",
+      "Ao apalpar um filho, disse que a voz era de Jacó, mas as mãos eram de Esaú.",
+    ],
+    options: ["Abraão", "Isaque", "Jacó", "Ismael"],
+    explanation: "Em Gerar, Isaque reabre poços do tempo de Abraão e dá nomes a poços novos; Reobote marca o fim das disputas com os pastores da região. Mais tarde, ao abençoar o filho, reconhece a voz de Jacó, mas se engana pelas mãos peludas.",
+    reference: "Gênesis 26:17-22; 27:18-23",
+  },
+  {
+    id: "isaias",
+    journey: "details",
+    name: "Isaías",
+    clues: [
+      "Tive uma visão no ano em que o rei Uzias morreu.",
+      "Vi serafins que clamavam: Santo, santo, santo.",
+      "Uma brasa tocou meus lábios antes que eu dissesse: Eis-me aqui, envia-me.",
+    ],
+    options: ["Jeremias", "Ezequiel", "Isaías", "Amós"],
+    explanation: "Isaías 6 narra a visão do Senhor num alto trono, com serafins ao redor. Diante dela, o profeta reconhece seus lábios impuros; um serafim toca sua boca com uma brasa do altar, e ele responde ao chamado com \"Eis-me aqui, envia-me\".",
+    reference: "Isaías 6:1-8",
+  },
+  {
+    id: "jeremias",
+    journey: "details",
+    name: "Jeremias",
+    clues: [
+      "Quando fui chamado, respondi que não sabia falar, porque era muito jovem.",
+      "Comprei o campo de meu primo Hanameel em Anatote.",
+      "Pesei dezessete siclos de prata por essa propriedade.",
+    ],
+    options: ["Baruque", "Ezequiel", "Habacuque", "Jeremias"],
+    explanation: "Jeremias responde ao chamado dizendo que é apenas um menino, e o Senhor promete estar com ele. Muito depois, enquanto está preso no pátio da guarda, compra o campo de Hanameel em Anatote e paga dezessete siclos de prata.",
+    reference: "Jeremias 1:4-8; 32:6-9",
+  },
+  {
+    id: "josafa",
+    journey: "details",
+    name: "Josafá",
+    clues: [
+      "Moabitas e amonitas vieram guerrear contra o meu reino.",
+      "Proclamei jejum em todo Judá para buscar o Senhor.",
+      "Coloquei cantores para louvar enquanto o exército saía.",
+    ],
+    options: ["Josafá", "Ezequias", "Asa", "Uzias"],
+    explanation: "Quando moabitas e amonitas avançam contra Judá, o rei Josafá teme, busca o Senhor e proclama jejum. No dia da saída, ele exorta o povo a crer e nomeia cantores para louvar diante dos soldados.",
+    reference: "2 Crônicas 20:1-4; 20:20-22",
+  },
+  {
+    id: "ciro",
+    journey: "details",
+    name: "Ciro",
+    clues: [
+      "Fui rei da Pérsia.",
+      "No primeiro ano do meu reinado, proclamei que a casa do Senhor fosse edificada em Jerusalém.",
+      "Devolvi os utensílios do templo que Nabucodonosor tinha levado.",
+    ],
+    options: ["Dario", "Ciro", "Artaxerxes", "Assuero"],
+    explanation: "Esdras 1 abre com a proclamação de Ciro, rei da Pérsia, permitindo que os exilados subissem para reconstruir a casa do Senhor. Ciro também manda devolver os utensílios do templo, entregues contados a Sesbazar.",
+    reference: "Esdras 1:1-8",
+  },
+  {
+    id: "nabucodonosor",
+    journey: "details",
+    name: "Nabucodonosor",
+    clues: [
+      "Do terraço do palácio, me vangloriei da grande Babilônia que edifiquei.",
+      "Fui afastado do convívio humano e comi erva como os bois.",
+      "Quando meu entendimento voltou, louvei o Rei do céu.",
+    ],
+    options: ["Belsazar", "Dario", "Nabucodonosor", "Ciro"],
+    explanation: "Daniel 4 é narrado em boa parte pelo próprio Nabucodonosor. Depois de se gloriar da Babilônia, ele perde o reino por um tempo e vive entre os animais. Ao recuperar o entendimento, reconhece o domínio do Altíssimo.",
+    reference: "Daniel 4:28-37",
+  },
+  {
+    id: "natanael",
+    journey: "details",
+    name: "Natanael",
+    clues: [
+      "Perguntei se de Nazaré poderia sair alguma coisa boa.",
+      "Filipe me respondeu: Vem e vê.",
+      "Jesus disse que me viu debaixo da figueira.",
+    ],
+    options: ["Filipe", "André", "Tomé", "Natanael"],
+    explanation: "Filipe anuncia a Natanael que encontrou aquele de quem Moisés e os profetas escreveram. Natanael desconfia de Nazaré, mas vai. Quando Jesus diz que o viu debaixo da figueira, Natanael o chama de Filho de Deus e Rei de Israel.",
+    reference: "João 1:45-51",
+  },
+  {
+    id: "cleopas",
+    journey: "details",
+    name: "Cleopas",
+    clues: [
+      "Eu caminhava com outro discípulo para uma aldeia a sessenta estádios de Jerusalém.",
+      "Perguntei a um viajante se ele era o único que não sabia o que tinha acontecido.",
+      "Reconhecemos Jesus quando ele partiu o pão.",
+    ],
+    options: ["Cleopas", "Matias", "Barsabás", "Natanael"],
+    explanation: "Lucas 24 nomeia Cleopas (Cleofas em algumas traduções) como um dos dois discípulos a caminho de Emaús. Jesus caminha com eles sem ser reconhecido, explica as Escrituras e é reconhecido ao partir o pão.",
+    reference: "Lucas 24:13-35",
+  },
+  {
+    id: "apolo",
+    journey: "details",
+    name: "Apolo",
+    clues: [
+      "Nasci em Alexandria.",
+      "Era eloquente e conhecia bem as Escrituras, mas sabia apenas do batismo de João.",
+      "Priscila e Áquila me explicaram com mais exatidão o caminho de Deus.",
+    ],
+    options: ["Silas", "Apolo", "Tito", "Sóstenes"],
+    explanation: "Apolo chega a Éfeso ensinando com fervor, embora conhecesse apenas o batismo de João. Priscila e Áquila o recebem e explicam o caminho de Deus com mais precisão. Depois, ele segue para a Acaia e ajuda os que haviam crido.",
+    reference: "Atos 18:24-28",
+  },
+  {
+    id: "absalao",
+    journey: "details",
+    name: "Absalão",
+    clues: [
+      "Ninguém em Israel era tão elogiado pela beleza quanto eu.",
+      "Ficava junto à porta da cidade conquistando quem vinha buscar justiça do rei.",
+      "Durante a batalha, minha cabeça ficou presa nos galhos de um grande carvalho.",
+    ],
+    options: ["Adonias", "Amnom", "Absalão", "Salomão"],
+    explanation: "Absalão, filho de Davi, era admirado pela aparência. Antes de se rebelar contra o pai, ganhava o coração do povo junto à porta da cidade. Na batalha contra os servos de Davi, a mula passa sob um carvalho e ele fica preso pela cabeça.",
+    reference: "2 Samuel 14:25-26; 15:1-6; 18:9",
+  },
+  {
+    id: "ageu",
+    journey: "details",
+    name: "Ageu",
+    clues: [
+      "Profetizei no segundo ano do rei Dario.",
+      "Levei a palavra do Senhor ao governador Zorobabel e ao sumo sacerdote Josué.",
+      "Perguntei se era tempo de morar em casas com telhado enquanto o templo estava em ruínas.",
+    ],
+    options: ["Zacarias", "Malaquias", "Neemias", "Ageu"],
+    explanation: "Ageu transmite a palavra do Senhor a Zorobabel e a Josué depois do retorno do exílio. O povo dizia que ainda não era tempo de reconstruir o templo, e o profeta confronta essa prioridade comparando as casas do povo com a casa do Senhor.",
+    reference: "Ageu 1:1-4",
+  },
+  {
+    id: "mefibosete",
+    journey: "details",
+    name: "Mefibosete",
+    clues: [
+      "Fiquei aleijado dos pés aos cinco anos, quando minha ama fugia às pressas.",
+      "Meu pai era Jônatas.",
+      "Davi me devolveu as terras de Saul e me fez comer sempre à sua mesa.",
+    ],
+    options: ["Mefibosete", "Ziba", "Isbosete", "Mica"],
+    explanation: "Mefibosete, filho de Jônatas, ficou aleijado depois de uma queda durante a fuga de sua ama. Anos depois, Davi o procura por causa de Jônatas, devolve-lhe as terras de Saul e o recebe à sua mesa como um dos filhos do rei.",
+    reference: "2 Samuel 4:4; 9:6-13",
   },
 ];

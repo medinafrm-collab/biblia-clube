@@ -1,4 +1,4 @@
-export type MemoryGameMode = "symbols" | "references";
+export type MemoryGameMode = "symbols" | "references" | "places";
 
 export type MemoryGamePair = {
   id: string;
@@ -15,6 +15,7 @@ export type MemoryGameModeConfig = {
   description: string;
   firstLabel: string;
   secondLabel: string;
+  isNew?: boolean;
   pairs: MemoryGamePair[];
 };
 
@@ -228,6 +229,113 @@ export const memoryGameModes: MemoryGameModeConfig[] = [
         firstKind: "Trecho",
         secondKind: "Referência",
         note: "1 João 4:19 apresenta o amor de Deus como anterior à resposta humana. Os versículos 20-21 ligam amar a Deus a amar também o irmão; a carta não encerra a ideia numa declaração isolada de sentimento.",
+      },
+    ],
+  },
+  {
+    id: "places",
+    title: "Lugar e acontecimento",
+    description:
+      "Ligue cidades, montes e ilhas ao acontecimento bíblico que acontece em cada um.",
+    firstLabel: "Lugar",
+    secondLabel: "Acontecimento",
+    isNew: true,
+    pairs: [
+      {
+        id: "babel-languages",
+        first: "Babel",
+        second: "Línguas confundidas",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Gênesis 11:9 explica o nome Babel: ali o Senhor confundiu a língua de toda a terra e espalhou as pessoas. O par liga o lugar ao fim da construção da cidade e da torre.",
+      },
+      {
+        id: "bethel-ladder",
+        first: "Betel",
+        second: "Sonho da escada",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Em Gênesis 28:12, Jacó sonha com uma escada que tocava o céu, com anjos subindo e descendo. Ao acordar, ele dá ao lugar o nome de Betel.",
+      },
+      {
+        id: "jericho-walls",
+        first: "Jericó",
+        second: "Muralha que caiu",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Josué 6:20 relata que, ao som das trombetas e do grito do povo, a muralha de Jericó caiu. O par aponta o lugar; o capítulo descreve também os sete dias de marcha ao redor da cidade.",
+      },
+      {
+        id: "carmel-fire",
+        first: "Monte Carmelo",
+        second: "Fogo sobre o altar",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Em 1 Reis 18:38, cai fogo do Senhor e consome o holocausto, a lenha, as pedras e a água no altar preparado por Elias. A cena acontece no monte Carmelo, diante do povo e dos profetas de Baal.",
+      },
+      {
+        id: "nineveh-fast",
+        first: "Nínive",
+        second: "Jejum da cidade",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Jonas 3:5 diz que os moradores de Nínive creram em Deus, proclamaram jejum e se vestiram de pano de saco, do maior ao menor. O par liga a cidade à sua resposta à mensagem de Jonas.",
+      },
+      {
+        id: "bethlehem-manger",
+        first: "Belém",
+        second: "Menino na manjedoura",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Lucas 2:4-7 relata que José e Maria foram a Belém, a cidade de Davi, e que ali Maria deitou o menino numa manjedoura. O par liga o lugar ao nascimento narrado por Lucas.",
+      },
+      {
+        id: "cana-wine",
+        first: "Caná",
+        second: "Água feita vinho",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "João 2:1-11 situa em Caná da Galileia o casamento em que Jesus manda encher vasilhas de pedra com água. O versículo 11 chama esse sinal de princípio dos sinais de Jesus.",
+      },
+      {
+        id: "bethany-lazarus",
+        first: "Betânia",
+        second: "Lázaro sai do túmulo",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "João 11:43-44 narra Jesus chamando Lázaro, que sai do túmulo com as mãos e os pés atados. O capítulo começa identificando Betânia como a aldeia de Lázaro, Maria e Marta.",
+      },
+      {
+        id: "gethsemane-prayer",
+        first: "Getsêmani",
+        second: "Oração antes da prisão",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Mateus 26:36 registra que Jesus foi com os discípulos a um lugar chamado Getsêmani e se afastou para orar. A prisão acontece no mesmo local, ao fim dessa oração.",
+      },
+      {
+        id: "emmaus-bread",
+        first: "Emaús",
+        second: "Pão partido à mesa",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Em Lucas 24:30-31, Jesus toma o pão, abençoa, parte e dá aos dois discípulos; então eles o reconhecem. A cena acontece na aldeia de Emaús, destino da caminhada.",
+      },
+      {
+        id: "damascus-sight",
+        first: "Damasco",
+        second: "Saulo volta a enxergar",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Atos 9:17-18 narra Ananias impondo as mãos sobre Saulo em Damasco. Logo caem dos olhos de Saulo como que escamas, ele volta a ver e é batizado.",
+      },
+      {
+        id: "malta-viper",
+        first: "Malta",
+        second: "Víbora na fogueira",
+        firstKind: "Lugar",
+        secondKind: "Acontecimento",
+        note: "Atos 28:1-5 relata que, depois do naufrágio, os náufragos chegam à ilha de Malta. Uma víbora sai do fogo e se prende à mão de Paulo, que a sacode e não sofre mal.",
       },
     ],
   },
