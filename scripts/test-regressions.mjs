@@ -1182,3 +1182,12 @@ test('Palavra Escondida: accented letters are revealed by their base letter', ()
   assert.equal(maskWordInText('E disse Deus: Haja luz; e houve luz.', 'Luz'), 'E disse Deus: Haja ___; e houve ___.');
   assert.equal(maskWordInText('cidade chamada Nazaré, e Nazareno', 'Nazaré'), 'cidade chamada ______, e Nazareno');
 });
+
+test('Home client code does not pull the full quiz question bank into the browser bundle', () => {
+  // O aviso "Continue de onde parou" roda no navegador na página inicial.
+  // Importar quizQuestions aqui levava ~200 KB de perguntas para a Home.
+  for (const file of ['src/lib/quizProgress.ts', 'src/data/quizTopics.ts']) {
+    const source = readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /from\s+["'](?:@\/data|\.)\/quizQuestions["']/, file);
+  }
+});
