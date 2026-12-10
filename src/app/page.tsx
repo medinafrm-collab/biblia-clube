@@ -10,6 +10,7 @@ import { GamesSection } from "@/components/GamesSection";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HomeClosingCta, HomeEntryPoints } from "@/components/HomeEntryPoints";
+import { TestimonialsInvite } from "@/components/TestimonialsInvite";
 
 const title = "Jogos Bíblicos Grátis e Quiz Online | Bíblia Clube";
 const description =
@@ -103,6 +104,7 @@ export default function Home() {
         <BenefitsSection />
         <HomeEditorialHighlights />
         <HomeAudiencePaths />
+        <TestimonialsInvite />
         <HomeClosingCta />
       </main>
       <Footer />
