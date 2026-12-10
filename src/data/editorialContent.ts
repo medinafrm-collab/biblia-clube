@@ -1673,6 +1673,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
   {
     slug: "parabolas-para-criancas-em-tres-encontros",
     title: "Parábolas para crianças em três encontros curtos",
+    forChildren: true,
     eyebrow: "Ensino infantil",
     summary:
       "Três sessões de 25 minutos para crianças de 5 a 10 anos com o semeador, a ovelha perdida e o grão de mostarda: leitura, objeto concreto, perguntas simples e atividade.",
