@@ -126,6 +126,15 @@ const games: LibraryItem[] = [
     topic: "Memória",
     meta: "Jogar online",
   },
+  {
+    title: "Quebra-cabeça Bíblico",
+    description: "Monte ilustrações de objetos citados na Bíblia e leia a passagem de cada um.",
+    href: "/quebra-cabeca-biblico",
+    type: "Jogo",
+    audience: "Famílias",
+    topic: "Objetos bíblicos",
+    meta: "Jogar online",
+  },
 ];
 
 export const libraryItems: LibraryItem[] = [

@@ -39,6 +39,14 @@ const games: Array<{
     imageAlt: "Apresentador conduzindo um jogo da memória bíblico projetado para um grupo",
   },
   {
+    title: "Quebra-cabeça",
+    description: "Monte ilustrações de objetos bíblicos em três níveis de dificuldade.",
+    href: "/quebra-cabeca-biblico",
+    action: "Montar agora",
+    image: "/images/games/quebra-cabeca-capa.webp",
+    imageAlt: "Ilustração da arca de Noé dividida em peças de quebra-cabeça, com algumas peças ainda fora do lugar",
+  },
+  {
     title: "Ligue os pares",
     description: "Encontre relações e aprenda enquanto conecta cada par.",
     href: "/ligue-os-pares",

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/complete-a-frase",
     "/quem-sou-eu",
     "/jogo-da-memoria-biblico",
+    "/quebra-cabeca-biblico",
     "/dinamicas-para-celulas",
     "/biblioteca",
     "/materiais",

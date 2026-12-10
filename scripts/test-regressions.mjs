@@ -1125,3 +1125,18 @@ test('Saved progress rejects unsafe routes and impossible state', () => {
   assert.deepEqual(progress.readQuizHistory(), {});
   delete globalThis.window;
 });
+
+test('Puzzle images are original local SVGs tied to resolvable passages', () => {
+  const { puzzleImages, puzzleDifficulties } = loadTs('src/data/puzzleImages.ts');
+  assert.deepEqual(puzzleDifficulties.map(level => level.grid), [3, 4, 5]);
+  assert.ok(puzzleImages.length >= 8);
+  for (const item of puzzleImages) {
+    assert.match(item.image, /^\/images\/quebra-cabeca\/[a-z-]+\.svg$/, item.id);
+    const svg = readFileSync(`public${item.image}`, 'utf8');
+    assert.match(svg, /viewBox="0 0 600 600"/, item.id);
+    assert.doesNotMatch(svg, /<image|href="http/, item.id);
+    const passage = resolveBibleReference(item.reference);
+    assert.ok(passage.sections.length && passage.sections.every(section => section.verses.length), item.reference);
+    assert.ok(item.summary.length > 40 && item.alt.length > 30, item.id);
+  }
+});

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="room" cx="0.3" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#f6d99a"/>
+      <stop offset="0.5" stop-color="#b8865a"/>
+      <stop offset="1" stop-color="#5a3a26"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf1d6"/>
+      <stop offset="1" stop-color="#ead6a6"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9ad74"/>
+      <stop offset="0.5" stop-color="#f4e5bd"/>
+      <stop offset="1" stop-color="#b8975c"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#room)"/>
+  <g stroke="#8a5f3c" stroke-width="3" opacity="0.35">
+    <line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="170" x2="600" y2="170"/><line x1="0" y1="260" x2="600" y2="260"/>
+    <line x1="150" y1="0" x2="150" y2="80"/><line x1="400" y1="0" x2="400" y2="80"/><line x1="280" y1="80" x2="280" y2="170"/>
+    <line x1="520" y1="80" x2="520" y2="170"/><line x1="90" y1="170" x2="90" y2="260"/><line x1="460" y1="170" x2="460" y2="260"/>
+  </g>
+  <g>
+    <path d="M90 150 q10 -20 40 -20 h20 q-6 18 -30 26 q-20 6 -30 -6z" fill="#b5653a"/>
+    <ellipse cx="112" cy="140" rx="22" ry="8" fill="#8a4a26"/>
+    <path d="M146 132 q14 -30 4 -52 q24 20 8 52z" fill="#f7b733"/>
+    <path d="M149 130 q8 -18 3 -32 q12 14 3 32z" fill="#fff2b0"/>
+    <circle cx="150" cy="110" r="60" fill="#ffe7a0" opacity="0.2"/>
+  </g>
+  <rect y="360" width="600" height="240" fill="#6b4227"/>
+  <rect y="360" width="600" height="18" fill="#8a5a36"/>
+  <g stroke="#57341e" stroke-width="3" opacity="0.6">
+    <path d="M0 420 q150 -10 300 0 t300 0"/><path d="M0 480 q150 10 300 0 t300 0"/><path d="M0 540 q150 -8 300 0 t300 0"/>
+  </g>
+  <path d="M130 250 h340 v220 h-340z" fill="url(#paper)"/>
+  <path d="M130 250 q170 -14 340 0" fill="none" stroke="#e2c88c" stroke-width="3"/>
+  <g stroke="#7a5a3a" stroke-width="5" stroke-linecap="round" opacity="0.75">
+    <line x1="160" y1="285" x2="285" y2="285"/><line x1="160" y1="310" x2="280" y2="310"/><line x1="160" y1="335" x2="285" y2="335"/>
+    <line x1="160" y1="360" x2="270" y2="360"/><line x1="160" y1="385" x2="285" y2="385"/><line x1="160" y1="410" x2="260" y2="410"/>
+    <line x1="160" y1="435" x2="282" y2="435"/>
+    <line x1="315" y1="285" x2="440" y2="285"/><line x1="320" y1="310" x2="440" y2="310"/><line x1="315" y1="335" x2="436" y2="335"/>
+    <line x1="330" y1="360" x2="440" y2="360"/><line x1="315" y1="385" x2="440" y2="385"/><line x1="340" y1="410" x2="440" y2="410"/>
+    <line x1="318" y1="435" x2="436" y2="435"/>
+  </g>
+  <line x1="300" y1="270" x2="300" y2="455" stroke="#d9c08a" stroke-width="2"/>
+  <g>
+    <rect x="92" y="240" width="50" height="240" rx="25" fill="url(#roll)"/>
+    <rect x="458" y="240" width="50" height="240" rx="25" fill="url(#roll)"/>
+    <rect x="110" y="200" width="14" height="44" rx="4" fill="#6a3d1d"/>
+    <rect x="110" y="476" width="14" height="44" rx="4" fill="#6a3d1d"/>
+    <rect x="476" y="200" width="14" height="44" rx="4" fill="#6a3d1d"/>
+    <rect x="476" y="476" width="14" height="44" rx="4" fill="#6a3d1d"/>
+    <ellipse cx="117" cy="196" rx="16" ry="10" fill="#c6a35d"/>
+    <ellipse cx="117" cy="524" rx="16" ry="10" fill="#c6a35d"/>
+    <ellipse cx="483" cy="196" rx="16" ry="10" fill="#c6a35d"/>
+    <ellipse cx="483" cy="524" rx="16" ry="10" fill="#c6a35d"/>
+  </g>
+  <g>
+    <path d="M500 400 l64 -170" stroke="#9c7a45" stroke-width="7" stroke-linecap="round"/>
+    <path d="M500 400 l6 -16" stroke="#2a1d14" stroke-width="7" stroke-linecap="round"/>
+    <rect x="510" y="520" width="50" height="40" rx="8" fill="#3a2a22"/>
+    <ellipse cx="535" cy="520" rx="25" ry="7" fill="#15100c"/>
+  </g>
+</svg>

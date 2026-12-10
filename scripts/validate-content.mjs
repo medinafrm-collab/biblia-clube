@@ -286,6 +286,7 @@ const knownRelatedRoutes = new Set([
   "/ligue-os-pares",
   "/complete-a-frase",
   "/jogo-da-memoria-biblico",
+  "/quebra-cabeca-biblico",
   "/quem-sou-eu",
   "/monte-seu-encontro",
   "/guias/como-usar-quiz-biblico-em-celulas",
