@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   const response = NextResponse.json(resolveBibleReference(reference));
   response.headers.set(
     "Cache-Control",
-    "public, max-age=86400, stale-while-revalidate=604800",
+    "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
   );
 
   return response;
