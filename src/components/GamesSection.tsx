@@ -10,6 +10,7 @@ const games: Array<{
   image: string;
   imageAlt: string;
   mostVisited?: boolean;
+  isNew?: boolean;
 }> = [
   {
     title: "Quiz bíblico",
@@ -74,6 +75,7 @@ const games: Array<{
     title: "Palavra escondida",
     description: "Descubra palavras da Bíblia letra por letra, com um versículo como dica.",
     href: "/palavra-escondida",
+    isNew: true,
     action: "Jogar agora",
     image: "/images/games/palavra-escondida-letras.webp",
     imageAlt: "Ilustração do jogo Palavra Escondida com letras reveladas e lâmpadas de chances",
@@ -130,6 +132,11 @@ export function GamesSection() {
                       />
                       <span aria-hidden="true" className="absolute inset-x-3 inset-y-0.5 border-y border-[#916020]/60" />
                       Em destaque
+                    </span>
+                  )}
+                  {game.isNew && (
+                    <span className="absolute left-3 top-3 rounded-full bg-[var(--navy)] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--gold)] shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
+                      Novo
                     </span>
                   )}
                 </div>
