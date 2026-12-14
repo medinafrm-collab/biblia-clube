@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Quiz } from "./Quiz";
@@ -336,6 +337,8 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
             </div>
           </div>
         </section>
+
+        <MoreGamesLinks currentPath={topic.path} />
 
         <section className="border-t border-[var(--border)] bg-white py-10">
           <div className="container-site flex flex-col justify-between gap-4 text-sm leading-6 text-[var(--muted)] sm:flex-row sm:items-center">

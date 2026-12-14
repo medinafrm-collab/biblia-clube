@@ -7,6 +7,7 @@ import {
   type MatchingTheme,
 } from "@/data/matchingPairs";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import { trackGameEvent } from "@/lib/analytics";
@@ -210,6 +211,7 @@ export function MatchingGame() {
               <button type="button" onClick={() => startGame()} className="button-primary">Jogar novamente</button>
               <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Escolher outro tema</button>
             </div>
+            <GroupNextStep />
             <FeedbackPrompt game="ligue-os-pares" label="ligue_os_pares_result" />
           </div>
         </div>

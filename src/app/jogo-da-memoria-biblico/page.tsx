@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { GameEditorialSection } from "@/components/GameEditorialSection";
 import { Header } from "@/components/Header";
 import { MemoryGame } from "@/components/MemoryGame";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 export const metadata: Metadata = {
   title: "Jogo da Memória Bíblico — Grátis Online",
@@ -45,6 +46,7 @@ export default function BibleMemoryGamePage() {
           ]}
           sourceNote="os pares relacionam elementos de passagens identificadas. No modo Verso e referência, as cartas usam recortes em linguagem simplificada, não uma transcrição uniforme de uma tradução. Confira a redação completa na Bíblia que utiliza; as notas indicam detalhes do contexto."
         />
+        <MoreGamesLinks currentPath="/jogo-da-memoria-biblico" />
       </main>
       <Footer />
     </>

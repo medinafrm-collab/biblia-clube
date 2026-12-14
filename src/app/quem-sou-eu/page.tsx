@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { GameEditorialSection } from "@/components/GameEditorialSection";
 import { Header } from "@/components/Header";
 import { WhoAmIGame } from "@/components/WhoAmIGame";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 const title = "Quem Sou Eu? Bíblico — Jogo de Personagens";
 const description = "Descubra personagens bíblicos por pistas progressivas, confira explicações e referências e marque mais pontos usando menos pistas.";
@@ -113,6 +114,7 @@ export default function QuemSouEuPage() {
             ].map(([heading, copy, href]) => <Link key={href} href={href} className="group block border-b border-[var(--border)] py-5 text-inherit no-underline last:border-0"><h3 className="font-serif text-2xl text-[var(--navy)]">{heading}</h3><p className="mt-2 leading-7 text-[var(--muted)]">{copy}</p><span className="mt-3 inline-flex text-sm font-extrabold text-[var(--olive-dark)]">Abrir jogo <span className="ml-2 group-hover:translate-x-1" aria-hidden="true">→</span></span></Link>)}</div></div>
           </div>
         </section>
+        <MoreGamesLinks currentPath="/quem-sou-eu" />
       </main>
       <Footer />
     </>

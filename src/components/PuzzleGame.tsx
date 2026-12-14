@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import Image from "next/image";
 import Link from "next/link";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -371,6 +372,7 @@ export function PuzzleGame() {
                   Ver outros jogos
                 </Link>
               </div>
+              <GroupNextStep />
               <FeedbackPrompt game="quebra-cabeca" label="quebra_cabeca_result" />
             </div>
           </div>

@@ -6,10 +6,11 @@ import { GameEditorialSection } from "@/components/GameEditorialSection";
 import { Header } from "@/components/Header";
 import { HiddenWordGame } from "@/components/HiddenWordGame";
 import { HIDDEN_WORD_HINT_THRESHOLD, HIDDEN_WORD_ROUND_SIZE, hiddenWords } from "@/data/hiddenWords";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 const title = "Palavra Escondida — Jogo Bíblico de Adivinhar a Palavra";
 const description =
-  "Descubra palavras da Bíblia letra por letra em três níveis. Quando as chances estão acabando, uma passagem bíblica aparece como dica. Grátis e sem cadastro.";
+  "Descubra palavras da Bíblia letra por letra em três níveis e numa edição especial de Natal. Quando as chances estão acabando, uma passagem bíblica aparece como dica. Grátis e sem cadastro.";
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +30,7 @@ const faq = [
   },
   {
     question: "Qual nível escolher?",
-    answer: "O fácil tem palavras curtas e conhecidas e sete chances. O médio traz nomes de parábolas e encontros com Jesus, com seis chances. O difícil reúne cidades, festas e personagens menos lembrados, com cinco chances.",
+    answer: "O fácil tem palavras curtas e conhecidas e sete chances. O médio traz nomes de parábolas e encontros com Jesus, com seis chances. O difícil reúne cidades, festas e personagens menos lembrados, com cinco chances. A edição de Natal traz palavras dos relatos do nascimento de Jesus em Mateus e Lucas, com seis chances.",
   },
   {
     question: "Como ficam as letras com acento?",
@@ -160,6 +161,7 @@ export default function PalavraEscondidaPage() {
             ].map(([heading, copy, href]) => <Link key={href} href={href} className="group block border-b border-[var(--border)] py-5 text-inherit no-underline last:border-0"><h3 className="font-serif text-2xl text-[var(--navy)]">{heading}</h3><p className="mt-2 leading-7 text-[var(--muted)]">{copy}</p><span className="mt-3 inline-flex text-sm font-extrabold text-[var(--olive-dark)]">Abrir jogo <span className="ml-2 group-hover:translate-x-1" aria-hidden="true">→</span></span></Link>)}</div></div>
           </div>
         </section>
+        <MoreGamesLinks currentPath="/palavra-escondida" />
       </main>
       <Footer />
     </>
