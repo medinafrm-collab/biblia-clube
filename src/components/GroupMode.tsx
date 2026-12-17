@@ -7,6 +7,7 @@ import {
   type QuizTopicId,
 } from "@/data/quizQuestions";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import { quizTopics } from "@/data/quizTopics";
@@ -412,6 +413,7 @@ export function GroupMode() {
               <button type="button" onClick={startGame} className="button-primary">Jogar novamente</button>
               <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Nova configuração</button>
             </div>
+            <GroupNextStep />
             <FeedbackPrompt game="modo-grupo" label="modo_grupo_result" />
           </div>
         </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import {
   whoAmICharacters,
@@ -146,6 +147,7 @@ export function WhoAmIGame() {
                 <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Trocar jornada</button>
                 <Link href="/#jogos" className="button-secondary">Outros jogos</Link>
               </div>
+              <GroupNextStep />
               <FeedbackPrompt game="quem-sou-eu" label="quem_sou_eu_result" />
             </div>
           </div>

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ligue-os-pares",
     "/complete-a-frase",
     "/palavra-escondida",
+    "/quiz-biblico-de-natal",
     "/quem-sou-eu",
     "/jogo-da-memoria-biblico",
     "/quebra-cabeca-biblico",

@@ -21,7 +21,13 @@ Atualizado em 10/12/2026.
 | `game_feedback_open` | Abriu o formulário de opinião | `game` |
 | `game_topic_select`, `game_journey_select`, `game_resume` | Escolhas no Quiz | `game`, `topic`, `journey` |
 
-Valores de `game`: `quiz`, `modo-grupo`, `ligue-os-pares`, `jogo-da-memoria`, `complete-a-frase`, `quem-sou-eu`, `quebra-cabeca`, `palavra-escondida`.
+Valores de `game`: `quiz`, `modo-grupo`, `ligue-os-pares`, `jogo-da-memoria`, `complete-a-frase`, `quem-sou-eu`, `quebra-cabeca`, `palavra-escondida`, `quiz-natal`.
+
+No `quiz-natal`, `game_finish` e `game_share` levam também `perfect` (true quando acertou as 12 perguntas e ganhou a Estrela de Belém). Em `game_share`, `method` pode ser `native_image`, `native`, `download`, `image_download`, `whatsapp` ou `clipboard`.
+
+## Instagram
+
+O link da bio deve apontar para `https://www.bibliaclube.com.br/instagram`. No Vercel Analytics, as visualizações de `/instagram` mostram quantas pessoas vieram pelo perfil (o navegador do Instagram costuma esconder a origem e o plano Hobby não mostra UTM). Os links dessa página levam `?origem=instagram`, visível no GA4 em "Local da página".
 
 ### Navegação (`src/lib/siteEvents.ts`, `trackSiteEvent`)
 

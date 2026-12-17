@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -238,6 +239,7 @@ export function CompletePhraseGame() {
                   Ver outros jogos
                 </Link>
               </div>
+              <GroupNextStep />
               <FeedbackPrompt game="complete-a-frase" label="complete_a_frase_result" />
             </div>
           </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ContinueQuizPrompt } from "@/components/ContinueQuizPrompt";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -766,6 +767,7 @@ export function Quiz({
                   total: activeQuestions.length,
                 }}
               />
+              <GroupNextStep />
               <FeedbackPrompt game="quiz" label="quiz_result" topic={{ id: selectedTopic, name: selectedTopicLabel, journey: selectedJourney }} />
               <button
                 type="button"
