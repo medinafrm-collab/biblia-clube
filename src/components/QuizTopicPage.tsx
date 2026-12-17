@@ -264,7 +264,21 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
                 </div>
               </div>
 
-              <nav aria-label="Outros temas de quiz" className="mt-5 grid grid-cols-2 gap-2 lg:grid-cols-4">
+              <Link
+                href="/quiz-biblico-de-natal"
+                className="mt-5 flex items-center justify-between gap-4 rounded-xl border-2 border-[var(--gold)] bg-[var(--navy)] px-4 py-3 text-white no-underline transition hover:bg-[var(--navy-light)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+              >
+                <span>
+                  <span className="block text-xs font-extrabold uppercase tracking-[0.15em] text-[var(--gold)]">
+                    <span aria-hidden="true">★ </span>Especial de Natal
+                  </span>
+                  <strong className="mt-1 block font-serif text-lg leading-tight">Quiz Bíblico de Natal</strong>
+                  <span className="mt-0.5 block text-sm text-white/80">Acerte as 12 e ganhe a Estrela de Belém.</span>
+                </span>
+                <span aria-hidden="true" className="text-xl text-[var(--gold)]">→</span>
+              </Link>
+
+              <nav aria-label="Outros temas de quiz" className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {quizTopics.map((item) => {
                   const isActive = item.id === topic.id;
 

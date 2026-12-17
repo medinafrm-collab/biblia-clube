@@ -14,14 +14,6 @@ const miniCards = [
   { value: "Grátis", label: "e sem cadastro" },
 ];
 
-const quickGames = [
-  { href: "/quiz-biblico-de-natal", label: "Quiz de Natal", highlight: true },
-  { href: "/palavra-escondida", label: "Palavra Escondida" },
-  { href: "/quem-sou-eu", label: "Quem sou eu?" },
-  { href: "/quebra-cabeca-biblico", label: "Quebra-cabeça" },
-  { href: "/jogo-da-memoria-biblico", label: "Jogo da memória" },
-];
-
 export function Hero() {
   return (
     <section
@@ -63,30 +55,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <nav aria-label="Atalhos para os jogos" className="mt-6">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--olive)]">
-              Ou vá direto para um jogo
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {quickGames.map((game) => (
-                <li key={game.href}>
-                  <Link
-                    href={game.href}
-                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-bold no-underline transition hover:border-[var(--gold)] ${
-                      game.highlight
-                        ? "border-[var(--gold)] bg-[var(--navy)] text-white hover:bg-[var(--navy-light)]"
-                        : "border-[var(--border)] bg-white text-[var(--navy)] hover:bg-[var(--gold-soft)]"
-                    }`}
-                  >
-                    {game.highlight && <span aria-hidden="true" className="text-[var(--gold)]">★</span>}
-                    {game.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-[var(--border)] pt-5 max-sm:hidden">
+          <div className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-[var(--border)] pt-5">
             {miniCards.map((item) => (
               <div key={item.label}>
                 <strong className="block font-serif text-2xl text-[var(--navy)]">
