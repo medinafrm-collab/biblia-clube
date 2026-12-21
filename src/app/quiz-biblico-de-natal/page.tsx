@@ -78,7 +78,7 @@ export default function ChristmasQuizPage() {
       />
       <Header />
       <main>
-        <section className="paper-texture border-b border-[var(--border)] py-10 sm:py-16">
+        <section className="theme-natal paper-texture border-b border-[var(--border)] py-10 sm:py-16">
           <div className="container-site">
             <nav aria-label="Navegação estrutural" className="flex gap-2 text-sm text-[var(--muted)]">
               <Link href="/" className="font-bold text-[var(--navy)] no-underline">Início</Link>

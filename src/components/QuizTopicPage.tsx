@@ -266,7 +266,7 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
 
               <Link
                 href="/quiz-biblico-de-natal"
-                className="mt-5 flex items-center justify-between gap-4 rounded-xl border-2 border-[var(--gold)] bg-[var(--navy)] px-4 py-3 text-white no-underline transition hover:bg-[var(--navy-light)] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
+                className="mt-5 flex items-center justify-between gap-4 rounded-xl border-2 border-[var(--gold)] bg-[#7a3328] px-4 py-3 text-white no-underline transition hover:bg-[#8f4233] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
               >
                 <span>
                   <span className="block text-xs font-extrabold uppercase tracking-[0.15em] text-[var(--gold)]">

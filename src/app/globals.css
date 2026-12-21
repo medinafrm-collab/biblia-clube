@@ -390,3 +390,9 @@ a:focus-visible {
     animation: none;
   }
 }
+
+/* Quiz de Natal: paleta vermelho terroso no lugar do azul petróleo */
+.theme-natal {
+  --navy: #7a3328;
+  --navy-light: #8f4233;
+}

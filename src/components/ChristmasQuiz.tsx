@@ -256,7 +256,7 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
 
   return (
     <div className="christmas-celebration relative overflow-hidden text-center">
-      <div className="relative bg-[linear-gradient(180deg,#0e2a37_0%,#173c4d_70%,#26566b_100%)] px-6 pb-10 pt-12 text-white sm:px-12">
+      <div className="relative bg-[linear-gradient(180deg,#4a1f18_0%,#7a3328_70%,#8f4233_100%)] px-6 pb-10 pt-12 text-white sm:px-12">
         <div aria-hidden="true" className="christmas-sparkles pointer-events-none absolute inset-0">
           {Array.from({ length: 18 }, (_, index) => (
             <span
@@ -429,7 +429,7 @@ export function ChristmasQuiz() {
   const missedQuestions = questions.filter((question) => missed.includes(question.id));
 
   return (
-    <section id="quiz" className="scroll-mt-20 bg-white py-12 sm:py-16">
+    <section id="quiz" className="theme-natal scroll-mt-20 bg-white py-12 sm:py-16">
       <div className="container-site">
         <div
           ref={cardRef}
@@ -463,7 +463,7 @@ export function ChristmasQuiz() {
                   />
                 </div>
                 <p className="mt-3 text-xs text-white/70">
-                  Acerte todas para ganhar a conquista <strong className="text-[var(--gold)]">{BADGE_NAME}</strong> ★
+                  Acerte todas: tem uma <strong className="text-[var(--gold)]">mensagem especial</strong> para você ★
                 </p>
               </div>
 
@@ -553,8 +553,14 @@ export function ChristmasQuiz() {
               </h3>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-[var(--muted)]">
                 {total - score === 1
-                  ? `Faltou só 1 resposta para a ${BADGE_NAME}! Releia a passagem abaixo e tente de novo.`
-                  : `Faltaram ${total - score} respostas para a ${BADGE_NAME}. Releia as passagens abaixo e tente de novo.`}
+                  ? "Faltou só 1 resposta! Confira abaixo a passagem que ficou faltando."
+                  : "Confira abaixo as respostas que ficaram faltando e as passagens para reler."}
+              </p>
+              <button type="button" onClick={restart} className="button-primary mt-6">
+                Tente novamente <span aria-hidden="true">↻</span>
+              </button>
+              <p className="mt-3 text-sm font-bold text-[var(--gold-ink)]">
+                Tem uma mensagem especial para quem acerta todas. <span aria-hidden="true">★</span>
               </p>
               {missedQuestions.length > 0 && (
                 <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left">
@@ -567,9 +573,6 @@ export function ChristmasQuiz() {
                   ))}
                 </ul>
               )}
-              <button type="button" onClick={restart} className="button-primary mt-8">
-                Tentar a {BADGE_NAME} <span aria-hidden="true">★</span>
-              </button>
               <ResultShare
                 game={GAME}
                 title="Meu resultado no Quiz Bíblico de Natal"
