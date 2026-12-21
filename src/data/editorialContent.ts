@@ -1395,8 +1395,8 @@ const editorialArticleDrafts: EditorialArticle[] = [
       relatedPaths: ["/guias/dinamicas-biblicas-para-jovens", "/dinamicas-para-celulas/amizades-que-edificam", "/monte-seu-encontro"],
   },
   {
-    slug: "encontro-de-natal-com-lucas-2",
-    title: "Encontro de Natal em grupo com Lucas 2",
+    slug: "encontro-especial-de-fim-de-ano-com-lucas-2",
+    title: "Encontro Especial de Fim de Ano em grupo com Lucas 2",
     eyebrow: "Roteiro de época",
     summary:
       "Um encontro de 60 minutos para dezembro, com leitura de Lucas 2:1-20, rodada de perguntas com gabarito, linha do tempo da narrativa e comparação com Mateus 2.",
@@ -1408,7 +1408,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
     updatedAtISO: "2026-12-09",
     isNew: true,
     introduction: [
-      "Em dezembro, muitos grupos querem fazer um encontro diferente, mas acabam repetindo a mesma leitura rápida antes do lanche. Este roteiro propõe outra coisa: olhar com calma para o que Lucas 2:1-20 realmente diz, perceber detalhes que costumam passar despercebidos e separar o texto bíblico das imagens que a tradição natalina acrescentou ao longo do tempo.",
+      "Em dezembro, muitos grupos querem fazer um encontro diferente, mas acabam repetindo a mesma leitura rápida antes do lanche. Este roteiro propõe outra coisa: olhar com calma para o que Lucas 2:1-20 realmente diz, perceber detalhes que costumam passar despercebidos e separar o texto bíblico das imagens que a tradição popular acrescentou ao longo do tempo.",
       "A sessão dura cerca de 60 minutos e funciona com 5 a 20 pessoas, inclusive com crianças acompanhadas por adultos. Não é preciso imprimir nada: quem conduz lê as perguntas e o grupo confere as respostas na Bíblia. Os tempos são sugestões de organização, não medições feitas em grupos reais, e podem ser encurtados sem perder a conferência das referências.",
     ],
     sections: [
@@ -1425,7 +1425,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
       {
         heading: "Roteiro de sessenta minutos",
         schedule: [
-          { time: "0–8 min", title: "Chegada e pergunta de abertura", text: "Pergunte: 'Que imagem do Natal vem primeiro à sua cabeça?'. Ouça algumas respostas sem corrigir ninguém. Explique que o encontro vai comparar essas imagens com o texto de Lucas." },
+          { time: "0–8 min", title: "Chegada e pergunta de abertura", text: "Pergunte: 'Que imagem do nascimento de Jesus vem primeiro à sua cabeça?'. Ouça algumas respostas sem corrigir ninguém. Explique que o encontro vai comparar essas imagens com o texto de Lucas." },
           { time: "8–18 min", title: "Leitura de Lucas 2:1-20", text: "Leia o texto em três partes: viagem e nascimento (1-7), anúncio aos pastores (8-14) e visita dos pastores (15-20). Faça uma pausa curta entre as partes." },
           { time: "18–33 min", title: "Rodada de perguntas", text: "Use as seis perguntas com gabarito abaixo. Divida o grupo em duas equipes ou jogue todos juntos. Dê tempo para consultar o texto antes de revelar a resposta." },
           { time: "33–45 min", title: "Linha do tempo", text: "As equipes colocam em ordem os sete acontecimentos e conferem nos versículos. Quem terminar primeiro não ganha pontos extras; o objetivo é conferir." },
@@ -1460,7 +1460,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
       {
         heading: "Lucas e Mateus: o que cada evangelho conta",
         paragraphs: [
-          "Boa parte das imagens de Natal junta os dois relatos numa só cena. Isso não é um problema, mas o encontro fica mais rico quando o grupo percebe o que vem de cada texto. Lucas conta a viagem, a manjedoura, os pastores e os anjos. Mateus conta a visita dos magos, a estrela, a reação de Herodes e os presentes.",
+          "Boa parte das imagens populares do nascimento de Jesus junta os dois relatos numa só cena. Isso não é um problema, mas o encontro fica mais rico quando o grupo percebe o que vem de cada texto. Lucas conta a viagem, a manjedoura, os pastores e os anjos. Mateus conta a visita dos magos, a estrela, a reação de Herodes e os presentes.",
           "Mateus 2:11 diz que os magos entraram na casa e encontraram o menino com Maria. O texto cita três presentes (ouro, incenso e mirra), mas não diz quantos magos eram. O número três é uma tradição posterior, provavelmente ligada à quantidade de presentes. Vale dizer isso com leveza, sem ridicularizar quem sempre imaginou a cena assim.",
         ],
         questions: [
@@ -1476,7 +1476,7 @@ const editorialArticleDrafts: EditorialArticle[] = [
         bullets: [
           "Com crianças pequenas, use apenas as perguntas 3, 4 e 5 e peça que elas mostrem com gestos: embrulhar um bebê, vigiar ovelhas, apontar para o céu. Um adulto lê o texto em voz alta.",
           "Com mais de 15 pessoas, forme equipes de quatro ou cinco e peça que cada equipe tenha alguém com a Bíblia aberta. Ouça só uma resposta por pergunta para não estender demais.",
-          "Se quiser usar um jogo digital depois, o Quiz sobre Jesus e os Evangelhos e o Quem sou eu? funcionam bem como segunda parte, mas não trazem necessariamente perguntas sobre o Natal.",
+          "Se quiser usar um jogo digital depois, o Quiz do Nascimento de Jesus traz 12 perguntas sobre Mateus 1–2 e Lucas 1–2 e funciona bem como segunda parte do encontro.",
           "Para um grupo que já conhece bem o texto, troque a linha do tempo por uma pergunta aberta: 'Quem, em Lucas 2, recebe uma notícia e precisa decidir o que fazer com ela?'.",
         ],
       },
