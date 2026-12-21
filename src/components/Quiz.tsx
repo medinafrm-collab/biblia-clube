@@ -717,6 +717,19 @@ export function Quiz({
               <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[var(--muted)]">
                 {getResultMessage(percentage)}
               </p>
+              <ResultShare
+                game="quiz"
+                instagramInvite
+                title="Meu resultado no Quiz Bíblico"
+                text={`Concluí uma jornada do tema ${selectedTopicLabel} no Bíblia Clube e acertei ${score} de ${activeQuestions.length} perguntas (${percentage}%). Que tal tentar também?`}
+                path={`${selectedTopicDetails?.path ?? "/quiz-biblico"}#quiz`}
+                eventProperties={{
+                  topic: selectedTopic,
+                  journey: selectedJourney,
+                  score,
+                  total: activeQuestions.length,
+                }}
+              />
               {score < activeQuestions.length && (
                 <button
                   type="button"
@@ -764,19 +777,6 @@ export function Quiz({
               >
                 Experimentar o Jogo da Memória <span className="ml-2" aria-hidden="true">→</span>
               </Link>
-              <ResultShare
-                game="quiz"
-                instagramInvite
-                title="Meu resultado no Quiz Bíblico"
-                text={`Concluí uma jornada do tema ${selectedTopicLabel} no Bíblia Clube e acertei ${score} de ${activeQuestions.length} perguntas (${percentage}%). Que tal tentar também?`}
-                path={`${selectedTopicDetails?.path ?? "/quiz-biblico"}#quiz`}
-                eventProperties={{
-                  topic: selectedTopic,
-                  journey: selectedJourney,
-                  score,
-                  total: activeQuestions.length,
-                }}
-              />
               <GroupNextStep />
               <FeedbackPrompt game="quiz" label="quiz_result" topic={{ id: selectedTopic, name: selectedTopicLabel, journey: selectedJourney }} />
               {score === activeQuestions.length && (

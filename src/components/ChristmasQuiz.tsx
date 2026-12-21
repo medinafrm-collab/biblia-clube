@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
@@ -296,7 +297,18 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
       </div>
 
       <div className="p-6 sm:p-10">
-        <strong className="font-serif text-2xl text-[var(--navy)]">Compartilhe sua conquista</strong>
+        <figure className="mx-auto max-w-md">
+          <Image
+            src="/images/games/natal-parabens-bibliaclube.webp"
+            alt="Mensagem do Bíblia Clube: Parabéns! Você acertou todas as perguntas do Quiz Bíblico de Natal. Feliz Natal e um abençoado Ano Novo!"
+            width={1080}
+            height={1080}
+            sizes="(max-width: 640px) 90vw, 448px"
+            className="h-auto w-full rounded-2xl shadow-[0_16px_38px_rgba(74,31,24,0.25)]"
+          />
+          <figcaption className="mt-3 text-sm text-[var(--muted)]">Uma mensagem especial do Bíblia Clube para você.</figcaption>
+        </figure>
+        <strong className="mt-10 block font-serif text-2xl text-[var(--navy)]">Compartilhe sua conquista</strong>
         <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[var(--muted)]">
           Geramos uma imagem da sua Estrela de Belém para enviar à família, ao grupo ou postar nos stories. Marque o <strong>@bibliaclube.br</strong>!
         </p>
@@ -556,6 +568,13 @@ export function ChristmasQuiz() {
                   ? "Faltou só 1 resposta! Confira abaixo a passagem que ficou faltando."
                   : "Confira abaixo as respostas que ficaram faltando e as passagens para reler."}
               </p>
+              <ResultShare
+                game={GAME}
+                title="Meu resultado no Quiz Bíblico de Natal"
+                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no Quiz Bíblico de Natal do Bíblia Clube. Quem consegue acertar todas?`}
+                path={`${CHRISTMAS_QUIZ_PATH}#quiz`}
+                eventProperties={{ score, total, perfect: false }}
+              />
               <button type="button" onClick={restart} className="button-primary mt-6">
                 Tente novamente <span aria-hidden="true">↻</span>
               </button>
@@ -573,13 +592,6 @@ export function ChristmasQuiz() {
                   ))}
                 </ul>
               )}
-              <ResultShare
-                game={GAME}
-                title="Meu resultado no Quiz Bíblico de Natal"
-                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no Quiz Bíblico de Natal do Bíblia Clube. Quem consegue a Estrela de Belém?`}
-                path={`${CHRISTMAS_QUIZ_PATH}#quiz`}
-                eventProperties={{ score, total, perfect: false }}
-              />
               <GroupNextStep intro="Use o Quiz de Natal no encontro de fim de ano da célula ou da família e siga com um roteiro pronto." />
               <FeedbackPrompt game={GAME} label="quiz_natal_result" />
             </div>
