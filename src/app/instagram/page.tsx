@@ -31,6 +31,12 @@ const featured = {
 
 const links = [
   {
+    href: "/biblioteca/encontro-especial-de-fim-de-ano-com-lucas-2?origem=instagram",
+    title: "Encontro Especial de Fim de Ano",
+    description: "Roteiro de 60 minutos com Lucas 2 para a célula ou a família.",
+    badge: "Novo",
+  },
+  {
     href: "/palavra-escondida?origem=instagram#jogo",
     title: "Palavra Escondida",
     description: "O jogo dos posts da semana, agora com edição especial de fim de ano.",
