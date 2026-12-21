@@ -67,9 +67,9 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   if (!context) return Promise.reject(new Error("Canvas indisponível"));
 
   const sky = context.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, "#0e2a37");
-  sky.addColorStop(0.65, "#173c4d");
-  sky.addColorStop(1, "#26566b");
+  sky.addColorStop(0, "#4a1f18");
+  sky.addColorStop(0.65, "#7a3328");
+  sky.addColorStop(1, "#8f4233");
   context.fillStyle = sky;
   context.fillRect(0, 0, width, height);
 
@@ -100,7 +100,7 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   context.fill();
 
   // Silhueta de Belém.
-  context.fillStyle = "#0b2029";
+  context.fillStyle = "#341410";
   context.beginPath();
   context.moveTo(0, 820);
   context.quadraticCurveTo(270, 740, 540, 800);
