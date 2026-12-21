@@ -376,7 +376,6 @@ export function ChristmasQuiz() {
   const total = questions.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [missed, setMissed] = useState<string[]>([]);
   const [score, setScore] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [started, setStarted] = useState(false);
@@ -406,8 +405,6 @@ export function ChristmasQuiz() {
     setSelectedAnswer(answer);
     if (answer === currentQuestion.correctAnswer) {
       setScore((value) => value + 1);
-    } else {
-      setMissed((items) => [...items, currentQuestion.id]);
     }
   }
 
@@ -430,7 +427,6 @@ export function ChristmasQuiz() {
   function restart() {
     setCurrentIndex(0);
     setSelectedAnswer(null);
-    setMissed([]);
     setScore(0);
     setIsFinished(false);
     setStarted(false);
@@ -438,7 +434,6 @@ export function ChristmasQuiz() {
   }
 
   const progress = ((currentIndex + (selectedAnswer ? 1 : 0)) / total) * 100;
-  const missedQuestions = questions.filter((question) => missed.includes(question.id));
 
   return (
     <section id="quiz" className="theme-natal scroll-mt-20 bg-white py-12 sm:py-16">
@@ -564,9 +559,7 @@ export function ChristmasQuiz() {
                 Você acertou {score} de {total}
               </h3>
               <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-[var(--muted)]">
-                {total - score === 1
-                  ? "Faltou só 1 resposta! Confira abaixo a passagem que ficou faltando."
-                  : "Confira abaixo as respostas que ficaram faltando e as passagens para reler."}
+                {total - score === 1 ? "Faltou só 1 resposta!" : "Foi quase! Que tal mais uma rodada?"}
               </p>
               <ResultShare
                 game={GAME}
@@ -581,17 +574,6 @@ export function ChristmasQuiz() {
               <p className="mt-3 text-sm font-bold text-[var(--gold-ink)]">
                 Ao acertar 100% você desbloqueia uma mensagem especial. <span aria-hidden="true">★</span>
               </p>
-              {missedQuestions.length > 0 && (
-                <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left">
-                  {missedQuestions.map((question) => (
-                    <li key={question.id} className="rounded-xl border border-[var(--border)] px-4 py-3">
-                      <span className="block text-sm text-[var(--muted)]">{question.question}</span>
-                      <strong className="mt-1 block text-[var(--navy)]">{question.correctAnswer}</strong>
-                      <span className="text-sm font-bold text-[var(--olive-dark)]">{question.reference}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
               <GroupNextStep intro="Use o Quiz de Natal no encontro de fim de ano da célula ou da família e siga com um roteiro pronto." />
               <FeedbackPrompt game={GAME} label="quiz_natal_result" />
             </div>
