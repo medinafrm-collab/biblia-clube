@@ -9,8 +9,8 @@ import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 import { CHRISTMAS_QUIZ_PATH, christmasQuizQuestions } from "@/data/christmasQuiz";
 
 const total = christmasQuizQuestions.length;
-const title = "Quiz Bíblico de Natal — Perguntas sobre o Nascimento de Jesus";
-const description = `Jogue grátis o Quiz Bíblico de Natal: ${total} perguntas sobre o nascimento de Jesus em Mateus e Lucas, com respostas comentadas. Acerte todas e ganhe a Estrela de Belém.`;
+const title = "Quiz do Nascimento de Jesus — Especial de Fim de Ano";
+const description = `Jogue grátis o Quiz do Nascimento de Jesus: ${total} perguntas sobre o nascimento de Jesus em Mateus e Lucas, com respostas comentadas. Acerte todas e ganhe a Estrela de Belém.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | Bíblia Clube` },
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     url: CHRISTMAS_QUIZ_PATH,
     title,
     description,
-    images: [{ url: "/images/games/quiz-natal-estrela-belem.webp", width: 1600, height: 1000, alt: "Estrela brilhando sobre a cidade de Belém à noite" }],
+    images: [{ url: "/images/games/quiz-nascimento-estrela-belem.webp", width: 1600, height: 1000, alt: "Estrela brilhando sobre a cidade de Belém à noite" }],
   },
 };
 
 const faq = [
   {
-    question: "Quantas perguntas tem o Quiz Bíblico de Natal?",
+    question: "Quantas perguntas tem o Quiz do Nascimento de Jesus?",
     answer: `São ${total} perguntas de múltipla escolha sobre os relatos do nascimento de Jesus em Mateus 1–2 e Lucas 1–2. Depois de cada resposta aparecem a explicação, a referência e um atalho para ler a passagem.`,
   },
   {
@@ -36,7 +36,7 @@ const faq = [
     answer: `É uma tela especial para quem acerta as ${total} perguntas. Ela gera uma imagem da conquista, que pode ser compartilhada no WhatsApp, nos stories ou baixada no aparelho, com o seu nome se você quiser.`,
   },
   {
-    question: "Dá para usar no culto de Natal, na célula ou na EBD?",
+    question: "Dá para usar no encontro de fim de ano, na célula ou na EBD?",
     answer: "Sim. Projete o quiz numa tela e deixe o grupo votar em cada alternativa antes de revelar a resposta. Ao final, leiam juntos Lucas 2:8-20 ou Mateus 2:1-12.",
   },
   {
@@ -50,7 +50,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Quiz",
-      name: "Quiz Bíblico de Natal",
+      name: "Quiz do Nascimento de Jesus",
       description,
       url: `https://www.bibliaclube.com.br${CHRISTMAS_QUIZ_PATH}`,
       inLanguage: "pt-BR",
@@ -85,13 +85,13 @@ export default function ChristmasQuizPage() {
               <span aria-hidden="true">/</span>
               <Link href="/quiz-biblico" className="font-bold text-[var(--navy)] no-underline">Quiz bíblico</Link>
               <span aria-hidden="true">/</span>
-              <span>Natal</span>
+              <span>Nascimento de Jesus</span>
             </nav>
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
               <div>
-                <span className="eyebrow">Especial de Natal · {total} perguntas</span>
+                <span className="eyebrow">Especial de fim de ano · {total} perguntas</span>
                 <h1 className="display-title mt-5 max-w-3xl text-[clamp(2.4rem,5.5vw,4.5rem)] text-[var(--navy)]">
-                  Quiz Bíblico de Natal
+                  Quiz do Nascimento de Jesus
                 </h1>
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-[var(--muted)]">
                   Do anúncio do anjo Gabriel à visita dos magos: teste o que você lembra do nascimento de Jesus em Mateus e Lucas. Quem acerta todas ganha a conquista <strong className="text-[var(--gold-ink)]">Estrela de Belém</strong> para compartilhar.
@@ -102,7 +102,7 @@ export default function ChristmasQuizPage() {
               </div>
               <div className="relative aspect-[16/10] overflow-hidden rounded-lg border border-[var(--border)] max-lg:hidden">
                 <Image
-                  src="/images/games/quiz-natal-estrela-belem.webp"
+                  src="/images/games/quiz-nascimento-estrela-belem.webp"
                   alt="Ilustração de uma estrela brilhando sobre a cidade de Belém à noite"
                   fill
                   priority
@@ -119,7 +119,7 @@ export default function ChristmasQuizPage() {
         <section className="border-t border-[var(--border)] bg-white py-12 sm:py-16">
           <div className="container-site max-w-3xl">
             <span className="eyebrow">Dúvidas frequentes</span>
-            <h2 className="section-title">Sobre o Quiz de Natal.</h2>
+            <h2 className="section-title">Sobre o Quiz do Nascimento de Jesus.</h2>
             <div className="mt-8 grid gap-0 border-y border-[var(--border)]">
               {faq.map((item) => (
                 <details key={item.question} className="group border-b border-[var(--border)] py-5 last:border-0">
@@ -136,7 +136,7 @@ export default function ChristmasQuizPage() {
         <GameEditorialSection
           title="Dois relatos que se completam."
           paragraphs={[
-            "O Natal é contado de dois ângulos nos Evangelhos. Lucas acompanha Maria: o anúncio de Gabriel em Nazaré, a viagem a Belém por causa do recenseamento, a manjedoura, os pastores e a apresentação no templo, com Simeão e Ana. Mateus acompanha José: o sonho em que o anjo explica a gravidez de Maria, a visita dos magos, a fuga para o Egito e a volta para Nazaré.",
+            "O nascimento de Jesus é contado de dois ângulos nos Evangelhos. Lucas acompanha Maria: o anúncio de Gabriel em Nazaré, a viagem a Belém por causa do recenseamento, a manjedoura, os pastores e a apresentação no templo, com Simeão e Ana. Mateus acompanha José: o sonho em que o anjo explica a gravidez de Maria, a visita dos magos, a fuga para o Egito e a volta para Nazaré.",
             "As perguntas do quiz respeitam o que cada relato diz. Os magos aparecem só em Mateus e encontram o menino numa casa; os pastores aparecem só em Lucas e o encontram na manjedoura. O texto lista três presentes, mas não diz quantos magos eram. Esses detalhes ajudam a ler a história com atenção, sem misturar cenas.",
           ]}
           examples={[
@@ -159,7 +159,7 @@ export default function ChristmasQuizPage() {
             "Uma conquista especial para motivar quem joga a ler com atenção.",
           ]}
           groupTips={[
-            "Projete o quiz no encontro de Natal e deixe o grupo votar antes de responder.",
+            "Projete o quiz no encontro de fim de ano e deixe o grupo votar antes de responder.",
             "Divida a turma em equipes: pastores contra magos.",
             "Quem conquistar a Estrela de Belém pode ler a passagem final em voz alta.",
             "Termine lendo juntos Lucas 2:8-20.",
@@ -167,7 +167,7 @@ export default function ChristmasQuizPage() {
           sourceNote="cada pergunta indica a passagem de Mateus ou Lucas em que a resposta pode ser conferida, na tradução Almeida de domínio público disponível no site."
         />
 
-        <MoreGamesLinks currentPath={CHRISTMAS_QUIZ_PATH} title="Depois do Natal, continue jogando." />
+        <MoreGamesLinks currentPath={CHRISTMAS_QUIZ_PATH} title="Continue jogando." />
       </main>
       <Footer />
     </>

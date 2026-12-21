@@ -47,7 +47,7 @@ export const hiddenWordLevels: HiddenWordLevel[] = [
   },
   {
     id: "natal",
-    title: "Natal",
+    title: "Especial",
     description: "Edição especial com palavras dos relatos do nascimento de Jesus em Mateus e Lucas: lugares, pessoas e presentes.",
     chances: 6,
   },
@@ -383,7 +383,7 @@ export const hiddenWords: HiddenWord[] = [
     reference: "2 Timóteo 4:13",
     explanation: "Ao final da vida, Paulo pede a Timóteo a capa e os escritos que havia deixado em Trôade, feitos de pele de animal preparada.",
   },
-  // Natal
+  // Especial de fim de ano (nascimento de Jesus)
   {
     id: "manjedoura",
     level: "natal",

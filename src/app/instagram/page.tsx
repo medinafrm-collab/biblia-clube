@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 };
 
 const featured = {
-  href: "/quiz-biblico-de-natal?origem=instagram",
-  eyebrow: "Especial de Natal",
-  title: "Quiz Bíblico de Natal",
+  href: "/quiz-nascimento-de-jesus?origem=instagram",
+  eyebrow: "Especial de fim de ano",
+  title: "Quiz do Nascimento de Jesus",
   description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-  image: "/images/games/quiz-natal-estrela-belem.webp",
+  image: "/images/games/quiz-nascimento-estrela-belem.webp",
   imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
 };
 
@@ -33,7 +33,7 @@ const links = [
   {
     href: "/palavra-escondida?origem=instagram#jogo",
     title: "Palavra Escondida",
-    description: "O jogo dos posts da semana, agora com edição de Natal.",
+    description: "O jogo dos posts da semana, agora com edição especial de fim de ano.",
     badge: "Novo",
   },
   {

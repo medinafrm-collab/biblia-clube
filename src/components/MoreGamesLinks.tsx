@@ -9,10 +9,10 @@ export type MoreGamesLink = {
 
 export const featuredGameLinks: MoreGamesLink[] = [
   {
-    href: "/quiz-biblico-de-natal",
-    title: "Quiz Bíblico de Natal",
+    href: "/quiz-nascimento-de-jesus",
+    title: "Quiz do Nascimento de Jesus",
     description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-    badge: "Natal",
+    badge: "Fim de ano",
   },
   {
     href: "/palavra-escondida",

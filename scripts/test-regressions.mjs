@@ -1217,5 +1217,5 @@ test('Instagram link page stays out of the index and the sitemap', () => {
   assert.match(page, /robots:\s*\{\s*index:\s*false/);
   const sitemap = readFileSync('src/app/sitemap.ts', 'utf8');
   assert.doesNotMatch(sitemap, /"\/instagram"/);
-  assert.match(sitemap, /"\/quiz-biblico-de-natal"/);
+  assert.match(sitemap, /"\/quiz-nascimento-de-jesus"/);
 });

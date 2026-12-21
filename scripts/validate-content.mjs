@@ -292,7 +292,7 @@ const knownRelatedRoutes = new Set([
   "/ligue-os-pares",
   "/complete-a-frase",
   "/palavra-escondida",
-  "/quiz-biblico-de-natal",
+  "/quiz-nascimento-de-jesus",
   "/jogo-da-memoria-biblico",
   "/quebra-cabeca-biblico",
   "/quem-sou-eu",

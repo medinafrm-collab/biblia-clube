@@ -7,10 +7,10 @@ export type ChristmasQuizQuestion = {
   reference: string;
 };
 
-export const CHRISTMAS_QUIZ_PATH = "/quiz-biblico-de-natal";
+export const CHRISTMAS_QUIZ_PATH = "/quiz-nascimento-de-jesus";
 
 /**
- * Quiz especial de Natal: 12 perguntas sobre os relatos do nascimento de
+ * Quiz especial de fim de ano: 12 perguntas sobre os relatos do nascimento de
  * Jesus em Mateus 1–2 e Lucas 1–2. As referências usam a mesma tradução do
  * leitor bíblico do site (Almeida 1819, Bíblia Livre). As respostas corretas
  * ficam distribuídas igualmente entre as posições A, B, C e D.

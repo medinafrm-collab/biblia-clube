@@ -10,7 +10,7 @@ import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 const title = "Palavra Escondida — Jogo Bíblico de Adivinhar a Palavra";
 const description =
-  "Descubra palavras da Bíblia letra por letra em três níveis e numa edição especial de Natal. Quando as chances estão acabando, uma passagem bíblica aparece como dica. Grátis e sem cadastro.";
+  "Descubra palavras da Bíblia letra por letra em três níveis e numa edição especial sobre o nascimento de Jesus. Quando as chances estão acabando, uma passagem bíblica aparece como dica. Grátis e sem cadastro.";
 
 export const metadata: Metadata = {
   title,
@@ -30,7 +30,7 @@ const faq = [
   },
   {
     question: "Qual nível escolher?",
-    answer: "O fácil tem palavras curtas e conhecidas e sete chances. O médio traz nomes de parábolas e encontros com Jesus, com seis chances. O difícil reúne cidades, festas e personagens menos lembrados, com cinco chances. A edição de Natal traz palavras dos relatos do nascimento de Jesus em Mateus e Lucas, com seis chances.",
+    answer: "O fácil tem palavras curtas e conhecidas e sete chances. O médio traz nomes de parábolas e encontros com Jesus, com seis chances. O difícil reúne cidades, festas e personagens menos lembrados, com cinco chances. A edição especial de fim de ano traz palavras dos relatos do nascimento de Jesus em Mateus e Lucas, com seis chances.",
   },
   {
     question: "Como ficam as letras com acento?",

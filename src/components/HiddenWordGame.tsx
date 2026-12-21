@@ -227,8 +227,8 @@ export function HiddenWordGame() {
               />
               {levelId === "natal" && (
                 <p className="mx-auto mt-6 max-w-xl rounded-2xl border border-[var(--gold)]/50 bg-[var(--gold-soft)] p-4 text-[var(--navy)]">
-                  Gostou da edição de Natal? Tente conquistar a <strong>Estrela de Belém</strong> no{" "}
-                  <Link href="/quiz-biblico-de-natal" className="font-bold underline underline-offset-4">Quiz Bíblico de Natal</Link>.
+                  Gostou da edição especial? Tente conquistar a <strong>Estrela de Belém</strong> no{" "}
+                  <Link href="/quiz-nascimento-de-jesus" className="font-bold underline underline-offset-4">Quiz do Nascimento de Jesus</Link>.
                 </p>
               )}
               <GroupNextStep intro="Use a Palavra Escondida como quebra-gelo do encontro e siga com um roteiro pronto." />

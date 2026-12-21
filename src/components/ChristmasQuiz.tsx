@@ -124,7 +124,7 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   context.textAlign = "center";
   context.fillStyle = "#c6a35d";
   context.font = "700 34px Arial, sans-serif";
-  context.fillText("CONQUISTA DE NATAL", 540, 905);
+  context.fillText("CONQUISTA ESPECIAL", 540, 905);
 
   context.fillStyle = "#ffffff";
   context.font = "700 84px Georgia, 'Times New Roman', serif";
@@ -134,8 +134,8 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   context.fillStyle = "rgba(255, 255, 255, 0.86)";
   const trimmedName = name.trim().slice(0, 40);
   const line = trimmedName
-    ? `${trimmedName} acertou ${total} de ${total} no Quiz Bíblico de Natal`
-    : `${total} de ${total} acertos no Quiz Bíblico de Natal`;
+    ? `${trimmedName} acertou ${total} de ${total} no Quiz do Nascimento de Jesus`
+    : `${total} de ${total} acertos no Quiz do Nascimento de Jesus`;
   wrapText(context, line, 860).forEach((text, index) => {
     context.fillText(text, 540, 1075 + index * 52);
   });
@@ -186,7 +186,7 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
     headingRef.current?.focus();
   }, []);
 
-  const shareText = `Ganhei a ${BADGE_NAME}: acertei ${total} de ${total} perguntas no Quiz Bíblico de Natal do Bíblia Clube! Será que você consegue também?`;
+  const shareText = `Ganhei a ${BADGE_NAME}: acertei ${total} de ${total} perguntas no Quiz do Nascimento de Jesus do Bíblia Clube! Será que você consegue também?`;
 
   function shareUrl() {
     return new URL(`${CHRISTMAS_QUIZ_PATH}?origem=conquista`, window.location.origin).toString();
@@ -292,15 +292,15 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
           {BADGE_NAME}
         </h3>
         <p className="relative mx-auto mt-4 max-w-lg text-lg leading-8 text-white/85">
-          Você acertou as {total} perguntas do Quiz Bíblico de Natal. Como os magos, seguiu cada pista até o fim!
+          Você acertou as {total} perguntas do Quiz do Nascimento de Jesus. Como os magos, seguiu cada pista até o fim!
         </p>
       </div>
 
       <div className="p-6 sm:p-10">
         <figure className="mx-auto max-w-md">
           <Image
-            src="/images/games/natal-parabens-bibliaclube.webp"
-            alt="Mensagem do Bíblia Clube: Parabéns! Você acertou todas as perguntas do Quiz Bíblico de Natal. Feliz Natal e um abençoado Ano Novo!"
+            src="/images/games/parabens-fim-de-ano-bibliaclube.webp"
+            alt="Mensagem do Bíblia Clube: Parabéns! Você acertou todas as perguntas do Quiz do Nascimento de Jesus. Boas festas e um abençoado Ano Novo!"
             width={1080}
             height={1080}
             sizes="(max-width: 640px) 90vw, 448px"
@@ -357,13 +357,13 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
           {status === "downloaded" ? "Imagem salva no seu aparelho e convite copiado." : null}
           {status === "error" ? "Não foi possível compartilhar. Tente novamente." : null}
         </p>
-        <GroupNextStep intro="Desafie sua célula, sua família ou a classe da EBD a conquistar a Estrela de Belém neste Natal." />
+        <GroupNextStep intro="Desafie sua célula, sua família ou a classe da EBD a conquistar a Estrela de Belém nestas festas de fim de ano." />
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={onRestart} className="button-secondary">
             Jogar de novo <span aria-hidden="true">↻</span>
           </button>
           <Link href="/palavra-escondida#jogo" className="button-secondary">
-            Palavra Escondida de Natal
+            Palavra Escondida: edição especial
           </Link>
         </div>
       </div>
@@ -447,7 +447,7 @@ export function ChristmasQuiz() {
               <div className="bg-[var(--navy)] px-6 py-6 text-white sm:px-10">
                 <div className="flex items-center justify-between gap-4 text-sm">
                   <span>
-                    <strong className="block text-[var(--gold)]">Quiz de Natal</strong>
+                    <strong className="block text-[var(--gold)]">Quiz do Nascimento</strong>
                     <span className="mt-1 block text-white/70">
                       Pergunta {currentIndex + 1} de {total}
                     </span>
@@ -563,8 +563,8 @@ export function ChristmasQuiz() {
               </p>
               <ResultShare
                 game={GAME}
-                title="Meu resultado no Quiz Bíblico de Natal"
-                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no Quiz Bíblico de Natal do Bíblia Clube. Quem consegue acertar todas?`}
+                title="Meu resultado no Quiz do Nascimento de Jesus"
+                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no Quiz do Nascimento de Jesus do Bíblia Clube. Quem consegue acertar todas?`}
                 path={`${CHRISTMAS_QUIZ_PATH}#quiz`}
                 eventProperties={{ score, total, perfect: false }}
               />
@@ -574,7 +574,7 @@ export function ChristmasQuiz() {
               <p className="mt-3 text-sm font-bold text-[var(--gold-ink)]">
                 Ao acertar 100% você desbloqueia uma mensagem especial. <span aria-hidden="true">★</span>
               </p>
-              <GroupNextStep intro="Use o Quiz de Natal no encontro de fim de ano da célula ou da família e siga com um roteiro pronto." />
+              <GroupNextStep intro="Use o Quiz do Nascimento no encontro de fim de ano da célula ou da família e siga com um roteiro pronto." />
               <FeedbackPrompt game={GAME} label="quiz_natal_result" />
             </div>
           )}

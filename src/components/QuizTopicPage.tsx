@@ -265,14 +265,14 @@ export function QuizTopicPage({ topic }: QuizTopicPageProps) {
               </div>
 
               <Link
-                href="/quiz-biblico-de-natal"
+                href="/quiz-nascimento-de-jesus"
                 className="mt-5 flex items-center justify-between gap-4 rounded-xl border-2 border-[var(--gold)] bg-[#7a3328] px-4 py-3 text-white no-underline transition hover:bg-[#8f4233] focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--gold)]"
               >
                 <span>
                   <span className="block text-xs font-extrabold uppercase tracking-[0.15em] text-[var(--gold)]">
-                    <span aria-hidden="true">★ </span>Especial de Natal
+                    <span aria-hidden="true">★ </span>Especial de fim de ano
                   </span>
-                  <strong className="mt-1 block font-serif text-lg leading-tight">Quiz Bíblico de Natal</strong>
+                  <strong className="mt-1 block font-serif text-lg leading-tight">Quiz do Nascimento de Jesus</strong>
                   <span className="mt-0.5 block text-sm text-white/80">Acerte as 12 e ganhe a Estrela de Belém.</span>
                 </span>
                 <span aria-hidden="true" className="text-xl text-[var(--gold)]">→</span>

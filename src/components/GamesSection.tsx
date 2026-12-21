@@ -13,12 +13,12 @@ const games: Array<{
   isNew?: boolean;
 }> = [
   {
-    title: "Quiz de Natal",
+    title: "Quiz do Nascimento",
     description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-    href: "/quiz-biblico-de-natal",
+    href: "/quiz-nascimento-de-jesus",
     isNew: true,
     action: "Jogar agora",
-    image: "/images/games/quiz-natal-estrela-belem.webp",
+    image: "/images/games/quiz-nascimento-estrela-belem.webp",
     imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
   },
   {
