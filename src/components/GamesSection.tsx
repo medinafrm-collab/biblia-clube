@@ -11,12 +11,14 @@ const games: Array<{
   imageAlt: string;
   mostVisited?: boolean;
   isNew?: boolean;
+  special?: boolean;
 }> = [
   {
     title: "Quiz do Nascimento",
     description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
     href: "/quiz-nascimento-de-jesus",
     isNew: true,
+    special: true,
     action: "Jogar agora",
     image: "/images/games/quiz-nascimento-estrela-belem.webp",
     imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
@@ -131,7 +133,11 @@ export function GamesSection() {
           {games.map((game) => (
             <article
               key={game.title}
-              className="group h-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] transition duration-300 hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_16px_38px_rgba(37,50,43,0.08)]"
+              className={`group h-full overflow-hidden rounded-lg border transition ${
+                game.special
+                  ? "border-[#7a3328] bg-[#7a3328]"
+                  : "border-[var(--border)] bg-[var(--background)]"
+              } duration-300 hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_16px_38px_rgba(37,50,43,0.08)]`}
             >
               <div className="flex h-full flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -159,11 +165,15 @@ export function GamesSection() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  <h3 className="font-serif text-xl leading-tight text-[var(--navy)]">{game.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-6 text-[var(--muted)]">{game.description}</p>
+                  <h3 className={`font-serif text-xl leading-tight ${game.special ? "text-white" : "text-[var(--navy)]"}`}>{game.title}</h3>
+                  <p className={`mt-2 flex-1 text-sm leading-6 ${game.special ? "text-[#f3e3d6]" : "text-[var(--muted)]"}`}>{game.description}</p>
                   <Link
                     href={game.href}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-[var(--olive-dark)] no-underline transition group-hover:text-[var(--navy)]"
+                    className={`mt-4 inline-flex items-center gap-2 text-sm font-extrabold no-underline transition ${
+                      game.special
+                        ? "text-[var(--gold)] group-hover:text-white"
+                        : "text-[var(--olive-dark)] group-hover:text-[var(--navy)]"
+                    }`}
                   >
                     {game.action} <span aria-hidden="true">→</span>
                   </Link>
