@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -232,12 +233,13 @@ export function CompletePhraseGame() {
               />
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <button type="button" onClick={startGame} className="button-primary">
-                  Jogar novamente <span aria-hidden="true">↻</span>
+                  {score < questions.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span>
                 </button>
                 <Link href="/#jogos" className="button-secondary">
                   Ver outros jogos
                 </Link>
               </div>
+              <GroupNextStep />
               <FeedbackPrompt game="complete-a-frase" label="complete_a_frase_result" />
             </div>
           </div>

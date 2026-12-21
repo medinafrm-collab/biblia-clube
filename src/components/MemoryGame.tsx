@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import {
   memoryGameModes,
@@ -442,6 +443,7 @@ export function MemoryGame() {
                   ))}
                 </dl>
               </details>
+              <GroupNextStep />
               <FeedbackPrompt game="jogo-da-memoria" label="jogo_da_memoria_result" />
             </div>
           </div>

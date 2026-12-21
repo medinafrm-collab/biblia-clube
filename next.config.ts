@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
       source: "/dinamicas-para-celulas/rotina-com-proposito",
       destination: "/dinamicas-para-celulas/planejar-juntos",
       permanent: true,
+    }, {
+      source: "/biblioteca/encontro-de-natal-com-lucas-2",
+      destination: "/biblioteca/encontro-especial-de-fim-de-ano-com-lucas-2",
+      permanent: true,
     }];
   },
   async headers() {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import {
   whoAmICharacters,
@@ -142,10 +143,11 @@ export function WhoAmIGame() {
                 eventProperties={{ journey: journeyId, score, correct: correctAnswers }}
               />
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <button type="button" onClick={() => startGame(journeyId)} className="button-primary">Jogar novamente <span aria-hidden="true">↻</span></button>
+                <button type="button" onClick={() => startGame(journeyId)} className="button-primary">{correctAnswers < characters.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span></button>
                 <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Trocar jornada</button>
                 <Link href="/#jogos" className="button-secondary">Outros jogos</Link>
               </div>
+              <GroupNextStep />
               <FeedbackPrompt game="quem-sou-eu" label="quem_sou_eu_result" />
             </div>
           </div>

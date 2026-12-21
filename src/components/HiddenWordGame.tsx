@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -169,10 +170,10 @@ export function HiddenWordGame() {
               Cada rodada traz {HIDDEN_WORD_ROUND_SIZE} palavras. Quando restarem {HIDDEN_WORD_HINT_THRESHOLD} chances, uma passagem bíblica aparece como dica.
             </p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-3">
-            {hiddenWordLevels.map((item) => (
-              <article key={item.id} className="card flex h-full flex-col !rounded-lg p-6 sm:p-7">
-                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--gold-ink)]">Nível</span>
+          <div className="mx-auto mt-10 grid max-w-6xl gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {[...hiddenWordLevels].sort((a, b) => Number(b.id === "natal") - Number(a.id === "natal")).map((item) => (
+              <article key={item.id} className={`card flex h-full flex-col !rounded-lg p-6 sm:p-7 ${item.id === "natal" ? "!border-[var(--gold)] ring-2 ring-[var(--gold)]/40" : ""}`}>
+                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--gold-ink)]">{item.id === "natal" ? "★ Edição especial" : "Nível"}</span>
                 <h3 className="mt-3 font-serif text-3xl text-[var(--navy)]">{item.title}</h3>
                 <p className="mt-4 flex-1 leading-7 text-[var(--muted)]">{item.description}</p>
                 <dl className="mt-6 grid grid-cols-2 border-y border-[var(--border)] py-4 text-sm">
@@ -224,8 +225,15 @@ export function HiddenWordGame() {
                 path="/palavra-escondida"
                 eventProperties={{ level: levelId, solved: solvedCount, total: words.length }}
               />
+              {levelId === "natal" && (
+                <p className="mx-auto mt-6 max-w-xl rounded-2xl border border-[var(--gold)]/50 bg-[var(--gold-soft)] p-4 text-[var(--navy)]">
+                  Gostou da edição especial? Tente conquistar a <strong>Estrela de Belém</strong> no{" "}
+                  <Link href="/quiz-nascimento-de-jesus" className="font-bold underline underline-offset-4">Quiz do Nascimento de Jesus</Link>.
+                </p>
+              )}
+              <GroupNextStep intro="Use a Palavra Escondida como quebra-gelo do encontro e siga com um roteiro pronto." />
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <button type="button" onClick={() => startGame(levelId)} className="button-primary">Jogar novamente <span aria-hidden="true">↻</span></button>
+                <button type="button" onClick={() => startGame(levelId)} className="button-primary">{solvedCount < words.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span></button>
                 <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Trocar nível</button>
                 <Link href="/#jogos" className="button-secondary">Outros jogos</Link>
               </div>

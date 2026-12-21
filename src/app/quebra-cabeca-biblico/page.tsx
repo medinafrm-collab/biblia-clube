@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { GameEditorialSection } from "@/components/GameEditorialSection";
 import { Header } from "@/components/Header";
 import { PuzzleGame } from "@/components/PuzzleGame";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 export const metadata: Metadata = {
   title: "Quebra-cabeça Bíblico — Grátis Online",
@@ -58,6 +59,7 @@ export default function BiblePuzzlePage() {
           ]}
           sourceNote="cada objeto está associado a uma passagem identificada, que pode ser lida na tradução Almeida de domínio público disponível no site. As ilustrações são interpretações artísticas e não pretendem reproduzir medidas ou detalhes exatos dos objetos descritos."
         />
+        <MoreGamesLinks currentPath="/quebra-cabeca-biblico" />
       </main>
       <Footer />
     </>

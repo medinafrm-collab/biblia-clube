@@ -6,6 +6,7 @@ import { GuideVisualBlock } from "@/components/GuideVisualBlock";
 import { Header } from "@/components/Header";
 import { RelatedTools } from "@/components/RelatedTools";
 import { couplesRecreationalQuiz as couplesQuiz } from "@/data/recreationalGuides";
+import { MoreGamesLinks } from "@/components/MoreGamesLinks";
 
 const title = "Quiz bíblico para casais";
 const description =
@@ -344,6 +345,7 @@ export default function CouplesQuizGuide() {
             </div>
           </section>
         </article>
+        <MoreGamesLinks currentPath="/guias/quiz-biblico-para-casais" />
       </main>
       <Footer />
     </>

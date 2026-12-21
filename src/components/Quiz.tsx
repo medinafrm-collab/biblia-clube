@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ContinueQuizPrompt } from "@/components/ContinueQuizPrompt";
 import { FeedbackPrompt } from "@/components/FeedbackPrompt";
+import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
 import {
@@ -716,6 +717,29 @@ export function Quiz({
               <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[var(--muted)]">
                 {getResultMessage(percentage)}
               </p>
+              <ResultShare
+                game="quiz"
+                instagramInvite
+                title="Meu resultado no Quiz Bíblico"
+                text={`Concluí uma jornada do tema ${selectedTopicLabel} no Bíblia Clube e acertei ${score} de ${activeQuestions.length} perguntas (${percentage}%). Que tal tentar também?`}
+                path={`${selectedTopicDetails?.path ?? "/quiz-biblico"}#quiz`}
+                eventProperties={{
+                  topic: selectedTopic,
+                  journey: selectedJourney,
+                  score,
+                  total: activeQuestions.length,
+                }}
+              />
+              {score < activeQuestions.length && (
+                <button
+                  type="button"
+                  onClick={restartQuiz}
+                  className="button-primary mt-6"
+                >
+                  Tentar novamente
+                  <span aria-hidden="true">↻</span>
+                </button>
+              )}
               {recommendedJourney && (
                 <div ref={recommendationCard} className="mx-auto mt-8 max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface-soft)] p-5 text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
                   <div>
@@ -753,28 +777,18 @@ export function Quiz({
               >
                 Experimentar o Jogo da Memória <span className="ml-2" aria-hidden="true">→</span>
               </Link>
-              <ResultShare
-                game="quiz"
-                instagramInvite
-                title="Meu resultado no Quiz Bíblico"
-                text={`Concluí uma jornada do tema ${selectedTopicLabel} no Bíblia Clube e acertei ${score} de ${activeQuestions.length} perguntas (${percentage}%). Que tal tentar também?`}
-                path={`${selectedTopicDetails?.path ?? "/quiz-biblico"}#quiz`}
-                eventProperties={{
-                  topic: selectedTopic,
-                  journey: selectedJourney,
-                  score,
-                  total: activeQuestions.length,
-                }}
-              />
+              <GroupNextStep />
               <FeedbackPrompt game="quiz" label="quiz_result" topic={{ id: selectedTopic, name: selectedTopicLabel, journey: selectedJourney }} />
-              <button
-                type="button"
-                onClick={restartQuiz}
-                className="button-primary mt-8"
-              >
-                Jogar novamente
-                <span aria-hidden="true">↻</span>
-              </button>
+              {score === activeQuestions.length && (
+                <button
+                  type="button"
+                  onClick={restartQuiz}
+                  className="button-primary mt-8"
+                >
+                  Jogar novamente
+                  <span aria-hidden="true">↻</span>
+                </button>
+              )}
             </div>
           )}
         </div>
