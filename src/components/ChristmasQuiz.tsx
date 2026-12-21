@@ -576,10 +576,10 @@ export function ChristmasQuiz() {
                 eventProperties={{ score, total, perfect: false }}
               />
               <button type="button" onClick={restart} className="button-primary mt-6">
-                Tente novamente <span aria-hidden="true">↻</span>
+                Tentar novamente <span aria-hidden="true">↻</span>
               </button>
               <p className="mt-3 text-sm font-bold text-[var(--gold-ink)]">
-                Tem uma mensagem especial para quem acerta todas. <span aria-hidden="true">★</span>
+                Ao acertar 100% você desbloqueia uma mensagem especial. <span aria-hidden="true">★</span>
               </p>
               {missedQuestions.length > 0 && (
                 <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left">

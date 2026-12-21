@@ -233,7 +233,7 @@ export function CompletePhraseGame() {
               />
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <button type="button" onClick={startGame} className="button-primary">
-                  Jogar novamente <span aria-hidden="true">↻</span>
+                  {score < questions.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span>
                 </button>
                 <Link href="/#jogos" className="button-secondary">
                   Ver outros jogos

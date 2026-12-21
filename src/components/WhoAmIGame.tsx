@@ -143,7 +143,7 @@ export function WhoAmIGame() {
                 eventProperties={{ journey: journeyId, score, correct: correctAnswers }}
               />
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <button type="button" onClick={() => startGame(journeyId)} className="button-primary">Jogar novamente <span aria-hidden="true">↻</span></button>
+                <button type="button" onClick={() => startGame(journeyId)} className="button-primary">{correctAnswers < characters.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span></button>
                 <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Trocar jornada</button>
                 <Link href="/#jogos" className="button-secondary">Outros jogos</Link>
               </div>

@@ -233,7 +233,7 @@ export function HiddenWordGame() {
               )}
               <GroupNextStep intro="Use a Palavra Escondida como quebra-gelo do encontro e siga com um roteiro pronto." />
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <button type="button" onClick={() => startGame(levelId)} className="button-primary">Jogar novamente <span aria-hidden="true">↻</span></button>
+                <button type="button" onClick={() => startGame(levelId)} className="button-primary">{solvedCount < words.length ? "Tentar novamente" : "Jogar novamente"} <span aria-hidden="true">↻</span></button>
                 <button type="button" onClick={() => setPhase("setup")} className="button-secondary">Trocar nível</button>
                 <Link href="/#jogos" className="button-secondary">Outros jogos</Link>
               </div>
