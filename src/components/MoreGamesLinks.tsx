@@ -9,10 +9,10 @@ export type MoreGamesLink = {
 
 export const featuredGameLinks: MoreGamesLink[] = [
   {
-    href: "/quiz-nascimento-de-jesus",
-    title: "Quiz do Nascimento de Jesus",
-    description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-    badge: "Fim de ano",
+    href: "/quiz-de-ano-novo",
+    title: "Quiz de Ano Novo",
+    description: "12 perguntas sobre recomeços na Bíblia. Acerte todas e ganhe a conquista Novo Começo.",
+    badge: "Ano Novo",
   },
   {
     href: "/palavra-escondida",
@@ -45,6 +45,11 @@ export const featuredGameLinks: MoreGamesLink[] = [
     href: "/guias/quiz-biblico-para-casais",
     title: "Quiz bíblico para casais",
     description: "Ideias e perguntas para jogar a dois, com referências.",
+  },
+  {
+    href: "/quiz-nascimento-de-jesus",
+    title: "Quiz do Nascimento de Jesus",
+    description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
   },
 ];
 

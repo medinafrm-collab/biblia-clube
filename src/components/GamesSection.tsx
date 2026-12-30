@@ -14,14 +14,14 @@ const games: Array<{
   special?: boolean;
 }> = [
   {
-    title: "Quiz do Nascimento",
-    description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-    href: "/quiz-nascimento-de-jesus",
+    title: "Quiz de Ano Novo",
+    description: "12 perguntas sobre recomeços na Bíblia. Acerte todas e ganhe a conquista Novo Começo.",
+    href: "/quiz-de-ano-novo",
     isNew: true,
     special: true,
     action: "Jogar agora",
-    image: "/images/games/quiz-nascimento-estrela-belem.webp",
-    imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
+    image: "/images/games/quiz-ano-novo-amanhecer.webp",
+    imageAlt: "Ilustração do sol nascendo atrás das colinas, com um caminho até o horizonte",
   },
   {
     title: "Quiz bíblico",
@@ -108,6 +108,14 @@ const games: Array<{
     image: "/images/games/modo-grupo-placar.webp",
     imageAlt: "Placar ilustrativo de duas equipes em um laptop, ao lado de uma Bíblia aberta",
   },
+  {
+    title: "Quiz do Nascimento",
+    description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
+    href: "/quiz-nascimento-de-jesus",
+    action: "Jogar agora",
+    image: "/images/games/quiz-nascimento-estrela-belem.webp",
+    imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
+  },
 ];
 
 export function GamesSection() {
@@ -135,7 +143,7 @@ export function GamesSection() {
               key={game.title}
               className={`group h-full overflow-hidden rounded-lg border transition ${
                 game.special
-                  ? "border-[#7a3328] bg-[#7a3328]"
+                  ? "border-[var(--navy)] bg-[var(--navy)]"
                   : "border-[var(--border)] bg-[var(--background)]"
               } duration-300 hover:-translate-y-0.5 hover:border-[var(--gold)] hover:shadow-[0_16px_38px_rgba(37,50,43,0.08)]`}
             >
@@ -159,14 +167,14 @@ export function GamesSection() {
                     </span>
                   )}
                   {game.isNew && (
-                    <span className="absolute left-3 top-3 rounded-full bg-[var(--navy)] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-[var(--gold)] shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
+                    <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] shadow-[0_4px_12px_rgba(0,0,0,0.25)] ${game.special ? "bg-[var(--gold)] text-[var(--navy)]" : "bg-[var(--navy)] text-[var(--gold)]"}`}>
                       Novo
                     </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className={`font-serif text-xl leading-tight ${game.special ? "text-white" : "text-[var(--navy)]"}`}>{game.title}</h3>
-                  <p className={`mt-2 flex-1 text-sm leading-6 ${game.special ? "text-[#f3e3d6]" : "text-[var(--muted)]"}`}>{game.description}</p>
+                  <p className={`mt-2 flex-1 text-sm leading-6 ${game.special ? "text-white/80" : "text-[var(--muted)]"}`}>{game.description}</p>
                   <Link
                     href={game.href}
                     className={`mt-4 inline-flex items-center gap-2 text-sm font-extrabold no-underline transition ${

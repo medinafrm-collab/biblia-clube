@@ -1192,25 +1192,30 @@ test('Home client code does not pull the full quiz question bank into the browse
   }
 });
 
-test('Christmas quiz has twelve balanced questions with resolvable nativity references', () => {
-  const { christmasQuizQuestions } = loadTs('src/data/christmasQuiz.ts');
-  assert.equal(christmasQuizQuestions.length, 12);
-  const ids = new Set();
-  const positions = [0, 0, 0, 0];
-  for (const question of christmasQuizQuestions) {
-    assert.ok(!ids.has(question.id), `id repetido: ${question.id}`);
-    ids.add(question.id);
-    assert.equal(question.options.length, 4, question.id);
-    assert.equal(new Set(question.options).size, 4, question.id);
-    assert.equal(question.options.filter(option => option === question.correctAnswer).length, 1, question.id);
-    positions[question.options.indexOf(question.correctAnswer)] += 1;
-    assert.ok(question.explanation.length > 80, question.id);
-    assert.match(question.reference, /^(Mateus|Lucas) [12]:/, question.id);
-    const passage = resolveBibleReference(question.reference);
-    assert.ok(passage.sections.length && passage.sections.every(section => section.verses.length), question.reference);
-  }
-  assert.deepEqual(positions, [3, 3, 3, 3]);
-});
+for (const [name, load, pattern] of [
+  ['Christmas', () => loadTs('src/data/christmasQuiz.ts').christmasQuizQuestions, /^(Mateus|Lucas) [12]:/],
+  ['New Year', () => loadTs('src/data/newYearQuiz.ts').newYearQuizQuestions, /^[^:]+ \d+:\d+/],
+]) {
+  test(`${name} quiz has twelve balanced questions with resolvable references`, () => {
+    const questions = load();
+    assert.equal(questions.length, 12);
+    const ids = new Set();
+    const positions = [0, 0, 0, 0];
+    for (const question of questions) {
+      assert.ok(!ids.has(question.id), `id repetido: ${question.id}`);
+      ids.add(question.id);
+      assert.equal(question.options.length, 4, question.id);
+      assert.equal(new Set(question.options).size, 4, question.id);
+      assert.equal(question.options.filter(option => option === question.correctAnswer).length, 1, question.id);
+      positions[question.options.indexOf(question.correctAnswer)] += 1;
+      assert.ok(question.explanation.length > 80, question.id);
+      assert.match(question.reference, pattern, question.id);
+      const passage = resolveBibleReference(question.reference);
+      assert.ok(passage.sections.length && passage.sections.every(section => section.verses.length), question.reference);
+    }
+    assert.deepEqual(positions, [3, 3, 3, 3]);
+  });
+}
 
 test('Instagram link page stays out of the index and the sitemap', () => {
   const page = readFileSync('src/app/instagram/page.tsx', 'utf8');
@@ -1218,4 +1223,5 @@ test('Instagram link page stays out of the index and the sitemap', () => {
   const sitemap = readFileSync('src/app/sitemap.ts', 'utf8');
   assert.doesNotMatch(sitemap, /"\/instagram"/);
   assert.match(sitemap, /"\/quiz-nascimento-de-jesus"/);
+  assert.match(sitemap, /"\/quiz-de-ano-novo"/);
 });

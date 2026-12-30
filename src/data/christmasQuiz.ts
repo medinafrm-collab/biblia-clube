@@ -1,11 +1,4 @@
-export type ChristmasQuizQuestion = {
-  id: string;
-  question: string;
-  options: string[];
-  correctAnswer: string;
-  explanation: string;
-  reference: string;
-};
+import type { SpecialQuizQuestion } from "./specialQuizzes";
 
 export const CHRISTMAS_QUIZ_PATH = "/quiz-nascimento-de-jesus";
 
@@ -15,7 +8,7 @@ export const CHRISTMAS_QUIZ_PATH = "/quiz-nascimento-de-jesus";
  * leitor bíblico do site (Almeida 1819, Bíblia Livre). As respostas corretas
  * ficam distribuídas igualmente entre as posições A, B, C e D.
  */
-export const christmasQuizQuestions: ChristmasQuizQuestion[] = [
+export const christmasQuizQuestions: SpecialQuizQuestion[] = [
   {
     id: "natal-cidade",
     question: "Em que cidade Jesus nasceu?",

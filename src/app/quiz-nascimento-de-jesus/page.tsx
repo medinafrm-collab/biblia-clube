@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ChristmasQuiz } from "@/components/ChristmasQuiz";
 import { Footer } from "@/components/Footer";
 import { GameEditorialSection } from "@/components/GameEditorialSection";
 import { Header } from "@/components/Header";
 import { MoreGamesLinks } from "@/components/MoreGamesLinks";
+import { SpecialQuiz } from "@/components/SpecialQuiz";
 import { CHRISTMAS_QUIZ_PATH, christmasQuizQuestions } from "@/data/christmasQuiz";
 
 const total = christmasQuizQuestions.length;
@@ -114,7 +114,7 @@ export default function ChristmasQuizPage() {
           </div>
         </section>
 
-        <ChristmasQuiz />
+        <SpecialQuiz id="nascimento" />
 
         <section className="border-t border-[var(--border)] bg-white py-12 sm:py-16">
           <div className="container-site max-w-3xl">
