@@ -7,15 +7,10 @@ import { FeedbackPrompt } from "@/components/FeedbackPrompt";
 import { GroupNextStep } from "@/components/GroupNextStep";
 import { ResultShare } from "@/components/ResultShare";
 import { ScriptureReader } from "@/components/ScriptureReader";
-import {
-  CHRISTMAS_QUIZ_PATH,
-  christmasQuizQuestions,
-} from "@/data/christmasQuiz";
+import { specialQuizzes, type SpecialQuizConfig, type SpecialQuizId } from "@/data/specialQuizzes";
 import { trackGameEvent } from "@/lib/analytics";
 
-const GAME = "quiz-natal" as const;
 const SITE_HOST = "bibliaclube.com.br";
-const BADGE_NAME = "Estrela de Belém";
 
 type ShareStatus = "idle" | "shared" | "copied" | "downloaded" | "error";
 
@@ -56,34 +51,8 @@ function wrapText(context: CanvasRenderingContext2D, text: string, maxWidth: num
   return lines;
 }
 
-/** Desenha a imagem da conquista (1080×1350, formato de post e stories). */
-function drawAchievementImage(name: string, total: number): Promise<Blob> {
-  const width = 1080;
-  const height = 1350;
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const context = canvas.getContext("2d");
-  if (!context) return Promise.reject(new Error("Canvas indisponível"));
-
-  const sky = context.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, "#4a1f18");
-  sky.addColorStop(0.65, "#7a3328");
-  sky.addColorStop(1, "#8f4233");
-  context.fillStyle = sky;
-  context.fillRect(0, 0, width, height);
-
-  // Pequenas estrelas fixas (posições determinísticas para a imagem ser estável).
-  context.fillStyle = "rgba(255, 244, 214, 0.75)";
-  for (let index = 0; index < 70; index += 1) {
-    const x = (index * 397) % width;
-    const y = (index * 211) % 760;
-    const size = 1.5 + ((index * 7) % 3);
-    context.beginPath();
-    context.arc(x, y, size, 0, Math.PI * 2);
-    context.fill();
-  }
-
+/** Estrela sobre a silhueta de Belém (Quiz do Nascimento). */
+function drawBethlehem(context: CanvasRenderingContext2D, width: number, height: number, ground: string) {
   // Brilho e estrela principal.
   const glow = context.createRadialGradient(540, 360, 10, 540, 360, 320);
   glow.addColorStop(0, "rgba(249, 223, 152, 0.55)");
@@ -100,7 +69,7 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   context.fill();
 
   // Silhueta de Belém.
-  context.fillStyle = "#341410";
+  context.fillStyle = ground;
   context.beginPath();
   context.moveTo(0, 820);
   context.quadraticCurveTo(270, 740, 540, 800);
@@ -120,6 +89,75 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
   context.beginPath();
   context.arc(285, 710, 35, Math.PI, 0);
   context.fill();
+}
+
+/** Sol nascendo atrás das colinas (Quiz de Ano Novo). */
+function drawSunrise(context: CanvasRenderingContext2D, width: number, height: number, ground: string) {
+  const glow = context.createRadialGradient(540, 700, 40, 540, 700, 560);
+  glow.addColorStop(0, "rgba(255, 224, 150, 0.85)");
+  glow.addColorStop(1, "rgba(255, 224, 150, 0)");
+  context.fillStyle = glow;
+  context.fillRect(0, 0, width, 1000);
+
+  context.strokeStyle = "rgba(255, 232, 165, 0.7)";
+  context.lineWidth = 10;
+  context.lineCap = "round";
+  for (let index = 0; index < 13; index += 1) {
+    const angle = Math.PI + (Math.PI / 12) * index;
+    context.beginPath();
+    context.moveTo(540 + Math.cos(angle) * 230, 720 + Math.sin(angle) * 230);
+    context.lineTo(540 + Math.cos(angle) * 310, 720 + Math.sin(angle) * 310);
+    context.stroke();
+  }
+
+  context.fillStyle = "#ffe8a5";
+  context.beginPath();
+  context.arc(540, 720, 180, 0, Math.PI * 2);
+  context.fill();
+
+  context.fillStyle = ground;
+  context.beginPath();
+  context.moveTo(0, 740);
+  context.quadraticCurveTo(300, 690, 560, 770);
+  context.quadraticCurveTo(820, 840, 1080, 730);
+  context.lineTo(1080, height);
+  context.lineTo(0, height);
+  context.closePath();
+  context.fill();
+}
+
+/** Desenha a imagem da conquista (1080×1350, formato de post e stories). */
+function drawAchievementImage(quiz: SpecialQuizConfig, name: string): Promise<Blob> {
+  const { badge } = quiz;
+  const total = quiz.questions.length;
+  const width = 1080;
+  const height = 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) return Promise.reject(new Error("Canvas indisponível"));
+
+  const sky = context.createLinearGradient(0, 0, 0, height);
+  sky.addColorStop(0, badge.sky[0]);
+  sky.addColorStop(badge.scene === "amanhecer" ? 0.3 : 0.65, badge.sky[1]);
+  sky.addColorStop(badge.scene === "amanhecer" ? 0.6 : 1, badge.sky[2]);
+  context.fillStyle = sky;
+  context.fillRect(0, 0, width, height);
+
+  // Pequenas estrelas fixas (posições determinísticas para a imagem ser estável).
+  context.fillStyle = "rgba(255, 244, 214, 0.75)";
+  for (let index = 0; index < 70; index += 1) {
+    const x = (index * 397) % width;
+    const y = (index * 211) % 760;
+    const size = 1.5 + ((index * 7) % 3);
+    context.beginPath();
+    context.arc(x, y, size, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  if (badge.scene === "estrela") drawBethlehem(context, width, height, badge.ground);
+  else drawSunrise(context, width, height, badge.ground);
 
   context.textAlign = "center";
   context.fillStyle = "#c6a35d";
@@ -128,14 +166,14 @@ function drawAchievementImage(name: string, total: number): Promise<Blob> {
 
   context.fillStyle = "#ffffff";
   context.font = "700 84px Georgia, 'Times New Roman', serif";
-  context.fillText(BADGE_NAME, 540, 1000);
+  context.fillText(badge.name, 540, 1000);
 
   context.font = "400 40px Arial, sans-serif";
   context.fillStyle = "rgba(255, 255, 255, 0.86)";
   const trimmedName = name.trim().slice(0, 40);
   const line = trimmedName
-    ? `${trimmedName} acertou ${total} de ${total} no Quiz do Nascimento de Jesus`
-    : `${total} de ${total} acertos no Quiz do Nascimento de Jesus`;
+    ? `${trimmedName} acertou ${total} de ${total} no ${quiz.name}`
+    : `${total} de ${total} acertos no ${quiz.name}`;
   wrapText(context, line, 860).forEach((text, index) => {
     context.fillText(text, 540, 1075 + index * 52);
   });
@@ -176,7 +214,9 @@ function downloadBlob(blob: Blob, filename: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestart: () => void }) {
+function PerfectScoreCelebration({ quiz, onRestart }: { quiz: SpecialQuizConfig; onRestart: () => void }) {
+  const { badge, game } = quiz;
+  const total = quiz.questions.length;
   const [name, setName] = useState("");
   const [status, setStatus] = useState<ShareStatus>("idle");
   const [busy, setBusy] = useState(false);
@@ -186,10 +226,10 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
     headingRef.current?.focus();
   }, []);
 
-  const shareText = `Ganhei a ${BADGE_NAME}: acertei ${total} de ${total} perguntas no Quiz do Nascimento de Jesus do Bíblia Clube! Será que você consegue também?`;
+  const shareText = `Ganhei ${badge.withArticle}: acertei ${total} de ${total} perguntas no ${quiz.name} do Bíblia Clube! Será que você consegue também?`;
 
   function shareUrl() {
-    return new URL(`${CHRISTMAS_QUIZ_PATH}?origem=conquista`, window.location.origin).toString();
+    return new URL(`${quiz.path}?origem=conquista`, window.location.origin).toString();
   }
 
   async function shareAchievement() {
@@ -197,17 +237,17 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
     setStatus("idle");
     try {
       const url = shareUrl();
-      const blob = await drawAchievementImage(name, total);
-      const file = new File([blob], "conquista-estrela-de-belem.png", { type: "image/png" });
+      const blob = await drawAchievementImage(quiz, name);
+      const file = new File([blob], badge.filename, { type: "image/png" });
 
       if (navigator.share) {
         try {
           if (navigator.canShare?.({ files: [file] })) {
-            await navigator.share({ files: [file], title: BADGE_NAME, text: `${shareText}\n\n${url}` });
-            trackGameEvent(GAME, "share", { method: "native_image", perfect: true });
+            await navigator.share({ files: [file], title: badge.name, text: `${shareText}\n\n${url}` });
+            trackGameEvent(game, "share", { method: "native_image", perfect: true });
           } else {
-            await navigator.share({ title: BADGE_NAME, text: shareText, url });
-            trackGameEvent(GAME, "share", { method: "native", perfect: true });
+            await navigator.share({ title: badge.name, text: shareText, url });
+            trackGameEvent(game, "share", { method: "native", perfect: true });
           }
           setStatus("shared");
           return;
@@ -216,10 +256,10 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
         }
       }
 
-      downloadBlob(blob, "conquista-estrela-de-belem.png");
+      downloadBlob(blob, badge.filename);
       await copyText(`${shareText}\n\n${url}`).catch(() => undefined);
       setStatus("downloaded");
-      trackGameEvent(GAME, "share", { method: "download", perfect: true });
+      trackGameEvent(game, "share", { method: "download", perfect: true });
     } catch {
       setStatus("error");
     } finally {
@@ -230,10 +270,10 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
   async function downloadImage() {
     setBusy(true);
     try {
-      const blob = await drawAchievementImage(name, total);
-      downloadBlob(blob, "conquista-estrela-de-belem.png");
+      const blob = await drawAchievementImage(quiz, name);
+      downloadBlob(blob, badge.filename);
       setStatus("downloaded");
-      trackGameEvent(GAME, "share", { method: "image_download", perfect: true });
+      trackGameEvent(game, "share", { method: "image_download", perfect: true });
     } catch {
       setStatus("error");
     } finally {
@@ -245,19 +285,19 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
     try {
       await copyText(`${shareText}\n\n${shareUrl()}`);
       setStatus("copied");
-      trackGameEvent(GAME, "share", { method: "clipboard", perfect: true });
+      trackGameEvent(game, "share", { method: "clipboard", perfect: true });
     } catch {
       setStatus("error");
     }
   }
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-    `${shareText}\n\nhttps://www.${SITE_HOST}${CHRISTMAS_QUIZ_PATH}?origem=whatsapp`,
+    `${shareText}\n\nhttps://www.${SITE_HOST}${quiz.path}?origem=whatsapp`,
   )}`;
 
   return (
     <div className="christmas-celebration relative overflow-hidden text-center">
-      <div className="relative bg-[linear-gradient(180deg,#4a1f18_0%,#7a3328_70%,#8f4233_100%)] px-6 pb-10 pt-12 text-white sm:px-12">
+      <div className={`relative ${badge.headerClass} px-6 pb-10 pt-12 text-white sm:px-12`}>
         <div aria-hidden="true" className="christmas-sparkles pointer-events-none absolute inset-0">
           {Array.from({ length: 18 }, (_, index) => (
             <span
@@ -279,28 +319,35 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
                 <stop offset="100%" stopColor="#f9df98" />
               </linearGradient>
             </defs>
-            <path
-              d="M60 4 69 42 103 26 79 54 116 60 79 66 103 94 69 78 60 116 51 78 17 94 41 66 4 60 41 54 17 26 51 42Z"
-              fill="url(#estrela-ouro)"
-            />
+            {badge.scene === "estrela" ? (
+              <path
+                d="M60 4 69 42 103 26 79 54 116 60 79 66 103 94 69 78 60 116 51 78 17 94 41 66 4 60 41 54 17 26 51 42Z"
+                fill="url(#estrela-ouro)"
+              />
+            ) : (
+              <g fill="url(#estrela-ouro)" stroke="#f9df98" strokeLinecap="round" strokeWidth="5">
+                <path d="M28 82a32 32 0 0 1 64 0Z" stroke="none" />
+                <path d="M60 38V20M29 51 16 38M91 51l13-13M18 80H4M102 80h14M22 98h76M40 110h40" />
+              </g>
+            )}
           </svg>
         </div>
         <p className="relative mt-6 text-xs font-extrabold uppercase tracking-[0.2em] text-[var(--gold)]">
           Conquista especial desbloqueada
         </p>
         <h3 ref={headingRef} tabIndex={-1} className="relative mt-3 font-serif text-4xl sm:text-5xl">
-          {BADGE_NAME}
+          {badge.name}
         </h3>
         <p className="relative mx-auto mt-4 max-w-lg text-lg leading-8 text-white/85">
-          Você acertou as {total} perguntas do Quiz do Nascimento de Jesus. Como os magos, seguiu cada pista até o fim!
+          Você acertou as {total} perguntas do {quiz.name}. {quiz.perfectText}
         </p>
       </div>
 
       <div className="p-6 sm:p-10">
         <figure className="mx-auto max-w-md">
           <Image
-            src="/images/games/parabens-fim-de-ano-bibliaclube.webp"
-            alt="Mensagem do Bíblia Clube: Parabéns! Você acertou todas as perguntas do Quiz do Nascimento de Jesus. Boas festas e um abençoado Ano Novo!"
+            src={quiz.message.image}
+            alt={quiz.message.alt}
             width={1080}
             height={1080}
             sizes="(max-width: 640px) 90vw, 448px"
@@ -310,7 +357,7 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
         </figure>
         <strong className="mt-10 block font-serif text-2xl text-[var(--navy)]">Compartilhe sua conquista</strong>
         <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-[var(--muted)]">
-          Geramos uma imagem da sua Estrela de Belém para enviar à família, ao grupo ou postar nos stories. Marque o <strong>@bibliaclube.br</strong>!
+          Geramos uma imagem {badge.ofYours} para enviar à família, ao grupo ou postar nos stories. Marque o <strong>@bibliaclube.br</strong>!
         </p>
         <label className="mx-auto mt-5 block max-w-sm text-left text-sm font-bold text-[var(--navy)]">
           Seu nome na imagem (opcional)
@@ -340,7 +387,7 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
             target="_blank"
             rel="noopener noreferrer"
             className="button-secondary"
-            onClick={() => trackGameEvent(GAME, "share", { method: "whatsapp", perfect: true })}
+            onClick={() => trackGameEvent(game, "share", { method: "whatsapp", perfect: true })}
           >
             Enviar no WhatsApp
           </a>
@@ -357,13 +404,13 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
           {status === "downloaded" ? "Imagem salva no seu aparelho e convite copiado." : null}
           {status === "error" ? "Não foi possível compartilhar. Tente novamente." : null}
         </p>
-        <GroupNextStep intro="Desafie sua célula, sua família ou a classe da EBD a conquistar a Estrela de Belém nestas festas de fim de ano." />
+        <GroupNextStep intro={quiz.perfectGroupIntro} />
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={onRestart} className="button-secondary">
             Jogar de novo <span aria-hidden="true">↻</span>
           </button>
-          <Link href="/palavra-escondida#jogo" className="button-secondary">
-            Palavra Escondida: edição especial
+          <Link href={quiz.nextLink.href} className="button-secondary">
+            {quiz.nextLink.label}
           </Link>
         </div>
       </div>
@@ -371,8 +418,10 @@ function PerfectScoreCelebration({ total, onRestart }: { total: number; onRestar
   );
 }
 
-export function ChristmasQuiz() {
-  const questions = christmasQuizQuestions;
+/** Quiz especial (Nascimento de Jesus, Ano Novo) com conquista para quem acerta tudo. */
+export function SpecialQuiz({ id }: { id: SpecialQuizId }) {
+  const quiz = specialQuizzes[id];
+  const { game, questions } = quiz;
   const total = questions.length;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
@@ -386,8 +435,8 @@ export function ChristmasQuiz() {
   const isPerfect = isFinished && score === total;
 
   useEffect(() => {
-    trackGameEvent(GAME, "view");
-  }, []);
+    trackGameEvent(game, "view");
+  }, [game]);
 
   function focusCard() {
     window.requestAnimationFrame(() => {
@@ -400,7 +449,7 @@ export function ChristmasQuiz() {
     if (selectedAnswer !== null) return;
     if (!started) {
       setStarted(true);
-      trackGameEvent(GAME, "start", { questions: total });
+      trackGameEvent(game, "start", { questions: total });
     }
     setSelectedAnswer(answer);
     if (answer === currentQuestion.correctAnswer) {
@@ -411,7 +460,7 @@ export function ChristmasQuiz() {
   function goToNextQuestion() {
     if (currentIndex === total - 1) {
       setIsFinished(true);
-      trackGameEvent(GAME, "finish", {
+      trackGameEvent(game, "finish", {
         score,
         total,
         percentage: Math.round((score / total) * 100),
@@ -436,7 +485,7 @@ export function ChristmasQuiz() {
   const progress = ((currentIndex + (selectedAnswer ? 1 : 0)) / total) * 100;
 
   return (
-    <section id="quiz" className="theme-natal scroll-mt-20 bg-white py-12 sm:py-16">
+    <section id="quiz" className={`${quiz.themeClass} scroll-mt-20 bg-white py-12 sm:py-16`}>
       <div className="container-site">
         <div
           ref={cardRef}
@@ -447,7 +496,7 @@ export function ChristmasQuiz() {
               <div className="bg-[var(--navy)] px-6 py-6 text-white sm:px-10">
                 <div className="flex items-center justify-between gap-4 text-sm">
                   <span>
-                    <strong className="block text-[var(--gold)]">Quiz do Nascimento</strong>
+                    <strong className="block text-[var(--gold)]">{quiz.shortName}</strong>
                     <span className="mt-1 block text-white/70">
                       Pergunta {currentIndex + 1} de {total}
                     </span>
@@ -546,7 +595,7 @@ export function ChristmasQuiz() {
               </div>
             </>
           ) : isPerfect ? (
-            <PerfectScoreCelebration total={total} onRestart={restart} />
+            <PerfectScoreCelebration quiz={quiz} onRestart={restart} />
           ) : (
             <div className="p-7 text-center sm:p-12">
               <span aria-hidden="true" className="mx-auto grid size-20 place-items-center rounded-full bg-[var(--gold-soft)] text-4xl text-[var(--gold-ink)]">
@@ -562,10 +611,10 @@ export function ChristmasQuiz() {
                 {total - score === 1 ? "Faltou só 1 resposta!" : "Foi quase! Que tal mais uma rodada?"}
               </p>
               <ResultShare
-                game={GAME}
-                title="Meu resultado no Quiz do Nascimento de Jesus"
-                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no Quiz do Nascimento de Jesus do Bíblia Clube. Quem consegue acertar todas?`}
-                path={`${CHRISTMAS_QUIZ_PATH}#quiz`}
+                game={game}
+                title={`Meu resultado no ${quiz.name}`}
+                text={`Acertei ${score} de ${total} perguntas (${percentage}%) no ${quiz.name} do Bíblia Clube. Quem consegue acertar todas?`}
+                path={`${quiz.path}#quiz`}
                 eventProperties={{ score, total, perfect: false }}
               />
               <button type="button" onClick={restart} className="button-primary mt-6">
@@ -574,8 +623,8 @@ export function ChristmasQuiz() {
               <p className="mt-3 text-sm font-bold text-[var(--gold-ink)]">
                 Ao acertar 100% você desbloqueia uma mensagem especial. <span aria-hidden="true">★</span>
               </p>
-              <GroupNextStep intro="Use o Quiz do Nascimento no encontro de fim de ano da célula ou da família e siga com um roteiro pronto." />
-              <FeedbackPrompt game={GAME} label="quiz_natal_result" />
+              <GroupNextStep intro={quiz.resultGroupIntro} />
+              <FeedbackPrompt game={game} label={quiz.feedbackLabel} />
             </div>
           )}
         </div>

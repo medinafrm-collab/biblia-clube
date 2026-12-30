@@ -21,12 +21,12 @@ export const metadata: Metadata = {
 };
 
 const featured = {
-  href: "/quiz-nascimento-de-jesus?origem=instagram",
-  eyebrow: "Especial de fim de ano",
-  title: "Quiz do Nascimento de Jesus",
-  description: "12 perguntas sobre o nascimento de Jesus. Acerte todas e ganhe a Estrela de Belém.",
-  image: "/images/games/quiz-nascimento-estrela-belem.webp",
-  imageAlt: "Ilustração de uma estrela brilhando sobre a cidade de Belém à noite",
+  href: "/quiz-de-ano-novo?origem=instagram",
+  eyebrow: "Especial de Ano Novo",
+  title: "Quiz de Ano Novo",
+  description: "12 perguntas sobre recomeços na Bíblia. Acerte todas e ganhe a conquista Novo Começo.",
+  image: "/images/games/quiz-ano-novo-amanhecer.webp",
+  imageAlt: "Ilustração do sol nascendo atrás das colinas, com um caminho até o horizonte",
 };
 
 const links = [
@@ -51,6 +51,11 @@ const links = [
     href: "/quem-sou-eu?origem=instagram",
     title: "Quem sou eu?",
     description: "Descubra personagens bíblicos com o menor número de pistas.",
+  },
+  {
+    href: "/quiz-nascimento-de-jesus?origem=instagram",
+    title: "Quiz do Nascimento de Jesus",
+    description: "12 perguntas sobre o nascimento de Jesus em Mateus e Lucas.",
   },
   {
     href: "/biblioteca/roteiro-completo-de-celula-em-60-minutos?origem=instagram",

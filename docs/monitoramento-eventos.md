@@ -21,9 +21,9 @@ Atualizado em 10/12/2026.
 | `game_feedback_open` | Abriu o formulário de opinião | `game` |
 | `game_topic_select`, `game_journey_select`, `game_resume` | Escolhas no Quiz | `game`, `topic`, `journey` |
 
-Valores de `game`: `quiz`, `modo-grupo`, `ligue-os-pares`, `jogo-da-memoria`, `complete-a-frase`, `quem-sou-eu`, `quebra-cabeca`, `palavra-escondida`, `quiz-natal`.
+Valores de `game`: `quiz`, `modo-grupo`, `ligue-os-pares`, `jogo-da-memoria`, `complete-a-frase`, `quem-sou-eu`, `quebra-cabeca`, `palavra-escondida`, `quiz-natal`, `quiz-ano-novo`.
 
-No `quiz-natal`, `game_finish` e `game_share` levam também `perfect` (true quando acertou as 12 perguntas e ganhou a Estrela de Belém). Em `game_share`, `method` pode ser `native_image`, `native`, `download`, `image_download`, `whatsapp` ou `clipboard`.
+No `quiz-natal` e no `quiz-ano-novo`, `game_finish` e `game_share` levam também `perfect` (true quando acertou as 12 perguntas e ganhou a conquista). Em `game_share`, `method` pode ser `native_image`, `native`, `download`, `image_download`, `whatsapp` ou `clipboard`.
 
 ## Instagram
 
